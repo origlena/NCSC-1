@@ -8,22 +8,49 @@ import {
   StaggerItem,
 } from '@/components/motion/MotionPrimitives';
 import { LiteratureReviewSection } from '@/components/research-cards/LiteratureReviewSection';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { SectionReveal } from '@/components/ui/SectionReveal';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
+import {
+  RESEARCH_FAQS,
+  SEO_KEYWORDS,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  buildScholarlyArticleJsonLd,
+} from '@/lib/seo';
 import botanicalMungBeanPlate from '@/src/assets/images/botanical_mung_bean_plate_1795846275922.jpg';
 import westBengalLandscape from '@/src/assets/images/west_bengal_agriculture_landscape_1795846278520.jpg';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Research Overview & Literature Review',
   description:
-    'Research overview, NCSC theme alignment, problem statement, verified literature review, research gap, objectives, and hypotheses for the Farm Origlena study.',
-};
+    'Explore the Farm Origlena NCSC water conservation study, farm irrigation problem statement, literature review, and mung bean (Vigna radiata) hypotheses.',
+  pathname: '/research',
+  ogType: 'article',
+  keywords: [
+    ...SEO_KEYWORDS.scientificSpecial,
+    'soil moisture literature review',
+    'NCSC water conservation hypotheses',
+    'farm water productivity research',
+  ],
+});
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Farm Origlena', pathname: '/' },
+  { name: 'Research Overview', pathname: '/research' },
+]);
+const articleJsonLd = buildScholarlyArticleJsonLd();
+const faqJsonLd = buildFaqJsonLd(RESEARCH_FAQS);
 
 export default function ResearchPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={faqJsonLd} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">
@@ -387,6 +414,45 @@ export default function ResearchPage() {
             </article>
           </StaggerItem>
         </StaggerGroup>
+
+        {/* Research Frequently Asked Questions (visible content synced with FAQPage schema) */}
+        <section
+          aria-labelledby="research-faq-heading"
+          className="mt-16 border-t border-[#202A23]/12 pt-12"
+        >
+          <div className="max-w-3xl">
+            <p className="text-xs font-medium text-[#285B3A]">
+              07. Research Q&amp;A
+            </p>
+            <h2
+              id="research-faq-heading"
+              className="mt-1 font-serif text-3xl text-[#202A23]"
+            >
+              Frequently Asked Questions About Farm Origlena
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
+              Concise answers summarizing the study crop, soil-moisture
+              irrigation method, NCSC 2026–2027 alignment, and pre-sowing data
+              status.
+            </p>
+          </div>
+
+          <dl className="mt-6 space-y-4">
+            {RESEARCH_FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6"
+              >
+                <dt className="font-serif text-xl text-[#202A23]">
+                  {faq.question}
+                </dt>
+                <dd className="mt-2 text-sm leading-relaxed text-[#5B685E]">
+                  {faq.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6">
           <div>

@@ -9,16 +9,36 @@ import {
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/MotionPrimitives';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { experimentDataset } from '@/content/methodology';
 import { researchContent } from '@/content/research';
 import { validateExperimentDataset } from '@/lib/data-validation';
 import { researchConfig } from '@/lib/research-config';
+import {
+  buildBreadcrumbJsonLd,
+  buildDatasetJsonLd,
+  buildPageMetadata,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Data, Calculations & Results',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Irrigation Data Tables, Formulas & Charts',
   description:
-    'Structured experimental data tables, verified calculation formulas, and real-data visualization readiness for the Farm Origlena mung bean irrigation study.',
-};
+    "Inspect Farm Origlena's irrigation water-saving formulas, structured mung bean growth logs, soil-moisture tables, and real-data chart readiness framework.",
+  pathname: '/data',
+  keywords: [
+    'irrigation water saving calculation formula',
+    'percentage water reduction agriculture',
+    'mung bean growth dataset',
+    'soil moisture data log',
+    'farm water use efficiency analysis',
+  ],
+});
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Farm Origlena', pathname: '/' },
+  { name: 'Data Collection & Results', pathname: '/data' },
+]);
+const datasetJsonLd = buildDatasetJsonLd();
 
 export default function DataPage() {
   const validation = validateExperimentDataset(experimentDataset);
@@ -26,6 +46,8 @@ export default function DataPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={datasetJsonLd} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

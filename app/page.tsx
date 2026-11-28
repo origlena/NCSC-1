@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -22,7 +23,27 @@ import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { SectionReveal } from '@/components/ui/SectionReveal';
 import { journalEntries } from '@/content/journal';
 import { researchConfig } from '@/lib/research-config';
+import { SEO_KEYWORDS, buildPageMetadata } from '@/lib/seo';
 import soilMoisturePlate from '@/src/assets/images/soil_moisture_profile_plate_1795846275884.jpg';
+
+const homeBaseMeta = buildPageMetadata({
+  title: 'Farm Origlena — Soil-Moisture Farm Irrigation Research',
+  description:
+    'Farm Origlena is a student-led NCSC 2026–2027 smart farm study testing soil-moisture-informed irrigation for water conservation in mung bean (Vigna radiata).',
+  pathname: '/',
+  keywords: [
+    ...SEO_KEYWORDS.branded,
+    ...SEO_KEYWORDS.farmCore,
+    ...SEO_KEYWORDS.commonSearch.slice(0, 6),
+  ],
+});
+
+export const metadata: Metadata = {
+  ...homeBaseMeta,
+  title: {
+    absolute: 'Farm Origlena — Soil-Moisture Farm Irrigation Research',
+  },
+};
 
 const RESEARCH_HIGHLIGHTS = [
   {

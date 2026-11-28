@@ -7,22 +7,45 @@ import {
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/MotionPrimitives';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 import westBengalLandscape from '@/src/assets/images/west_bengal_agriculture_landscape_1795846278520.jpg';
 
-export const metadata: Metadata = {
-  title: 'About Farm Origlena',
+const aboutBaseMeta = buildPageMetadata({
+  title: 'About Farm Origlena — Student Farm Research',
   description:
-    'About the Farm Origlena agricultural research initiative, project motivation, current mung bean irrigation study, researcher profile, and mentor acknowledgement.',
+    'Meet Farm Origlena and student researcher Jarjish Alam from PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal—NCSC 2026–2027 water study.',
+  pathname: '/about',
+  keywords: [
+    'About Farm Origlena',
+    'Jarjish Alam',
+    'PM SHRI Jawahar Navodaya Vidyalaya Dakshin Dinajpur',
+    'West Bengal student agricultural research',
+    'smart farm research initiative India',
+  ],
+});
+
+export const metadata: Metadata = {
+  ...aboutBaseMeta,
+  title: {
+    absolute: 'About Farm Origlena — Student Farm Research Initiative',
+  },
 };
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Farm Origlena', pathname: '/' },
+  { name: 'About Farm Origlena', pathname: '/about' },
+]);
 
 export default function AboutPage() {
   const { researcher, mentor } = researchConfig.people;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

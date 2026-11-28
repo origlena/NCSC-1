@@ -1,19 +1,34 @@
 import type { Metadata } from 'next';
 import { JournalTimeline } from '@/components/journal/JournalTimeline';
 import { HeroTextReveal, ScrollRule } from '@/components/motion/MotionPrimitives';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ResearchTimeline } from '@/components/timeline/ResearchTimeline';
 import { journalEntries } from '@/content/journal';
 import { researchConfig } from '@/lib/research-config';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Research Journal & Progress Log',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Research Journal & Experiment Log',
   description:
-    'Chronological research documentation timeline and transparent experiment progress log for Farm Origlena.',
-};
+    'Follow the Farm Origlena student farm research timeline, calibration milestones, and transparent dated experiment progress log for NCSC 2026–2027.',
+  pathname: '/journal',
+  keywords: [
+    'Farm Origlena research journal',
+    'NCSC experiment progress log',
+    'agricultural experiment field notebook',
+    'student farm research updates',
+  ],
+});
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Farm Origlena', pathname: '/' },
+  { name: 'Research Journal', pathname: '/journal' },
+]);
 
 export default function JournalPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

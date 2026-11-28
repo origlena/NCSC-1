@@ -2,19 +2,34 @@ import type { Metadata } from 'next';
 import { CheckSquare, ShieldCheck } from 'lucide-react';
 import { HeroTextReveal, ScrollRule } from '@/components/motion/MotionPrimitives';
 import { ResourceLibrary } from '@/components/resource-cards/ResourceLibrary';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { SectionReveal } from '@/components/ui/SectionReveal';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Resources, Reports & Official NCSC Links',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Resources, Project Abstract & NCSC Links',
   description:
-    'Project abstract, research documentation record, downloadable files (when published), verified references, and official DST NCSC 2026–27 guidebook links.',
-};
+    'Access the Farm Origlena project abstract, documentation archive, FAO irrigation scheduling handbook, and official DST NCSC 2026–27 guidebook links.',
+  pathname: '/resources',
+  keywords: [
+    'NCSC 2026-27 activity guidebook',
+    'FAO irrigation scheduling handbook',
+    'Farm Origlena project abstract',
+    'water conservation project report resources',
+  ],
+});
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Farm Origlena', pathname: '/' },
+  { name: 'Resources & References', pathname: '/resources' },
+]);
 
 export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

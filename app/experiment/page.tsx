@@ -11,16 +11,40 @@ import {
   StaggerItem,
 } from '@/components/motion/MotionPrimitives';
 import { GroupComparisonVisual } from '@/components/research-cards/GroupComparisonVisual';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { methodologyContent } from '@/content/methodology';
 import { researchConfig } from '@/lib/research-config';
+import {
+  buildBreadcrumbJsonLd,
+  buildHowToJsonLd,
+  buildPageMetadata,
+} from '@/lib/seo';
 import controlledPotPlate from '@/src/assets/images/controlled_pot_setup_illustration_1795846278049.jpg';
 
-export const metadata: Metadata = {
-  title: 'Experimental Design & Methodology',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Experimental Design & 9-Step Methodology',
   description:
-    'Proposed two-group controlled pot experiment design, materials checklist, 9-step methodology, and controlled variables for Farm Origlena.',
-};
+    "Review Farm Origlena's controlled 8-pot farm experiment comparing fixed-schedule vs. soil-moisture-informed irrigation in mung bean, with 9-step methodology.",
+  pathname: '/experiment',
+  keywords: [
+    'controlled pot experiment methodology',
+    'fixed vs soil-moisture irrigation',
+    'mung bean pot experiment setup',
+    'farm irrigation protocol',
+    'low-cost soil moisture experiment',
+    'pot rotation experimental design',
+  ],
+});
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Farm Origlena', pathname: '/' },
+  { name: 'Experimental Design & Methodology', pathname: '/experiment' },
+]);
+const howToJsonLd = buildHowToJsonLd(
+  methodologyContent.steps,
+  methodologyContent.materials
+);
 
 export default function ExperimentPage() {
   const { experiment } = researchConfig;
@@ -60,6 +84,8 @@ export default function ExperimentPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={howToJsonLd} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

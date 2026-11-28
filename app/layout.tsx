@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { DM_Sans, DM_Serif_Display, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/navigation/SiteHeader';
@@ -8,8 +8,14 @@ import {
   MotionProvider,
   PageTransition,
 } from '@/components/motion/MotionPrimitives';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ReadingProgressBar } from '@/components/ui/ReadingProgressBar';
 import { researchConfig } from '@/lib/research-config';
+import {
+  SITE_DEFAULT_KEYWORDS,
+  buildRootJsonLdGraph,
+  resolveSiteUrl,
+} from '@/lib/seo';
 
 const dmSerif = DM_Serif_Display({
   subsets: ['latin'],
@@ -33,54 +39,79 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
-const siteUrl = process.env.APP_URL || 'http://localhost:3000';
+const siteUrl = resolveSiteUrl();
+
+export const viewport: Viewport = {
+  themeColor: '#285B3A',
+  colorScheme: 'light',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: researchConfig.brand.name,
   title: {
-    default: 'Farm Origlena | Soil Moisture & Water Conservation Research',
+    default: 'Farm Origlena — Soil-Moisture Farm Irrigation Research',
     template: '%s | Farm Origlena',
   },
   description:
-    'A student-led agricultural research project investigating soil-moisture-informed irrigation scheduling for water conservation.',
-  keywords: [
-    'Farm Origlena',
-    'Soil moisture irrigation scheduling',
-    'Water conservation',
-    'Mung bean',
-    'Vigna radiata',
-    'National Children’s Science Congress',
-    'NCSC research project',
+    'Farm Origlena is a student-led NCSC 2026–2027 smart farm study testing soil-moisture-informed irrigation for water conservation in mung bean (Vigna radiata).',
+  keywords: SITE_DEFAULT_KEYWORDS,
+  authors: [
+    {
+      name: researchConfig.people.researcher.name,
+      url: `${siteUrl}/about`,
+    },
+    {
+      name: researchConfig.brand.name,
+      url: `${siteUrl}/`,
+    },
   ],
+  creator: researchConfig.people.researcher.name,
+  publisher: researchConfig.brand.name,
+  category: 'science',
+  classification: 'Agricultural Science & Water Conservation Research',
+  referrer: 'origin-when-cross-origin',
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
-    title: 'Farm Origlena | Soil Moisture & Water Conservation Research',
+    title: 'Farm Origlena — Soil-Moisture Farm Irrigation Research',
     description:
-      'A student-led agricultural research project investigating soil-moisture-informed irrigation scheduling for water conservation.',
+      'Farm Origlena is a student-led NCSC 2026–2027 smart farm study testing soil-moisture-informed irrigation for water conservation in mung bean (Vigna radiata).',
+    url: `${siteUrl}/`,
     type: 'website',
-    siteName: 'Farm Origlena',
+    siteName: researchConfig.brand.name,
     locale: 'en_IN',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Farm Origlena — Soil-Moisture-Informed Irrigation Scheduling for Water Conservation in Mung Bean (Vigna radiata)',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Farm Origlena | Soil Moisture & Water Conservation Research',
+    title: 'Farm Origlena — Soil-Moisture Farm Irrigation Research',
     description:
-      'A student-led agricultural research project investigating soil-moisture-informed irrigation scheduling for water conservation.',
+      'Student-led NCSC 2026–2027 smart farm study testing soil-moisture-informed irrigation for water conservation in mung bean (Vigna radiata).',
+    images: ['/twitter-image'],
   },
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ResearchProject',
-  name: researchConfig.project.title,
-  alternateName: researchConfig.brand.name,
-  description: researchConfig.project.subtitle,
-  keywords: [
-    researchConfig.project.focalTheme,
-    researchConfig.project.subTheme,
-    researchConfig.project.studyCropCommon,
-    researchConfig.project.studyCropScientific,
-  ],
-};
+const rootJsonLd = buildRootJsonLdGraph(siteUrl);
 
 export default function RootLayout({
   children,
@@ -103,10 +134,7 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={rootJsonLd} />
 
         <MotionProvider>
           <SiteHeader />
