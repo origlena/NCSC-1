@@ -1,0 +1,267 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, CheckCircle2, GraduationCap, Sprout, User } from 'lucide-react';
+import { researchContent } from '@/content/research';
+import { researchConfig } from '@/lib/research-config';
+
+export const metadata: Metadata = {
+  title: 'About Farm Origlena',
+  description:
+    'About the Farm Origlena agricultural research initiative, project motivation, current mung bean irrigation study, researcher profile, and mentor acknowledgement.',
+};
+
+export default function AboutPage() {
+  const { researcher, mentor } = researchConfig.people;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      {/* Page Header */}
+      <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
+        <p className="text-xs font-medium text-[#285B3A]">
+          About the Initiative
+        </p>
+        <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
+          About {researchConfig.brand.name}
+        </h1>
+        <p className="mt-4 text-base leading-relaxed text-[#202A23]/85 sm:text-lg">
+          {researchConfig.brand.initiativeSummary}
+        </p>
+      </header>
+
+      {/* Initiative Overview & Research Motivation */}
+      <div className="mt-12 grid gap-10 lg:grid-cols-12">
+        <section
+          aria-labelledby="motivation-heading"
+          className="lg:col-span-7"
+        >
+          <p className="text-xs font-medium text-[#285B3A]">
+            01. Research Motivation
+          </p>
+          <h2
+            id="motivation-heading"
+            className="mt-1 font-serif text-3xl text-[#202A23]"
+          >
+            Why We Study Practical Irrigation Habits
+          </h2>
+
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#5B685E] sm:text-base">
+            {researchContent.about.motivation.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <aside
+          aria-labelledby="current-focus-heading"
+          className="rounded-xl border border-[#285B3A]/20 bg-[#FFFFFF] p-6 sm:p-7 lg:col-span-5"
+        >
+          <div className="flex items-center gap-2 text-xs font-medium text-[#285B3A]">
+            <Sprout className="h-4 w-4" aria-hidden="true" />
+            <span>Current Project Focus</span>
+          </div>
+          <h2
+            id="current-focus-heading"
+            className="mt-2 font-serif text-2xl text-[#202A23]"
+          >
+            {researchConfig.project.title}
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-[#5B685E]">
+            {researchConfig.project.subtitle}
+          </p>
+
+          <dl className="mt-5 space-y-2.5 border-t border-[#202A23]/10 pt-4 text-xs text-[#5B685E]">
+            <div className="flex justify-between gap-4">
+              <dt className="font-semibold text-[#202A23]">Programme</dt>
+              <dd className="text-right">{researchConfig.project.context}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="font-semibold text-[#202A23]">Study Crop</dt>
+              <dd className="text-right">
+                {researchConfig.project.studyCropCommon} (
+                <em>{researchConfig.project.studyCropScientific}</em>)
+              </dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="font-semibold text-[#202A23]">Current Status</dt>
+              <dd className="text-right text-[#285B3A] font-medium">
+                {researchConfig.status.label}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-6">
+            <Link
+              href="/research"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#285B3A] hover:underline"
+            >
+              <span>Read Full Research Overview</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </aside>
+      </div>
+
+      {/* Researcher & Mentor Sections */}
+      <section
+        aria-labelledby="people-heading"
+        className="mt-16 border-t border-[#202A23]/12 pt-12"
+      >
+        <div className="max-w-3xl">
+          <p className="text-xs font-medium text-[#285B3A]">
+            02. Project Team &amp; Guidance
+          </p>
+          <h2
+            id="people-heading"
+            className="mt-1 font-serif text-3xl text-[#202A23]"
+          >
+            Student Researcher &amp; Mentor Acknowledgement
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
+            Researcher and mentor details are managed centrally in{' '}
+            <code className="font-mono text-xs text-[#202A23]">
+              lib/research-config.ts
+            </code>{' '}
+            for safe updating prior to project presentation. Personal phone
+            numbers, home addresses, and student roll numbers are intentionally
+            excluded.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {/* Student Researcher Card */}
+          <article className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <div
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E5F1E7] text-[#285B3A]"
+                aria-hidden="true"
+              >
+                <User className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#285B3A]">
+                  {researcher.roleLabel}
+                </p>
+                <h3 className="font-serif text-xl text-[#202A23]">
+                  {researcher.name}
+                </h3>
+              </div>
+            </div>
+
+            <dl className="mt-5 space-y-2 border-t border-[#202A23]/10 pt-4 text-sm text-[#5B685E]">
+              <div>
+                <dt className="inline font-semibold text-[#202A23]">
+                  School / Affiliation:{' '}
+                </dt>
+                <dd className="inline">{researcher.institution}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#202A23]">
+                  Category:{' '}
+                </dt>
+                <dd className="inline">{researcher.academicLevel}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#202A23]">
+                  Region:{' '}
+                </dt>
+                <dd className="inline">{researcher.location}</dd>
+              </div>
+            </dl>
+
+            <p className="mt-4 text-sm leading-relaxed text-[#5B685E]">
+              {researcher.note}
+            </p>
+          </article>
+
+          {/* Guide / Mentor Acknowledgement Card */}
+          <article className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8">
+            <div className="flex items-center gap-3">
+              <div
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DCECF0] text-[#285B3A]"
+                aria-hidden="true"
+              >
+                <GraduationCap className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#285B3A]">
+                  {mentor.roleLabel}
+                </p>
+                <h3 className="font-serif text-xl text-[#202A23]">
+                  {mentor.name}
+                </h3>
+              </div>
+            </div>
+
+            <dl className="mt-5 space-y-2 border-t border-[#202A23]/10 pt-4 text-sm text-[#5B685E]">
+              <div>
+                <dt className="inline font-semibold text-[#202A23]">
+                  Guidance Context:{' '}
+                </dt>
+                <dd className="inline">{mentor.institution}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#202A23]">
+                  Role:{' '}
+                </dt>
+                <dd className="inline">{mentor.academicLevel}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#202A23]">
+                  Region:{' '}
+                </dt>
+                <dd className="inline">{mentor.location}</dd>
+              </div>
+            </dl>
+
+            <p className="mt-4 text-sm leading-relaxed text-[#5B685E]">
+              {mentor.note}
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* Scientific Integrity & Acknowledgements */}
+      <section
+        aria-labelledby="integrity-heading"
+        className="mt-16 border-t border-[#202A23]/12 pt-12"
+      >
+        <div className="rounded-xl border border-[#202A23]/12 bg-[#E5F1E7]/50 p-6 sm:p-8">
+          <p className="text-xs font-medium text-[#285B3A]">
+            03. Scientific Transparency Standards
+          </p>
+          <h2
+            id="integrity-heading"
+            className="mt-1 font-serif text-3xl text-[#202A23]"
+          >
+            Commitments &amp; Acknowledgements
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#202A23]/85">
+            Farm Origlena operates as an independent student science initiative.
+            No external institutional partnerships, awards, publications, or
+            certifications are claimed. We gratefully acknowledge open-access
+            agricultural research published by ICAR, FAO, and peer-reviewed
+            water-management researchers whose public technical guides inform
+            our experimental design.
+          </p>
+
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {researchContent.about.scientificIntegrityPrinciples.map(
+              (principle) => (
+                <li
+                  key={principle}
+                  className="flex items-start gap-2.5 rounded-lg border border-[#202A23]/10 bg-[#FFFFFF] p-4 text-sm text-[#202A23]"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#285B3A]"
+                    aria-hidden="true"
+                  />
+                  <span className="leading-relaxed">{principle}</span>
+                </li>
+              )
+            )}
+          </ul>
+        </div>
+      </section>
+    </div>
+  );
+}

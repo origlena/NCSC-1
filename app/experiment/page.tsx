@@ -1,0 +1,314 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, CheckSquare, Clock } from 'lucide-react';
+import { ExperimentDiagram } from '@/components/experiment-diagram/ExperimentDiagram';
+import { GroupComparisonVisual } from '@/components/research-cards/GroupComparisonVisual';
+import { methodologyContent } from '@/content/methodology';
+import { researchConfig } from '@/lib/research-config';
+
+export const metadata: Metadata = {
+  title: 'Experimental Design & Methodology',
+  description:
+    'Proposed two-group controlled pot experiment design, materials checklist, 9-step methodology, and controlled variables for Farm Origlena.',
+};
+
+export default function ExperimentPage() {
+  const { experiment } = researchConfig;
+
+  const proposedDesignSpecs = [
+    {
+      label: 'Proposed Replicates per Group',
+      value: `${experiment.proposedPotsPerGroup} pots`,
+      detail: `Group A (${experiment.groupA.potIds.join(', ')}) and Group B (${experiment.groupB.potIds.join(', ')})`,
+    },
+    {
+      label: 'Proposed Total Pots',
+      value: `${experiment.proposedTotalPots} pots`,
+      detail: 'Configurable in lib/research-config.ts if final trial count changes',
+    },
+    {
+      label: 'Study Crop',
+      value: `${researchConfig.project.studyCropCommon} (${researchConfig.project.studyCropScientific})`,
+      detail: 'Single uniform seed batch sown on the same date',
+    },
+    {
+      label: 'Growing Medium & Containers',
+      value: 'Uniform soil & identical pots',
+      detail: `${experiment.growingMediumLabel}; ${experiment.potSpecificationLabel}`,
+    },
+    {
+      label: 'Growing Conditions',
+      value: 'Matched ambient environment',
+      detail: 'Shared sunlight exposure, temperature, and airflow across all pots',
+    },
+    {
+      label: 'Observation Intervals',
+      value: 'Synchronized schedule',
+      detail: experiment.observationIntervalLabel,
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      {/* Page Header */}
+      <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
+        <p className="text-xs font-medium text-[#285B3A]">
+          Experimental Protocol · {researchConfig.status.label}
+        </p>
+        <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
+          Experimental Design &amp; Methodology
+        </h1>
+        <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
+          {methodologyContent.designIntro}
+        </p>
+      </header>
+
+      {/* Protocol Transparency Banner */}
+      <div className="mt-8 rounded-xl border border-[#285B3A]/20 bg-[#DCECF0]/35 p-5 text-sm leading-relaxed text-[#202A23]">
+        <p className="font-semibold text-[#285B3A]">
+          Protocol Status: Proposed Design (Pre-Sowing)
+        </p>
+        <p className="mt-1 text-[#202A23]/85">
+          All steps, replicate counts, and material checklists below document the{' '}
+          <strong>proposed methodology</strong>. None of the active trial steps
+          are marked completed until sowing and physical measurements occur.
+        </p>
+      </div>
+
+      {/* Experimental Groups */}
+      <section aria-labelledby="groups-heading" className="mt-12">
+        <p className="text-xs font-medium text-[#285B3A]">
+          01. Treatment Comparison
+        </p>
+        <h2
+          id="groups-heading"
+          className="mt-1 font-serif text-3xl text-[#202A23]"
+        >
+          Experimental Groups
+        </h2>
+        <div className="mt-6">
+          <GroupComparisonVisual />
+        </div>
+      </section>
+
+      {/* Proposed Experimental Design Specs */}
+      <section
+        aria-labelledby="design-specs-heading"
+        className="mt-16 border-t border-[#202A23]/12 pt-12"
+      >
+        <p className="text-xs font-medium text-[#285B3A]">
+          02. Configurable Parameters
+        </p>
+        <h2
+          id="design-specs-heading"
+          className="mt-1 font-serif text-3xl text-[#202A23]"
+        >
+          Proposed Experimental Design
+        </h2>
+
+        <dl className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {proposedDesignSpecs.map((spec) => (
+            <div
+              key={spec.label}
+              className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5"
+            >
+              <dt className="text-xs font-medium text-[#5B685E]">
+                {spec.label}
+              </dt>
+              <dd className="mt-2 font-serif text-xl text-[#285B3A]">
+                {spec.value}
+              </dd>
+              <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
+                {spec.detail}
+              </p>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Original Experimental Diagram */}
+      <section
+        aria-labelledby="diagram-heading"
+        className="mt-16 border-t border-[#202A23]/12 pt-12"
+      >
+        <p className="text-xs font-medium text-[#285B3A]">
+          03. Visual Schematic
+        </p>
+        <h2
+          id="diagram-heading"
+          className="mt-1 font-serif text-3xl text-[#202A23]"
+        >
+          Experimental Layout &amp; Measurement Flow
+        </h2>
+        <div className="mt-6">
+          <ExperimentDiagram />
+        </div>
+      </section>
+
+      {/* Materials Checklist */}
+      <section
+        aria-labelledby="materials-heading"
+        className="mt-16 border-t border-[#202A23]/12 pt-12"
+      >
+        <div className="max-w-3xl">
+          <p className="text-xs font-medium text-[#285B3A]">
+            04. Equipment &amp; Supplies
+          </p>
+          <h2
+            id="materials-heading"
+            className="mt-1 font-serif text-3xl text-[#202A23]"
+          >
+            Proposed Materials Checklist
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
+            Low-cost, widely accessible materials selected so the trial remains
+            transparent and reproducible in a student setting.
+          </p>
+        </div>
+
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {methodologyContent.materials.map((item) => (
+            <li
+              key={item.id}
+              className="flex items-start gap-3 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5"
+            >
+              <CheckSquare
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#285B3A]"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="text-sm font-semibold text-[#202A23]">
+                  {item.name}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#5B685E]">
+                  {item.purpose}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 9-Step Methodology */}
+      <section
+        id="methodology"
+        aria-labelledby="methodology-heading"
+        className="mt-16 scroll-mt-24 border-t border-[#202A23]/12 pt-12"
+      >
+        <div className="max-w-3xl">
+          <p className="text-xs font-medium text-[#285B3A]">
+            05. Step-by-Step Procedure
+          </p>
+          <h2
+            id="methodology-heading"
+            className="mt-1 font-serif text-3xl text-[#202A23]"
+          >
+            Experimental Methodology
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
+            Each procedural step below is explicitly tagged as{' '}
+            <strong className="font-semibold text-[#202A23]">Proposed</strong>{' '}
+            until verified completion is logged in the Research Journal.
+          </p>
+        </div>
+
+        <ol className="mt-6 space-y-3">
+          {methodologyContent.steps.map((step) => (
+            <li
+              key={step.stepNumber}
+              className="flex flex-col gap-3 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 sm:flex-row sm:items-start sm:justify-between"
+            >
+              <div className="flex gap-4">
+                <span className="font-mono text-sm font-semibold text-[#285B3A] tabular-nums">
+                  {String(step.stepNumber).padStart(2, '0')}.
+                </span>
+                <div>
+                  <h3 className="font-serif text-xl text-[#202A23]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#5B685E]">
+                    {step.detail}
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5 pl-9 font-mono text-xs text-[#5B685E] sm:pl-4">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {step.status === 'completed'
+                    ? 'Completed'
+                    : step.status === 'in_progress'
+                      ? 'In Progress'
+                      : 'Proposed'}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Controlled Variables */}
+      <section
+        aria-labelledby="variables-heading"
+        className="mt-16 border-t border-[#202A23]/12 pt-12"
+      >
+        <div className="max-w-3xl">
+          <p className="text-xs font-medium text-[#285B3A]">
+            06. Experimental Rigour
+          </p>
+          <h2
+            id="variables-heading"
+            className="mt-1 font-serif text-3xl text-[#202A23]"
+          >
+            Controlled Variables
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
+            To isolate the effect of the irrigation scheduling rule, the
+            following seven factors are held constant across Group A and Group B.
+          </p>
+        </div>
+
+        <div className="mt-6 overflow-x-auto rounded-xl border border-[#202A23]/12 bg-[#FFFFFF]">
+          <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+            <thead className="border-b border-[#202A23]/12 bg-[#F8F6EF] text-xs font-semibold text-[#202A23]">
+              <tr>
+                <th className="px-5 py-3.5">Controlled Variable</th>
+                <th className="px-5 py-3.5">Standardization Method</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#202A23]/8">
+              {methodologyContent.controlledVariables.map((item) => (
+                <tr key={item.variable}>
+                  <td className="px-5 py-4 font-medium text-[#202A23]">
+                    {item.variable}
+                  </td>
+                  <td className="px-5 py-4 text-[#5B685E]">
+                    {item.controlMethod}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6">
+          <div>
+            <p className="font-serif text-xl text-[#202A23]">
+              Next: Data Collection Tables &amp; Analysis Framework
+            </p>
+            <p className="mt-1 text-sm text-[#5B685E]">
+              Review the structured log tables, calculation formulas, and chart
+              readiness.
+            </p>
+          </div>
+          <Link
+            href="/data"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#285B3A] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors hover:bg-[#1E462C]"
+          >
+            <span>Open Data &amp; Results</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

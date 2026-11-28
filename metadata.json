@@ -1,0 +1,6 @@
+{
+  "name": "Farm Origlena",
+  "description": "A student-led agricultural research project investigating soil-moisture-informed irrigation scheduling for water conservation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
