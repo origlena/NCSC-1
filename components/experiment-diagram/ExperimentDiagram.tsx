@@ -43,7 +43,7 @@ export function ExperimentDiagram() {
 
           {/* Group A Schedule Bar */}
           <rect x="48" y="92" width="358" height="32" rx="5" fill="#F8F6EF" stroke="#202A23" strokeOpacity="0.12" />
-          <text x="62" y="112" fontSize="11" fill="#202A23" fontFamily="var(--font-mono)">
+          <text x="58" y="112" fontSize="10" fill="#202A23" fontFamily="var(--font-mono)">
             RULE: Fixed interval -&gt; Apply measured volume (mL)
           </text>
 

@@ -1,87 +1,188 @@
 export const researchContent = {
   overview: {
-    heading: 'Research Overview',
-    lead: 'Farm Origlena investigates whether checking root-zone soil moisture prior to watering can reduce cumulative water supplied to mung bean (Vigna radiata) plants without compromising observed growth under controlled pot conditions.',
+    heading: 'Project Overview',
+    lead: 'This study focuses on reducing water waste during irrigation by testing whether watering plants based on actual soil moisture levels works better than following a rigid, fixed timetable.',
     paragraphs: [
-      'Agricultural irrigation frequently follows fixed calendar intervals—watering plants every day or every alternate day with a routine volume—even when temperature, humidity, cloud cover, and plant developmental stage alter how rapidly soil actually dries.',
-      'This student-led National Children’s Science Congress (NCSC) study designs a transparent, low-cost, controlled pot experiment comparing a fixed-schedule irrigation group (Group A) against a soil-moisture-informed irrigation group (Group B). Every experimental parameter, volume applied, and plant growth measurement is structured to be recorded openly before drawing any conclusions.',
+      'Farm Origlena is a student-led agricultural research project created to understand and address real-world farming challenges using simple scientific observation, hands-on experimentation, and affordable tools. Our project explores how soil conditions, weather factors, and watering habits affect plant growth, aiming to encourage practical, eco-friendly, and data-driven farming methods.',
+      'In many small home gardens and farms, watering is done at set times every day regardless of how wet or dry the soil actually is, which often leads to overwatering. The main goal of this project is to conduct a controlled pot experiment comparing a fixed watering schedule against a soil-moisture-informed watering routine using mung bean (Vigna radiata), chosen for its fast germination and suitability for container experiments.',
+      'We hope to demonstrate a clear, affordable, and easy-to-repeat technique for deciding when crops need water. Final conclusions regarding water savings will be drawn once all experimental data have been collected and analyzed.',
     ],
   },
 
   themeAlignment: {
-    heading: 'NCSC Theme Alignment',
+    heading: 'Alignment with the NCSC Theme',
     focalTheme: 'Science and Innovation for Sustainability',
     subTheme: 'Water: Harvesting, Harnessing, Recycling & Conservation',
-    scopeClarification:
-      'Within the broad NCSC sub-theme, this project focuses specifically on irrigation efficiency and water conservation at the root zone—testing whether matching irrigation timing to observed soil moisture lowers total water supplied compared with fixed calendar watering.',
+    researchSubFocus: 'Water Conservation through Efficient Irrigation Practices',
+    conservationConnection:
+      'Agricultural irrigation is an important use of freshwater. Irrigation decisions based only on fixed time intervals may not always reflect the actual moisture requirement of the soil. This study directly addresses water conservation by investigating whether irrigation based on soil moisture conditions can reduce unnecessary water application.',
+    harnessingConnection:
+      'Water harnessing involves making effective use of available water resources. The proposed experiment explores a practical approach to harnessing irrigation water more efficiently by observing soil moisture before deciding when to irrigate—without constructing a water-harvesting structure, focusing instead on improving the efficiency of water already used for irrigation.',
+    inScopeItems: [
+      'Efficient use of irrigation water',
+      'Reduction of unnecessary water application',
+      'Soil-moisture-informed irrigation decisions',
+      'Scientific observation of plant growth',
+      'Low-cost methods of water conservation',
+    ],
     scopeBoundaryNote:
-      'Boundary of inquiry: This experiment does not directly investigate rainwater harvesting, wastewater recycling, or groundwater recharge. Its scope is strictly limited to measuring applied irrigation volumes and plant growth response under two controlled watering schedules.',
+      'Boundary of inquiry: Rainwater harvesting, wastewater recycling, and groundwater recharge are outside the direct experimental scope of this study. Its relevance will be evaluated strictly through experimental observations, water-use measurements, and plant-growth comparisons.',
   },
 
   problemStatement: {
-    heading: 'Problem Statement',
+    heading: 'Problem Statement & Local Relevance',
     summary:
-      'Fixed-schedule irrigation applies water based on elapsed calendar time rather than the actual moisture condition of the soil surrounding plant roots.',
+      'Water is essential for plant growth, yet the amount required depends on soil moisture, growth stage, temperature, and environmental conditions. When irrigation follows only a fixed routine without checking soil moisture, water may be supplied even when sufficient moisture is already present.',
     points: [
       {
-        title: 'Mismatch with soil evaporation demand',
+        title: 'Limits of fixed irrigation routines',
         detail:
-          'Soil dries at different rates depending on ambient temperature, airflow, sunlight, and canopy size. Fixed schedules cannot adjust when cooler or more humid conditions slow soil drying.',
+          'Although watering on a fixed timetable is simple, it does not adapt when soil dries more slowly due to weather, shade, or early growth stage.',
       },
       {
-        title: 'Potential over-application and percolation loss',
+        title: 'Opportunity for observation-based irrigation',
         detail:
-          'When water is applied to soil that already holds adequate moisture, excess water may drain past the root zone without benefiting plant growth.',
+          'Checking root-zone moisture before applying water offers a measurable way to test whether unnecessary irrigation can be reduced.',
       },
       {
-        title: 'Accessibility barrier for small-scale growers',
+        title: 'Replacing assumptions with evidence',
         detail:
-          'Commercial automated irrigation controllers can be expensive or complex. Evaluating simple, repeatable soil-moisture-informed decision rules in a controlled study helps clarify what can be achieved with low-cost tools.',
+          'By measuring exact water volumes supplied and observing plant growth side by side, this study aims to replace watering habits with experimental evidence.',
       },
+    ],
+    whyItMatters: [
+      'Responsible use of freshwater',
+      'Reduction of unnecessary irrigation',
+      'Better understanding of soil-water relationships',
+      'Improved awareness of scientific farming practices',
+      'Development of affordable water-management approaches',
     ],
   },
 
   localRelevance: {
-    heading: 'Local & Educational Relevance',
+    heading: 'Local Relevance — West Bengal & Small-Scale Cultivation',
     paragraphs: [
-      'Mung bean (Vigna radiata) is a short-duration pulse crop widely cultivated across India, including kitchen gardens, smallholder plots, and summer cropping windows where water availability requires careful management. Its rapid germination and clear vegetative milestones make it well suited for a reproducible student-led pot study.',
-      'By documenting every step using accessible measuring cylinders, simple rulers, and calibrated low-cost moisture observation methods, this study aims to produce a transparent educational reference for small-scale cultivation and school-level scientific inquiry. Because local irrigation wastage varies widely by soil type and management practice, this page intentionally refrains from citing unverified local water-loss percentages.',
+      'West Bengal has diverse agricultural conditions, and careful water management is an important consideration in crop cultivation. A simple, low-cost irrigation decision method may be particularly useful for small-scale growers, kitchen gardens, school gardens, and experimental cultivation systems.',
+      'This study uses a controlled pot experiment to investigate the concept on a small scale before considering its possible application in larger agricultural settings. The experiment does not claim to represent all farms or soil types in West Bengal, nor does it cite unverified local water-wastage statistics.',
     ],
   },
 
   researchGap: {
-    heading: 'Research Gap & Student Contribution',
+    heading: 'Research Gap & Proposed Innovation',
     establishedContext:
-      'Soil-moisture-based irrigation scheduling is a well-established scientific and agronomic principle supported by decades of international and Indian field research. This study does not claim to invent a new irrigation technology or represent the first soil-moisture irrigation system.',
+      'Previous Indian and international studies have already established that soil moisture information supports irrigation scheduling and water efficiency. However, advanced systems relying on automated controllers, weather stations, or crop-water models often require equipment, calibration, technical knowledge, or budgets unavailable in small-scale growing environments. This project does not claim to invent soil-moisture-based irrigation.',
     studentContribution:
-      'The contribution of Farm Origlena is a local, controlled, low-cost, and fully reproducible experimental comparison tailored to mung bean in small pots—documenting exact volumes supplied, transparent calculation formulas, and growth parity under everyday resource constraints suitable for student science investigation.',
+      'The innovation of Farm Origlena lies in the local, controlled, and evidence-based evaluation of a simple irrigation scheduling framework in a school-level pot experiment—combining (1) soil moisture observation, (2) a predefined irrigation decision rule, (3) volumetric water measurement, (4) regular plant-growth observations, and (5) fair controlled comparison.',
+    practicalSignificance:
+      'If the experiment shows reduced water application with comparable plant growth, the findings may support further investigation. If the results are inconclusive, they will still provide valuable evidence about the limitations of the method and where measurement precision must improve.',
   },
 
   objectives: [
-    'Design and establish a controlled two-group pot experiment with mung bean (Vigna radiata) maintaining uniform soil medium, pot size, planting date, and ambient exposure across all replicates.',
-    'Calibrate and document a repeatable, low-cost soil-moisture observation method and clear irrigation decision rule for Group B prior to initiating measurements.',
-    'Accurately measure and log cumulative irrigation water volume (in millilitres) supplied to each individual pot in Group A (fixed schedule) and Group B (soil-moisture-informed) throughout the trial period.',
-    'Record plant growth indicators—specifically plant height (cm) and leaf count—at identical observation intervals across both groups.',
-    'Compare mean cumulative water supplied and observed plant growth between Group A and Group B transparently, reporting any water savings, parity, or higher usage without bias.',
+    'To compare a fixed irrigation schedule with a soil-moisture-informed irrigation schedule.',
+    'To measure the total volume of water supplied to mung bean plants under both methods.',
+    'To observe and compare plant growth under the two irrigation approaches.',
+    'To investigate whether soil moisture observations can support more efficient irrigation decisions.',
+    'To evaluate the practicality of a simple, low-cost irrigation scheduling method.',
+    'To identify the limitations and possible improvements of the proposed approach.',
   ],
 
   hypotheses: {
     researchHypothesis:
-      'Soil-moisture-informed irrigation scheduling may reduce the total volume of water supplied compared with a fixed irrigation schedule while maintaining comparable plant growth under controlled conditions.',
+      'Soil-moisture-informed irrigation scheduling may reduce the total volume of water supplied to mung bean plants compared with a fixed irrigation schedule, while maintaining comparable plant growth under controlled pot conditions.',
     nullHypothesis:
-      'The two irrigation scheduling methods will not produce a meaningful difference in water supplied or plant growth under the experimental conditions.',
+      'Soil-moisture-informed irrigation scheduling will not produce a meaningful difference in total water supplied or plant growth compared with the fixed irrigation schedule under the experimental conditions.',
+  },
+
+  discussionAndLimitations: {
+    discussionScenarios: [
+      {
+        title: 'Lower water volume with comparable growth',
+        detail:
+          'May indicate that soil moisture observations can support more efficient irrigation decisions under the controlled pot conditions tested.',
+      },
+      {
+        title: 'Similar water use across both groups',
+        detail:
+          'May suggest that the selected irrigation rules, ambient conditions, or observation method did not produce a clear difference during the study window.',
+      },
+      {
+        title: 'Lower water volume with poorer plant growth',
+        detail:
+          'Requires careful interpretation: reduced water application alone cannot be considered a successful improvement if it negatively affects plant health or growth.',
+      },
+    ],
+    limitations: [
+      {
+        title: 'Small Experimental Scale',
+        detail:
+          'Conducted with a limited number of pots (proposed 8 total); findings cannot be directly generalized to large agricultural fields.',
+      },
+      {
+        title: 'Limited Crop Selection',
+        detail:
+          'Focuses solely on mung bean (Vigna radiata); irrigation requirements and drought tolerance vary across crop species.',
+      },
+      {
+        title: 'Controlled Growing Conditions',
+        detail:
+          'Pot experiments differ from open-field conditions in soil depth, root spread, drainage, and micro-climate exposure.',
+      },
+      {
+        title: 'Measurement Accuracy',
+        detail:
+          'Reliability depends directly on volumetric measurement precision and proper calibration of the chosen moisture observation method.',
+      },
+      {
+        title: 'Limited Experimental Duration',
+        detail:
+          'A 3–4 week observation window may not capture the complete reproductive crop cycle or long-term scheduling effects.',
+      },
+      {
+        title: 'Environmental Variation',
+        detail:
+          'Subtle differences in sunlight, temperature, and pot position may influence plant growth despite rotation and matching.',
+      },
+    ],
+    futureScope: [
+      'Increasing the number of experimental pots for stronger statistical confidence',
+      'Testing the method with additional crop varieties',
+      'Comparing performance across different soil types',
+      'Improving soil-moisture measurement and calibration accuracy',
+      'Investigating affordable electronic sensor-based irrigation monitoring',
+      'Conducting longer experiments across full crop growth cycles',
+      'Testing the approach under field conditions with appropriate guidance',
+      'Exploring rainwater use alongside efficient irrigation scheduling',
+    ],
+  },
+
+  abstractAndConclusion: {
+    abstractParagraphs: [
+      'Water conservation is an important component of sustainable agricultural management. Irrigation performed according to fixed schedules may not always reflect the actual moisture condition of the soil. The present project, conducted under the Farm Origlena research initiative, investigates whether soil-moisture-informed irrigation scheduling can reduce water application while maintaining comparable plant growth.',
+      'A controlled pot experiment is proposed using mung beans (Vigna radiata). Two groups will be compared: one receiving irrigation according to a fixed schedule and another receiving irrigation based on a predefined soil-moisture observation rule. The primary measurement will be the cumulative volume of water supplied to each pot, with plant height, leaf count, and general plant condition recorded as supporting growth parameters.',
+      'The study aims to evaluate a simple, low-cost, and reproducible approach to irrigation scheduling under controlled conditions. Experimental findings are pending and will be incorporated after data collection and analysis.',
+    ],
+    provisionalConclusion:
+      'The proposed investigation is designed to examine the relationship between soil moisture observations and irrigation water use. The final conclusion will depend strictly on observed water-use data and plant-growth measurements; no claim of water conservation effectiveness will be made until the experimental results have been analyzed.',
+    potentialImpact: [
+      'School science gardens',
+      'Small-scale pot cultivation',
+      'Home gardening',
+      'Agricultural awareness and education',
+      'Low-cost irrigation research',
+      'Future development of simple irrigation decision-support methods',
+    ],
   },
 
   about: {
     motivation: [
-      'Water conservation in everyday plant care and small-scale agriculture often starts with a deceptively simple question: are we watering because the soil is dry, or simply because it is the usual time to water?',
-      'Farm Origlena was started to approach practical agricultural questions with patience, transparent protocols, and honest reporting. Rather than jumping to assumed conclusions, the initiative separates planning from observation and commits to publishing data only once measurements are genuinely collected.',
+      'The motivation behind Farm Origlena is to explore whether a simple scientific observation can improve an everyday agricultural practice—checking whether soil actually needs water before irrigating instead of relying on fixed timetables.',
+      'By measuring the water supplied and observing plant growth systematically, this student-led study replaces assumptions with experimental evidence and commits to honest reporting regardless of whether final measurements support the hypothesis.',
     ],
     scientificIntegrityPrinciples: [
-      'Distinguish clearly between planned methodology, verified observations, analysed findings, and final conclusions.',
-      'Never fabricate measurements, percentages, photographs, or completed milestones prior to conducting the trial.',
-      'Report negative or neutral outcomes honestly—a negative water-reduction percentage is never presented as a saving.',
-      'Keep experimental configurations, formulas, and raw logs open for inspection and replication.',
+      'All observations and experimental measurements will be recorded during the actual investigation in a dated research notebook.',
+      'Distinguish clearly between established scientific knowledge, proposed methodology, actual observations, and conclusions drawn from the experiment.',
+      'No experimental results will be estimated, invented, or altered to support the research hypothesis.',
+      'Any seed that fails to germinate, lost plant, or negative water-reduction value will be documented transparently.',
     ],
   },
 } as const;

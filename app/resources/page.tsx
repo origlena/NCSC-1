@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import { ShieldCheck } from 'lucide-react';
+import { CheckSquare, ShieldCheck } from 'lucide-react';
 import { ResourceLibrary } from '@/components/resource-cards/ResourceLibrary';
+import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
 
 export const metadata: Metadata = {
   title: 'Resources, Reports & Official NCSC Links',
   description:
-    'Downloadable research documents (when published), verified references, and official National Children’s Science Congress (NCSC) resources for Farm Origlena.',
+    'Project abstract, research documentation record, downloadable files (when published), verified references, and official DST NCSC 2026–27 guidebook links.',
 };
 
 export default function ResourcesPage() {
@@ -15,15 +16,16 @@ export default function ResourcesPage() {
       {/* Page Header */}
       <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
         <p className="text-xs font-medium text-[#285B3A]">
-          Documentation Library · {researchConfig.status.label}
+          Documentation Library · {researchConfig.project.academicSession} ·{' '}
+          {researchConfig.status.label}
         </p>
         <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
           Resources &amp; References
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
-          Central archive for the final NCSC report, abstract, research poster,
-          methodology documentation, raw dataset exports, and official NCSC
-          guidance.
+          Central archive for the NCSC 2026–27 project report, project abstract,
+          research poster, methodology documentation, measurement dataset, and
+          official DST / FAO technical guidance.
         </p>
       </header>
 
@@ -56,6 +58,80 @@ export default function ResourcesPage() {
       {/* Resource Cards */}
       <section aria-label="Research resource library" className="mt-10">
         <ResourceLibrary />
+      </section>
+
+      {/* Project Abstract & Provisional Conclusion */}
+      <section
+        id="project-abstract"
+        aria-labelledby="abstract-heading"
+        className="mt-16 scroll-mt-24 border-t border-[#202A23]/12 pt-12"
+      >
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
+            <p className="text-xs font-medium text-[#285B3A]">
+              Section 14.1 · Report Summary
+            </p>
+            <h2
+              id="abstract-heading"
+              className="mt-1 font-serif text-3xl text-[#202A23]"
+            >
+              Project Abstract
+            </h2>
+            <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#5B685E] sm:text-base">
+              {researchContent.abstractAndConclusion.abstractParagraphs.map(
+                (paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                )
+              )}
+            </div>
+            <div className="mt-6 border-t border-[#202A23]/10 pt-5">
+              <p className="text-xs font-semibold text-[#202A23]">
+                Provisional Conclusion
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5B685E]">
+                {researchContent.abstractAndConclusion.provisionalConclusion}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-6 lg:col-span-5">
+            <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-7">
+              <p className="text-xs font-medium text-[#285B3A]">
+                Section 15.3 · Archive Protocol
+              </p>
+              <h3 className="mt-1 font-serif text-2xl text-[#202A23]">
+                Research Documentation Record
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
+                Documents maintained as part of the verified project record:
+              </p>
+              <ul className="mt-4 space-y-2 text-sm text-[#202A23]">
+                {researchConfig.documentationChecklist.map((doc) => (
+                  <li key={doc} className="flex items-start gap-2.5">
+                    <CheckSquare
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#285B3A]"
+                      aria-hidden="true"
+                    />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-[#202A23]/12 bg-[#E5F1E7]/50 p-6">
+              <h3 className="font-serif text-xl text-[#202A23]">
+                Potential Educational &amp; Practical Impact
+              </h3>
+              <ul className="mt-3 grid gap-1.5 text-xs text-[#202A23]/85 sm:grid-cols-2">
+                {researchContent.abstractAndConclusion.potentialImpact.map(
+                  (impact) => (
+                    <li key={impact}>· {impact}</li>
+                  )
+                )}
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );

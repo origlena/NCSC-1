@@ -3,6 +3,7 @@ import { DM_Sans, DM_Serif_Display, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/navigation/SiteHeader';
 import { SiteFooter } from '@/components/footer/SiteFooter';
+import { ReadingProgressBar } from '@/components/ui/ReadingProgressBar';
 import { researchConfig } from '@/lib/research-config';
 
 const dmSerif = DM_Serif_Display({
@@ -103,6 +104,7 @@ export default function RootLayout({
         />
 
         <SiteHeader />
+        <ReadingProgressBar />
 
         <main id="main-content" className="flex-1">
           {children}

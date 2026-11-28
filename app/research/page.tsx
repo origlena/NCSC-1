@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { LiteratureReviewSection } from '@/components/research-cards/LiteratureReviewSection';
+import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
+import botanicalMungBeanPlate from '@/src/assets/images/botanical_mung_bean_plate_1795846275922.jpg';
+import westBengalLandscape from '@/src/assets/images/west_bengal_agriculture_landscape_1795846278520.jpg';
 
 export const metadata: Metadata = {
   title: 'Research Overview & Literature Review',
@@ -64,6 +67,17 @@ export default function ResearchPage() {
               <p key={idx}>{paragraph}</p>
             ))}
           </div>
+
+          <div className="mt-8">
+            <EditorialFigure
+              src={botanicalMungBeanPlate}
+              alt="Botanical illustration of Vigna radiata (mung bean) showing trifoliate leaves, yellow blossoms, seed pods, and fibrous root nodules"
+              plateNumber="Plate II · Study Crop Botanical Reference"
+              title="Mung Bean (Vigna radiata)"
+              caption="Botanical specimen plate illustrating the morphology of Vigna radiata—trifoliate leaves, pods, and shallow fibrous root system suitable for 3–4 week controlled pot trials. Illustrative plate, not a photograph of trial plants."
+              aspectClass="aspect-[4/3]"
+            />
+          </div>
         </section>
 
         <aside
@@ -80,29 +94,60 @@ export default function ResearchPage() {
             {researchContent.themeAlignment.heading}
           </h2>
 
-          <dl className="mt-5 space-y-4 border-y border-[#202A23]/10 py-4 text-sm">
+          <dl className="mt-5 space-y-3.5 border-y border-[#202A23]/10 py-4 text-sm">
             <div>
               <dt className="text-xs font-semibold text-[#5B685E]">
-                Focal Theme
+                Focal Theme ({researchConfig.project.academicSession})
               </dt>
-              <dd className="mt-1 font-serif text-lg text-[#285B3A]">
+              <dd className="mt-0.5 font-serif text-lg text-[#285B3A]">
                 {researchContent.themeAlignment.focalTheme}
               </dd>
             </div>
             <div>
               <dt className="text-xs font-semibold text-[#5B685E]">
-                Sub-theme
+                NCSC Theme / Sub-theme
               </dt>
-              <dd className="mt-1 font-serif text-lg text-[#202A23]">
+              <dd className="mt-0.5 font-serif text-lg text-[#202A23]">
                 {researchContent.themeAlignment.subTheme}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold text-[#5B685E]">
+                Project Focus
+              </dt>
+              <dd className="mt-0.5 text-sm font-medium text-[#202A23]">
+                {researchContent.themeAlignment.researchSubFocus}
               </dd>
             </div>
           </dl>
 
-          <p className="mt-4 text-sm leading-relaxed text-[#5B685E]">
-            {researchContent.themeAlignment.scopeClarification}
-          </p>
-          <p className="mt-3 rounded-lg bg-[#F8F6EF] p-3.5 text-xs leading-relaxed text-[#202A23]/85">
+          <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#5B685E]">
+            <p>
+              <strong className="font-semibold text-[#202A23]">
+                Water Conservation:{' '}
+              </strong>
+              {researchContent.themeAlignment.conservationConnection}
+            </p>
+            <p>
+              <strong className="font-semibold text-[#202A23]">
+                Water Harnessing:{' '}
+              </strong>
+              {researchContent.themeAlignment.harnessingConnection}
+            </p>
+          </div>
+
+          <div className="mt-4 border-t border-[#202A23]/10 pt-3.5">
+            <p className="text-xs font-semibold text-[#202A23]">
+              Direct Experimental Scope
+            </p>
+            <ul className="mt-2 space-y-1 text-xs text-[#5B685E]">
+              {researchContent.themeAlignment.inScopeItems.map((item) => (
+                <li key={item}>· {item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="mt-4 rounded-lg bg-[#F8F6EF] p-3.5 text-xs leading-relaxed text-[#202A23]/85">
             {researchContent.themeAlignment.scopeBoundaryNote}
           </p>
         </aside>
@@ -147,15 +192,50 @@ export default function ResearchPage() {
           ))}
         </div>
 
-        {/* Local Relevance */}
-        <div className="mt-10 rounded-xl border border-[#202A23]/12 bg-[#E5F1E7]/50 p-6 sm:p-8">
-          <h3 className="font-serif text-2xl text-[#202A23]">
-            {researchContent.localRelevance.heading}
-          </h3>
-          <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-[#202A23]/85 sm:text-base">
-            {researchContent.localRelevance.paragraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
+        <div className="mt-10">
+          <EditorialFigure
+            src={westBengalLandscape}
+            alt="Editorial watercolor-and-ink landscape illustrating small-scale eastern Indian pulse and vegetable plots with gentle irrigation channels"
+            plateNumber="Plate III · Regional Agricultural Context"
+            title="Small-Scale Cultivation & Irrigation Stewardship"
+            caption="Editorial landscape illustration reflecting small-scale eastern Indian kitchen gardens and pulse plots where practical, low-cost irrigation scheduling is most relevant. Conceptual artwork—not a field-site photograph."
+            aspectClass="aspect-[16/9]"
+          />
+        </div>
+
+        {/* Local Relevance & Why This Problem Matters */}
+        <div className="mt-8 grid gap-6 lg:grid-cols-12">
+          <div className="rounded-xl border border-[#202A23]/12 bg-[#E5F1E7]/50 p-6 sm:p-8 lg:col-span-7">
+            <h3 className="font-serif text-2xl text-[#202A23]">
+              {researchContent.localRelevance.heading}
+            </h3>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#202A23]/85 sm:text-base">
+              {researchContent.localRelevance.paragraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-5">
+            <h3 className="font-serif text-2xl text-[#202A23]">
+              Why This Problem Matters
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
+              Efficient irrigation scheduling can contribute to:
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#202A23]">
+              {researchContent.problemStatement.whyItMatters.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-xs text-[#285B3A]"
+                  >
+                    —
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -214,10 +294,13 @@ export default function ResearchPage() {
 
           <div className="rounded-xl border border-[#285B3A]/25 bg-[#FFFFFF] p-6">
             <h3 className="font-serif text-xl text-[#285B3A]">
-              Student Research Contribution
+              Proposed Innovation &amp; Contribution
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[#5B685E]">
               {researchContent.researchGap.studentContribution}
+            </p>
+            <p className="mt-3 border-t border-[#202A23]/10 pt-3 text-xs leading-relaxed text-[#5B685E]">
+              {researchContent.researchGap.practicalSignificance}
             </p>
           </div>
         </div>

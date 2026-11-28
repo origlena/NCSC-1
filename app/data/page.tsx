@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { Calculator, Database, Info } from 'lucide-react';
 import { ResearchChartsSection } from '@/components/charts/ResearchChartsSection';
 import { DataTablesSection } from '@/components/data-tables/DataTablesSection';
+import { MeasurementWorkflowDiagram } from '@/components/diagrams/MeasurementWorkflowDiagram';
 import { experimentDataset } from '@/content/methodology';
+import { researchContent } from '@/content/research';
 import { validateExperimentDataset } from '@/lib/data-validation';
 import { researchConfig } from '@/lib/research-config';
 
@@ -66,6 +68,14 @@ export default function DataPage() {
           </div>
         </section>
       )}
+
+      {/* Animated Measurement-to-Analysis Pipeline */}
+      <section aria-labelledby="pipeline-heading" className="mt-10">
+        <h2 id="pipeline-heading" className="sr-only">
+          Measurement-to-Analysis Pipeline
+        </h2>
+        <MeasurementWorkflowDiagram />
+      </section>
 
       {/* Structured Data Tables */}
       <section aria-labelledby="tables-heading" className="mt-12">
@@ -257,6 +267,99 @@ export default function DataPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Discussion Framework, Limitations & Future Scope (Section 13) */}
+      <section
+        aria-labelledby="discussion-limitations-heading"
+        className="mt-16 border-t border-[#202A23]/12 pt-12"
+      >
+        <div className="max-w-3xl">
+          <p className="text-xs font-medium text-[#285B3A]">
+            04. Interpretation Framework &amp; Boundaries
+          </p>
+          <h2
+            id="discussion-limitations-heading"
+            className="mt-1 font-serif text-3xl text-[#202A23]"
+          >
+            Discussion Criteria, Limitations &amp; Future Scope
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
+            The final discussion will be written strictly after measurements are
+            completed and analyzed. The interpretation framework and study
+            limitations below are established in advance to prevent confirmation
+            bias.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {researchContent.discussionAndLimitations.discussionScenarios.map(
+            (scenario, index) => (
+              <article
+                key={scenario.title}
+                className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6"
+              >
+                <p className="font-mono text-xs text-[#285B3A]">
+                  Outcome Case 0{index + 1}
+                </p>
+                <h3 className="mt-2 font-serif text-xl text-[#202A23]">
+                  {scenario.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
+                  {scenario.detail}
+                </p>
+              </article>
+            )
+          )}
+        </div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
+            <h3 className="font-serif text-2xl text-[#202A23]">
+              Limitations of the Study
+            </h3>
+            <ol className="mt-4 space-y-3 text-sm">
+              {researchContent.discussionAndLimitations.limitations.map(
+                (limitation, idx) => (
+                  <li key={limitation.title} className="flex gap-3">
+                    <span className="font-mono text-xs font-semibold text-[#285B3A] tabular-nums">
+                      0{idx + 1}.
+                    </span>
+                    <p className="leading-relaxed text-[#5B685E]">
+                      <strong className="font-semibold text-[#202A23]">
+                        {limitation.title}:{' '}
+                      </strong>
+                      {limitation.detail}
+                    </p>
+                  </li>
+                )
+              )}
+            </ol>
+          </div>
+
+          <div className="rounded-xl border border-[#202A23]/12 bg-[#E5F1E7]/50 p-6 sm:p-8 lg:col-span-5">
+            <h3 className="font-serif text-2xl text-[#202A23]">Future Scope</h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
+              Planned avenues for extending this investigation beyond the
+              initial pot trial:
+            </p>
+            <ul className="mt-4 space-y-2 text-sm text-[#202A23]">
+              {researchContent.discussionAndLimitations.futureScope.map(
+                (item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-xs text-[#285B3A]"
+                    >
+                      ·
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                )
+              )}
+            </ul>
           </div>
         </div>
       </section>

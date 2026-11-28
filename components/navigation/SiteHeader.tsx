@@ -99,7 +99,15 @@ export function SiteHeader() {
               >
                 {item.label}
                 {isActive && (
-                  <span
+                  <motion.span
+                    layoutId={
+                      prefersReducedMotion ? undefined : 'active-nav-underline'
+                    }
+                    transition={{
+                      type: 'spring',
+                      stiffness: 380,
+                      damping: 32,
+                    }}
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#285B3A]"
                   />

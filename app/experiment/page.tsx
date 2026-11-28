@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckSquare, Clock } from 'lucide-react';
+import { PotRotationDiagram } from '@/components/diagrams/PotRotationDiagram';
 import { ExperimentDiagram } from '@/components/experiment-diagram/ExperimentDiagram';
 import { GroupComparisonVisual } from '@/components/research-cards/GroupComparisonVisual';
+import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { methodologyContent } from '@/content/methodology';
 import { researchConfig } from '@/lib/research-config';
+import controlledPotPlate from '@/src/assets/images/controlled_pot_setup_illustration_1795846278049.jpg';
 
 export const metadata: Metadata = {
   title: 'Experimental Design & Methodology',
@@ -42,8 +45,8 @@ export default function ExperimentPage() {
       detail: 'Shared sunlight exposure, temperature, and airflow across all pots',
     },
     {
-      label: 'Observation Intervals',
-      value: 'Synchronized schedule',
+      label: 'Planned Duration & Intervals',
+      value: experiment.proposedDurationLabel,
       detail: experiment.observationIntervalLabel,
     },
   ];
@@ -124,6 +127,16 @@ export default function ExperimentPage() {
             </div>
           ))}
         </dl>
+        <div className="mt-8">
+          <EditorialFigure
+            src={controlledPotPlate}
+            alt="Minimalist editorial illustration of eight uniform experimental pots arranged in two rows with a graduated measuring cylinder, ruler, and field notebook"
+            plateNumber="Plate IV · Conceptual Bench Layout"
+            title="Controlled Pot Experiment & Measurement Apparatus"
+            caption="Conceptual illustration of the planned two-group bench setup (Group A and Group B replicates), graduated volumetric measuring cylinder, plant-height ruler, and field logbook. Illustrative visual—physical sowing has not yet taken place."
+            aspectClass="aspect-[16/9]"
+          />
+        </div>
       </section>
 
       {/* Original Experimental Diagram */}
@@ -140,8 +153,9 @@ export default function ExperimentPage() {
         >
           Experimental Layout &amp; Measurement Flow
         </h2>
-        <div className="mt-6">
+        <div className="mt-6 space-y-8">
           <ExperimentDiagram />
+          <PotRotationDiagram />
         </div>
       </section>
 
@@ -246,7 +260,7 @@ export default function ExperimentPage() {
         </ol>
       </section>
 
-      {/* Controlled Variables */}
+      {/* Experimental Variables */}
       <section
         aria-labelledby="variables-heading"
         className="mt-16 border-t border-[#202A23]/12 pt-12"
@@ -259,15 +273,52 @@ export default function ExperimentPage() {
             id="variables-heading"
             className="mt-1 font-serif text-3xl text-[#202A23]"
           >
-            Controlled Variables
+            Experimental &amp; Controlled Variables
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
-            To isolate the effect of the irrigation scheduling rule, the
-            following seven factors are held constant across Group A and Group B.
+            Water use will not be evaluated independently of plant growth,
+            because reduced water supplied is meaningful only when plants remain
+            comparable and healthy.
           </p>
         </div>
 
-        <div className="mt-6 overflow-x-auto rounded-xl border border-[#202A23]/12 bg-[#FFFFFF]">
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6">
+            <p className="font-mono text-xs text-[#285B3A]">
+              Independent Variable
+            </p>
+            <h3 className="mt-1 font-serif text-xl text-[#202A23]">
+              {methodologyContent.independentVariable.name}
+            </h3>
+            <ul className="mt-3 space-y-1.5 text-sm text-[#5B685E]">
+              {methodologyContent.independentVariable.levels.map((level) => (
+                <li key={level}>· {level}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6">
+            <p className="font-mono text-xs text-[#285B3A]">
+              Dependent Variables
+            </p>
+            <h3 className="mt-1 font-serif text-xl text-[#202A23]">
+              Primary &amp; Supporting Measurements
+            </h3>
+            <ul className="mt-3 space-y-1.5 text-sm text-[#5B685E]">
+              {methodologyContent.dependentVariables.map((item) => (
+                <li key={item.name} className="flex justify-between gap-4">
+                  <span className="text-[#202A23]">{item.name}</span>
+                  <span className="text-xs text-[#5B685E]">{item.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <h3 className="mt-8 font-serif text-2xl text-[#202A23]">
+          Controlled Variables ({methodologyContent.controlledVariables.length})
+        </h3>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-[#202A23]/12 bg-[#FFFFFF]">
           <table className="w-full min-w-[540px] border-collapse text-left text-sm">
             <thead className="border-b border-[#202A23]/12 bg-[#F8F6EF] text-xs font-semibold text-[#202A23]">
               <tr>

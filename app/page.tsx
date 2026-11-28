@@ -7,13 +7,16 @@ import {
   FlaskConical,
   HelpCircle,
 } from 'lucide-react';
+import { SoilWaterCycleDiagram } from '@/components/diagrams/SoilWaterCycleDiagram';
 import { HeroIllustration } from '@/components/hero/HeroIllustration';
 import { AtAGlanceCards } from '@/components/research-cards/AtAGlanceCards';
 import { GroupComparisonVisual } from '@/components/research-cards/GroupComparisonVisual';
 import { ResearchTimeline } from '@/components/timeline/ResearchTimeline';
+import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { SectionReveal } from '@/components/ui/SectionReveal';
 import { journalEntries } from '@/content/journal';
 import { researchConfig } from '@/lib/research-config';
+import soilMoisturePlate from '@/src/assets/images/soil_moisture_profile_plate_1795846275884.jpg';
 
 const RESEARCH_HIGHLIGHTS = [
   {
@@ -35,7 +38,7 @@ const RESEARCH_HIGHLIGHTS = [
   {
     title: 'Methodology',
     description:
-      'Follow the 9-step protocol, proposed materials checklist, and 7 controlled environmental variables.',
+      'Follow the 9-step protocol, proposed materials checklist, and 8 controlled experimental variables.',
     href: '/experiment#methodology',
     icon: ClipboardList,
     cta: 'View Methodology',
@@ -155,6 +158,19 @@ export default function HomePage() {
 
           <div className="mt-10">
             <GroupComparisonVisual />
+          </div>
+
+          <div className="mt-10 grid gap-8">
+            <EditorialFigure
+              src={soilMoisturePlate}
+              alt="Illustrative botanical cross-section showing topsoil, active mung bean root zone, subsoil, and pale blue moisture wetting front"
+              plateNumber="Plate I · Conceptual Cross-Section"
+              title="Soil Horizon & Root-Zone Wetting Profile"
+              caption="Illustrative botanical cross-section showing topsoil, active root zone, and subsoil moisture distribution. Conceptual reference visual—not an observed trial measurement."
+              aspectClass="aspect-[16/9]"
+            />
+
+            <SoilWaterCycleDiagram />
           </div>
         </section>
       </SectionReveal>

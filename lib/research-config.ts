@@ -42,7 +42,9 @@ export const researchConfig = {
     name: 'Farm Origlena',
     tagline: 'Student-Led Agricultural & Water Conservation Research',
     initiativeSummary:
-      'Farm Origlena is an agricultural research initiative exploring practical farming challenges through scientific observation, experimentation, and low-cost approaches.',
+      'Farm Origlena is a student-led agricultural research project created to understand and address real-world farming challenges using simple scientific observation, hands-on experimentation, and affordable tools.',
+    finalStatement:
+      'Scientific water conservation begins with understanding when, where, and how much water a plant actually needs.',
   },
 
   project: {
@@ -52,8 +54,10 @@ export const researchConfig = {
     researchQuestion:
       'Can soil-moisture-informed irrigation scheduling reduce the total volume of water supplied to mung bean plants compared with a fixed irrigation schedule, while maintaining comparable plant growth under controlled pot conditions?',
     context: "National Children's Science Congress (NCSC), India",
+    academicSession: '2026–2027',
     focalTheme: 'Science and Innovation for Sustainability',
     subTheme: 'Water: Harvesting, Harnessing, Recycling & Conservation',
+    researchSubFocus: 'Water Conservation through Efficient Irrigation Practices',
     researchFocus: 'Water Conservation',
     studyCropCommon: 'Mung Bean',
     studyCropScientific: 'Vigna radiata',
@@ -66,9 +70,10 @@ export const researchConfig = {
     shortLabel: 'Planning Stage',
     dataCollected: false,
     experimentCompleted: false,
-    lastUpdatedNote: 'Protocol finalized prior to sowing; experimental trial not yet initiated.',
+    lastUpdatedNote:
+      'Academic Session 2026–2027 protocol prepared; experimental trial not yet initiated.',
     transparencyStatement:
-      'This study is currently in the planning and protocol preparation phase. No experimental measurements, water-saving percentages, or trial photographs have been recorded yet. Actual observations and analysed outcomes will be published only after controlled measurements are completed.',
+      'This study is currently in the planning and protocol preparation phase. No experimental measurements, water-saving percentages, or trial photographs have been recorded yet. Final conclusions regarding water savings will be drawn only after all experimental data have been collected and analyzed.',
   },
 
   experiment: {
@@ -79,7 +84,7 @@ export const researchConfig = {
       name: 'Group A — Fixed-Schedule Irrigation',
       shortName: 'Fixed-Schedule Irrigation',
       ruleSummary:
-        'Irrigated with a predetermined, uniform volume of water at fixed calendar intervals regardless of day-to-day variations in pot soil moisture.',
+        'Plants receive irrigation according to a predefined calendar schedule and documented water volume established before the experiment begins, serving as the comparison group.',
       potIds: ['A1', 'A2', 'A3', 'A4'],
     },
     groupB: {
@@ -87,15 +92,19 @@ export const researchConfig = {
       name: 'Group B — Soil-Moisture-Informed Irrigation',
       shortName: 'Soil-Moisture-Informed Irrigation',
       ruleSummary:
-        'Soil moisture is checked at the same observation intervals using a calibrated low-cost observation method; water is supplied only when moisture falls below the defined threshold.',
+        'Plants receive irrigation according to a predefined soil-moisture observation rule using a calibrated pot-mass approach or a suitable low-cost soil moisture sensor, kept consistent throughout the trial.',
       potIds: ['B1', 'B2', 'B3', 'B4'],
     },
+    proposedDurationLabel: 'Approximately 3 to 4 weeks',
     proposedDurationDays: null as number | null,
     proposedStartDate: null as string | null,
     proposedEndDate: null as string | null,
-    observationIntervalLabel: 'Uniform scheduled observation intervals (to be finalized prior to sowing)',
-    growingMediumLabel: 'Uniform soil type and equal measured mass/volume per pot',
-    potSpecificationLabel: 'Identical pot dimensions, material, and drainage configuration',
+    observationIntervalLabel:
+      'Regular, predefined observation intervals documented prior to sowing',
+    growingMediumLabel:
+      'Uniform garden soil or selected growing medium in equal quantities per pot',
+    potSpecificationLabel:
+      '8 similar pots with matching size and drainage holes; positions periodically rotated to reduce location variation',
   },
 
   journeyStages: [
@@ -104,7 +113,7 @@ export const researchConfig = {
       stepNumber: '01',
       title: 'Problem Identification',
       shortDescription:
-        'Defined the irrigation scheduling challenge and aligned the inquiry with NCSC water conservation goals.',
+        'Defined the irrigation scheduling challenge, local West Bengal relevance, and NCSC water conservation alignment.',
       status: 'completed',
     },
     {
@@ -112,7 +121,7 @@ export const researchConfig = {
       stepNumber: '02',
       title: 'Literature Review',
       shortDescription:
-        'Reviewed Indian, international, and FAO technical literature on crop water requirements and soil-moisture scheduling.',
+        'Reviewed Indian studies (Kumar et al. 2017; Tyagi et al. 2012), global reviews (Datta & Taghvaeian 2023; Gu et al. 2020), and FAO guidance.',
       status: 'completed',
     },
     {
@@ -120,7 +129,7 @@ export const researchConfig = {
       stepNumber: '03',
       title: 'Research Question',
       shortDescription:
-        'Formulated the testable research question, measurable objectives, and null/alternative hypotheses.',
+        'Formulated the testable research question, six objectives, variables, and research/null hypotheses.',
       status: 'completed',
     },
     {
@@ -128,7 +137,7 @@ export const researchConfig = {
       stepNumber: '04',
       title: 'Experimental Design',
       shortDescription:
-        'Drafted the controlled two-group pot protocol, variable controls, and measurement log schema (final pre-sowing calibration pending).',
+        'Documented the 8-pot protocol, materials list, controlled variables, and logging sheets (final pre-sowing calibration pending).',
       status: 'in_progress',
     },
     {
@@ -136,7 +145,7 @@ export const researchConfig = {
       stepNumber: '05',
       title: 'Data Collection',
       shortDescription:
-        'Pending sowing and daily/scheduled logging of irrigation volumes, soil moisture readings, and mung bean growth.',
+        'Pending sowing and systematic 3–4 week logging of water volumes (mL), soil moisture checks, and mung bean growth.',
       status: 'pending',
     },
     {
@@ -144,7 +153,7 @@ export const researchConfig = {
       stepNumber: '06',
       title: 'Data Analysis',
       shortDescription:
-        'Pending completion of trial observations to compute group means, water volume comparisons, and growth parity.',
+        'Pending completion of trial observations to compute group means, relative water reduction (%), and growth parity.',
       status: 'pending',
     },
     {
@@ -152,33 +161,46 @@ export const researchConfig = {
       stepNumber: '07',
       title: 'Conclusion',
       shortDescription:
-        'Pending evidence-based evaluation of hypotheses, study limitations, and final NCSC report preparation.',
+        'Pending evidence-based evaluation of hypotheses, limitations review, and final NCSC 2026–2027 report completion.',
       status: 'pending',
     },
   ] as JourneyStage[],
 
   /**
-   * Editable researcher and mentor information.
-   * Keep personal phone numbers, home addresses, and student roll numbers out of public code.
+   * Public researcher and mentor information synced with the NCSC 2026–2027 report.
+   * Sensitive identifiers (phone numbers, home addresses, and student roll numbers)
+   * are intentionally excluded from public display for student privacy.
    */
   people: {
     researcher: {
       roleLabel: 'Student Researcher',
-      name: 'Configurable in research-config.ts (Student Lead — Farm Origlena)',
-      institution: 'School / Institution details to be updated before submission',
-      location: 'India',
-      academicLevel: 'NCSC Student Participant',
-      note: 'Leading experimental design, controlled pot trials, observation logging, and data documentation.',
+      name: 'Jarjish Alam',
+      institution: 'PM SHRI Jawahar Navodaya Vidyalaya',
+      location: 'Dakshin Dinajpur, West Bengal, India',
+      academicLevel: 'Class X · Academic Session 2026–2027',
+      note: 'Leading the Farm Origlena NCSC investigation, controlled pot experiment design, systematic water-use logging, and plant-growth documentation.',
     } as ResearcherProfile,
     mentor: {
       roleLabel: 'Research Guide / Mentor',
-      name: 'Configurable in research-config.ts (Guide Teacher / Mentor)',
-      institution: 'School / Academic Guidance',
-      location: 'India',
-      academicLevel: 'Project Mentor',
-      note: 'Providing methodological guidance, experimental review, and scientific reporting feedback.',
+      name: 'Project Guide Teacher (PM SHRI Jawahar Navodaya Vidyalaya)',
+      institution: 'PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur',
+      location: 'West Bengal, India',
+      academicLevel: 'NCSC Guide Teacher / Mentor',
+      note: 'Providing guidance on fixed-schedule calibration, experimental setup approval, and scientific reporting standards.',
     } as ResearcherProfile,
   },
+
+  documentationChecklist: [
+    'Research planning notes',
+    'Experimental design and approved methodology',
+    'Materials and equipment record',
+    'Dated laboratory or field notebook',
+    'Original water-use measurements',
+    'Plant-growth observation sheets',
+    'Photographs of the experimental setup',
+    'Data analysis and graphs',
+    'Final experimental report',
+  ],
 
   resources: [
     {
@@ -186,75 +208,86 @@ export const researchConfig = {
       title: 'Final Research Report',
       category: 'Document',
       description:
-        'Complete NCSC project report covering background, methodology, empirical data, analysis, and conclusions.',
+        'Complete NCSC 2026–2027 project report covering project overview, literature review, methodology, empirical measurements, discussion, and final conclusions.',
       format: 'PDF',
       available: false,
       pendingNote:
-        'Pending completion of the experimental trial, data analysis, and final manuscript review.',
+        'Report structure and methodology are prepared; final PDF will be published after experimental data collection and analysis.',
     },
     {
       id: 'abstract',
-      title: 'Research Abstract',
+      title: 'Project Abstract',
       category: 'Document',
       description:
-        'Concise structured summary of the research question, experimental methods, key findings, and limitations.',
-      format: 'PDF',
-      available: false,
-      pendingNote:
-        'Will be published once experimental results are recorded so findings are accurately represented.',
+        'Structured project abstract summarizing the research question, 8-pot mung bean comparison, measured variables, and provisional scope.',
+      format: 'Web Abstract (PDF Pending)',
+      available: true,
+      href: '/resources#project-abstract',
+      isExternal: false,
     },
     {
       id: 'poster',
       title: 'Research Poster',
       category: 'Document',
       description:
-        'Visual presentation layout summarizing experimental setup, irrigation protocol, charts, and conclusions for NCSC presentation.',
+        'Visual presentation layout summarizing experimental setup, irrigation protocol, empirical graphs, and conclusions for NCSC presentation.',
       format: 'PDF',
       available: false,
-      pendingNote: 'Pending empirical charts and verified trial photographs.',
+      pendingNote: 'Pending verified experimental charts and trial photographs.',
     },
     {
       id: 'methodology-doc',
       title: 'Experimental Methodology Protocol',
       category: 'Document',
       description:
-        'Step-by-step controlled pot study protocol, controlled variables checklist, and irrigation logging procedure.',
+        'Detailed pot preparation, seed sowing, irrigation calibration, controlled variables, and notebook recording procedures.',
       format: 'Web Protocol (PDF Pending)',
-      available: false,
-      pendingNote:
-        'Proposed methodology is viewable on the Experiment page; printable PDF will be posted after pre-sowing calibration.',
+      available: true,
+      href: '/experiment',
+      isExternal: false,
     },
     {
       id: 'data-summary',
       title: 'Data Summary & Measurement Dataset',
       category: 'Dataset',
       description:
-        'Structured CSV/JSON dataset containing pot-level irrigation volumes, soil moisture checks, and mung bean growth records.',
+        'Structured CSV/JSON dataset containing pot-level irrigation volumes (mL), soil moisture checks, and mung bean growth records.',
       format: 'CSV / JSON',
       available: false,
       pendingNote:
-        'No experimental measurements have been recorded yet. Dataset files will be released upon completion of data collection.',
+        'No experimental measurements have been recorded yet. Dataset files will be released upon completion of the 3–4 week trial.',
     },
     {
       id: 'references-bib',
       title: 'Research References & Literature List',
       category: 'Reference',
       description:
-        'Verified bibliography of Indian research, international irrigation studies, and FAO technical guidelines.',
+        'Verified bibliography covering Indian research (Kumar et al. 2017; Tyagi et al. 2012), global reviews (Datta & Taghvaeian 2023; Gu et al. 2020), and official guidance.',
       format: 'Web Reference List',
       available: true,
       href: '/research#literature-review',
       isExternal: false,
     },
     {
-      id: 'ncsc-guidebook',
-      title: 'Official NCSC Portal & Activity Guidebook',
+      id: 'fao-handbook',
+      title: 'FAO Technical Handbook — Irrigation Scheduling',
       category: 'Official Guidance',
       description:
-        'Official portal of the National Children’s Science Congress (NCSTC, Department of Science and Technology, Government of India) hosting programme guidelines and activity guidebooks.',
-      format: 'External Website',
+        'Food and Agriculture Organization (FAO) Technical Handbook on Pressurized Irrigation Techniques covering soil-water status and irrigation scheduling principles.',
+      format: 'External PDF',
       available: true,
-      href: 'https://n-csc.in',
+      href: 'https://www.fao.org/4/a1336e/a1336e.pdf',
+      isExternal: true,
+    },
+    {
+      id: 'ncsc-guidebook',
+      title: "Official NCSC Activity Guidebook (2026–27)",
+      category: 'Official Guidance',
+      description:
+        "Activity Guidebook for National Children's Science Congress 2026–27 published by the Department of Science and Technology (DST), Government of India.",
+      format: 'External PDF',
+      available: true,
+      href: 'https://dst.gov.in/sites/default/files/Activity-Guidebook-for-NCSC-2026-27_0.pdf',
       isExternal: true,
     },
   ] as ResourceItem[],

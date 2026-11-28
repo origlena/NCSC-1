@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, GraduationCap, Sprout, User } from 'lucide-react';
+import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
+import westBengalLandscape from '@/src/assets/images/west_bengal_agriculture_landscape_1795846278520.jpg';
 
 export const metadata: Metadata = {
   title: 'About Farm Origlena',
@@ -27,6 +29,19 @@ export default function AboutPage() {
           {researchConfig.brand.initiativeSummary}
         </p>
       </header>
+
+      {/* Regional Context Plate */}
+      <div className="mt-10">
+        <EditorialFigure
+          src={westBengalLandscape}
+          alt="Calm editorial watercolor-and-ink landscape illustrating small-scale eastern Indian pulse and vegetable plots"
+          plateNumber="Plate · Farm Origlena Initiative"
+          title="Rooted in Practical, Small-Scale Water Conservation"
+          caption="Editorial illustration representing the eastern Indian agricultural context inspiring this student-led NCSC study in Dakshin Dinajpur, West Bengal. Conceptual artwork—not an experimental photograph."
+          aspectClass="aspect-[16/9]"
+          priority
+        />
+      </div>
 
       {/* Initiative Overview & Research Motivation */}
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
@@ -75,6 +90,12 @@ export default function AboutPage() {
               <dd className="text-right">{researchConfig.project.context}</dd>
             </div>
             <div className="flex justify-between gap-4">
+              <dt className="font-semibold text-[#202A23]">Academic Session</dt>
+              <dd className="text-right font-mono tabular-nums">
+                {researchConfig.project.academicSession}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-4">
               <dt className="font-semibold text-[#202A23]">Study Crop</dt>
               <dd className="text-right">
                 {researchConfig.project.studyCropCommon} (
@@ -117,13 +138,12 @@ export default function AboutPage() {
             Student Researcher &amp; Mentor Acknowledgement
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
-            Researcher and mentor details are managed centrally in{' '}
+            Student researcher and guidance details are maintained in{' '}
             <code className="font-mono text-xs text-[#202A23]">
               lib/research-config.ts
-            </code>{' '}
-            for safe updating prior to project presentation. Personal phone
-            numbers, home addresses, and student roll numbers are intentionally
-            excluded.
+            </code>
+            . Personal phone numbers, home addresses, and student roll numbers
+            are intentionally omitted from public web pages.
           </p>
         </div>
 
@@ -260,6 +280,15 @@ export default function AboutPage() {
               )
             )}
           </ul>
+
+          <blockquote className="mt-8 border-t border-[#202A23]/12 pt-6 text-center">
+            <p className="font-serif text-xl italic leading-relaxed text-[#285B3A] sm:text-2xl">
+              &ldquo;{researchConfig.brand.finalStatement}&rdquo;
+            </p>
+            <footer className="mt-2 text-xs text-[#5B685E]">
+              {researchConfig.brand.name} · NCSC {researchConfig.project.academicSession}
+            </footer>
+          </blockquote>
         </div>
       </section>
     </div>

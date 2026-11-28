@@ -22,55 +22,60 @@ export interface ControlledVariable {
 
 export const methodologyContent = {
   designIntro:
-    'The proposed protocol uses a paired two-group controlled pot design. All proposed numerical parameters (such as pot count per group and observation schedule) are defined in a single configuration file so the website remains accurate if field adjustments are made prior to sowing.',
+    'The study will be conducted as a controlled pot experiment over approximately 3 to 4 weeks comparing fixed-schedule irrigation (Group A) against soil-moisture-informed irrigation (Group B). All proposed values are configured centrally so the website remains accurate if adjustments are made with the project guide prior to sowing.',
 
   materials: [
     {
       id: 'seeds',
       name: 'Mung bean seeds (Vigna radiata)',
-      purpose: 'Single uniform seed batch to minimize genetic variation across pots.',
+      purpose: 'Experimental crop selected from a single uniform variety.',
     },
     {
       id: 'pots',
-      name: 'Experimental pots',
-      purpose: `Proposed ${researchConfig.experiment.proposedTotalPots} identical pots (${researchConfig.experiment.proposedPotsPerGroup} per group) with uniform size and drainage holes.`,
+      name: `${researchConfig.experiment.proposedTotalPots} similar pots with drainage holes`,
+      purpose: `Experimental units (${researchConfig.experiment.proposedPotsPerGroup} per group, labeled A1–A4 and B1–B4).`,
     },
     {
       id: 'soil',
-      name: 'Uniform growing medium (soil)',
-      purpose: 'Homogenized soil batch weighed or measured equally into every pot.',
+      name: 'Uniform garden soil or selected growing medium',
+      purpose: 'Plant growth medium added in equal quantities to every pot.',
     },
     {
       id: 'measuring-cylinder',
-      name: 'Measuring cylinder',
-      purpose: 'Accurate volumetric measurement (mL) of every irrigation application.',
-    },
-    {
-      id: 'ruler',
-      name: 'Ruler (centimetre / millimetre scale)',
-      purpose: 'Consistent measurement of plant height from soil surface to apical shoot.',
+      name: 'Measuring cylinder or graduated measuring cup',
+      purpose: 'Accurate volumetric measurement (mL) of every irrigation event.',
     },
     {
       id: 'weighing-scale',
       name: 'Digital weighing scale (if available)',
-      purpose: 'Optional verification of uniform initial soil mass and gravimetric moisture checks.',
+      purpose: 'Pot-mass observation as a calibrated indirect moisture indicator and equal soil weighing.',
       conditional: true,
     },
     {
-      id: 'moisture-sensor',
-      name: 'Low-cost soil moisture sensor (if used)',
-      purpose: 'Optional calibrated sensor or structured manual moisture check for Group B threshold assessment.',
-      conditional: true,
+      id: 'ruler',
+      name: 'Ruler or measuring scale',
+      purpose: 'Consistent measurement of plant height (cm) across both groups.',
     },
     {
       id: 'labels',
-      name: 'Waterproof pot labels & marker',
-      purpose: 'Permanent identification of each replicate pot (A1–A4 and B1–B4).',
+      name: 'Labels and permanent marker',
+      purpose: 'Clear identification of experimental groups and individual pot IDs.',
     },
     {
       id: 'notebook',
-      name: 'Research notebook & logging sheets',
-      purpose: 'Contemporaneous written record of dates, irrigation volumes, soil readings, and plant observations.',
+      name: 'Notebook and pen',
+      purpose: 'Dated original record of water volumes, soil readings, plant growth, and any transparent corrections.',
+    },
+    {
+      id: 'water',
+      name: 'Clean irrigation water',
+      purpose: 'Consistent water source supplied to both experimental groups.',
+    },
+    {
+      id: 'moisture-sensor',
+      name: 'Soil moisture sensor (if available)',
+      purpose: 'Supporting soil-moisture observation with documented calibration.',
+      conditional: true,
     },
   ] as MaterialItem[],
 
@@ -79,95 +84,114 @@ export const methodologyContent = {
       stepNumber: 1,
       title: 'Prepare experimental pots',
       detail:
-        'Select identical pots with consistent drainage openings and label each pot clearly as Group A (A1–A4) or Group B (B1–B4).',
+        'Select pots of similar size with suitable drainage, label each pot clearly with its group letter and pot number (A1–A4, B1–B4), and record initial pot details in the research notebook.',
       status: 'proposed',
     },
     {
       stepNumber: 2,
       title: 'Add uniform growing medium',
       detail:
-        'Mix a single homogeneous soil batch and fill every pot with the same measured mass or volume of soil to maintain comparable water-holding capacity.',
+        'Prepare a single uniform garden soil or growing medium batch, add equal quantities to each pot, and record initial pot mass and soil details.',
       status: 'proposed',
     },
     {
       stepNumber: 3,
       title: 'Sow seeds',
       detail:
-        'Sow mung bean seeds from the same lot at identical planting depth on the same date, applying equal baseline establishment watering until uniform emergence.',
+        'Select healthy mung bean seeds from the same variety, sow the same number of seeds at a consistent depth on the same date, and follow a predefined thinning procedure after germination. Any failed germination or plant loss will be documented rather than silently excluded.',
       status: 'proposed',
     },
     {
       stepNumber: 4,
-      title: 'Establish experimental groups',
+      title: 'Establish experimental groups & fair placement',
       detail:
-        'Arrange Group A (fixed-schedule) and Group B (soil-moisture-informed) pots under the same ambient light, airflow, and temperature conditions, rotating positions if needed to reduce edge effects.',
+        'Place Group A (fixed schedule) and Group B (soil-moisture-informed) pots in a common growing area and periodically rotate pot positions using a documented procedure to reduce light or edge variation.',
       status: 'proposed',
     },
     {
       stepNumber: 5,
-      title: 'Define irrigation rules',
+      title: 'Define irrigation rules prior to data collection',
       detail:
-        'Lock in the fixed watering interval and fixed volume for Group A, alongside the explicit soil-moisture trigger threshold and replenishment volume for Group B before data collection starts.',
+        'Document Group A’s fixed timing and water quantity (with guide teacher input) and Group B’s soil-moisture irrigation trigger rule before starting. The rule will not be altered mid-trial to obtain a favorable result.',
       status: 'proposed',
     },
     {
       stepNumber: 6,
       title: 'Calibrate the selected moisture observation method',
       detail:
-        'Verify consistent readings across dry, field-moist, and saturated reference soil samples from the same batch so Group B threshold decisions remain repeatable.',
+        'If pot mass is used, calibrate pot mass against soil moisture states and treat it strictly as an indirect moisture indicator rather than direct volumetric moisture. If a sensor is used, document sensor specifications and calibration.',
       status: 'proposed',
     },
     {
       stepNumber: 7,
       title: 'Record irrigation volumes',
       detail:
-        'Measure every watering event with a graduated measuring cylinder (mL) and log pot ID, date, day number, and applied volume immediately in the research notebook.',
+        'Measure every watering event per pot separately with a graduated measuring cylinder or cup (mL) and log each entry immediately in the dated research notebook.',
       status: 'proposed',
     },
     {
       stepNumber: 8,
-      title: 'Measure plant growth',
+      title: 'Measure plant growth & condition',
       detail:
-        'At uniform scheduled intervals, measure plant height (cm), count fully expanded leaves, and note visible plant health observations across every pot in both groups.',
+        'At regular, predefined intervals across the ~3–4 week trial, record plant height (cm), leaf count, general plant condition, and any unusual environmental or plant observations identically for both groups.',
       status: 'proposed',
     },
     {
       stepNumber: 9,
       title: 'Analyse the collected data',
       detail:
-        'Transcribe verified notebook entries into the structured dataset, compute pot totals, group means, and percentage water difference, and evaluate growth comparability against the hypotheses.',
+        'Compute pot totals, group means, relative water reduction (%), and growth comparisons strictly from original recorded measurements, preserving transparency even if findings are inconclusive.',
       status: 'proposed',
     },
   ] as MethodologyStep[],
 
+  independentVariable: {
+    name: 'Irrigation Scheduling Method',
+    levels: [
+      'Group A: Fixed-schedule irrigation',
+      'Group B: Soil-moisture-informed irrigation',
+    ],
+  },
+
+  dependentVariables: [
+    { name: 'Total water supplied per pot (mL)', role: 'Primary outcome' },
+    { name: 'Plant height (cm)', role: 'Supporting growth observation' },
+    { name: 'Number of leaves', role: 'Supporting growth observation' },
+    { name: 'General plant condition', role: 'Supporting health observation' },
+  ],
+
   controlledVariables: [
     {
-      variable: 'Crop variety',
-      controlMethod: 'Mung bean (Vigna radiata) seeds drawn from a single uniform packet/lot.',
+      variable: 'Plant species and seed variety',
+      controlMethod: 'Healthy mung bean (Vigna radiata) seeds drawn from a single uniform variety.',
     },
     {
-      variable: 'Soil type',
-      controlMethod: 'Single homogenized soil mixture shared across all experimental pots.',
+      variable: 'Number of seeds initially planted per pot',
+      controlMethod: 'Equal seed count sown per pot, followed by a predefined post-germination thinning rule.',
     },
     {
-      variable: 'Soil quantity',
-      controlMethod: 'Equal soil mass (via weighing scale) or equal compacted volume per pot.',
+      variable: 'Pot size and drainage arrangement',
+      controlMethod: '8 similar pots with identical size and bottom drainage openings.',
     },
     {
-      variable: 'Pot size',
-      controlMethod: 'Identical container diameter, depth, material, and bottom drainage openings.',
+      variable: 'Soil type and soil quantity',
+      controlMethod: 'Uniform garden soil or growing medium added in equal quantities across all pots.',
     },
     {
       variable: 'Planting date',
-      controlMethod: 'All pots sown on the same day at identical sowing depth.',
+      controlMethod: 'All pots sown on the same recorded date at consistent sowing depth.',
     },
     {
-      variable: 'Growing environment',
-      controlMethod: 'All pots kept in the same micro-location with matched sunlight exposure and airflow.',
+      variable: 'Growing location and light exposure',
+      controlMethod: 'Common growing area with periodic documented pot rotation to minimize location bias.',
     },
     {
       variable: 'Measurement intervals',
-      controlMethod: 'Soil checks, height measurements, and leaf counts recorded on the same scheduled days and time of day for both groups.',
+      controlMethod: 'Water logging, soil checks, and growth measurements conducted on identical scheduled intervals.',
+    },
+    {
+      variable: 'Experimental duration',
+      controlMethod: 'Planned ~3–4 week study window applied identically to Group A and Group B.',
     },
   ] as ControlledVariable[],
 } as const;

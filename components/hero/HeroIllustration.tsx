@@ -60,7 +60,20 @@ export function HeroIllustration() {
         <rect x="58" y="362" width="444" height="48" rx="4" fill="#C7B89E" />
 
         {/* Subtle moisture wetting front around roots */}
-        <ellipse cx="268" cy="296" rx="92" ry="52" fill="url(#moistureZone)" />
+        <motion.ellipse
+          cx="268"
+          cy="296"
+          rx="92"
+          ry="52"
+          fill="url(#moistureZone)"
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { scale: [0.97, 1.03, 0.97], opacity: [0.82, 1, 0.82] }
+          }
+          style={{ transformOrigin: '268px 296px' }}
+          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+        />
 
         {/* Soil horizon boundary lines */}
         <line x1="58" y1="232" x2="502" y2="232" stroke="#285B3A" strokeWidth="1.5" strokeOpacity="0.45" />
@@ -121,7 +134,15 @@ export function HeroIllustration() {
         </g>
 
         {/* Mung bean stem and foliage */}
-        <g>
+        <motion.g
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { rotate: [-0.8, 0.8, -0.8] }
+          }
+          style={{ transformOrigin: '268px 232px' }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+        >
           {/* Main upright stem */}
           <path
             d="M268 232 C268 194, 266 156, 268 106"
@@ -207,7 +228,7 @@ export function HeroIllustration() {
             strokeWidth="1.2"
             strokeLinecap="round"
           />
-        </g>
+        </motion.g>
 
         {/* Water droplets indicating controlled measured irrigation */}
         <motion.g

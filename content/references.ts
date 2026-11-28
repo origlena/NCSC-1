@@ -16,97 +16,82 @@ export interface LiteratureReference {
 }
 
 /**
- * Every entry below is a verified published work or official institutional document.
- * DOIs and official URLs are included strictly where verified.
+ * Verified references aligned directly with Sections 5, 6, and 15 of the
+ * Farm Origlena NCSC 2026–2027 research report.
  */
 export const literatureReferences: LiteratureReference[] = [
   {
-    id: 'madad-2023-ijas',
+    id: 'kumar-2017-ijas',
     category: 'Indian Research',
     title:
-      'Water productivity of summer mungbean (Vigna radiata) in relation to irrigation, tillage and mulch in sandy loam and loamy sand soils',
-    authors:
-      'Shantnu Madad, Jeevanjot Dhaliwal, Madhu Dhingra, C. B. Singh, and M. S. Kahlon',
-    year: 2023,
-    publication: 'The Indian Journal of Agricultural Sciences (ICAR), Vol. 93, Issue 7',
-    doi: '10.56093/ijas.v93i7.135625',
-    url: 'https://doi.org/10.56093/ijas.v93i7.135625',
+      'Irrigation Decision Support Based on Crop Demand and Soil Moisture Deficit',
+    authors: 'Kumar, Patel, and Rajput',
+    year: 2017,
+    publication: 'Indian Journal of Agricultural Sciences, Vol. 87, Issue 5',
+    doi: '10.56093/ijas.v87i5.70184',
+    url: 'https://doi.org/10.56093/ijas.v87i5.70184',
     relevanceNote:
-      'Evaluates how calibrated irrigation scheduling regimes influence water use efficiency and productivity specifically in summer mung bean (Vigna radiata) under Indian soil conditions.',
+      'Studied irrigation decision-support approaches based on crop water demand and soil moisture deficit. Supports the core principle of Farm Origlena that irrigation decisions should reflect soil-water conditions rather than relying entirely on a fixed schedule.',
   },
   {
-    id: 'icar-iiwm-mungbean',
+    id: 'tyagi-2012-niscair',
     category: 'Indian Research',
-    title:
-      'Optimizing yield and water productivity in summer mung bean (Vigna radiata L.) through crop residue management and irrigation strategies',
-    authors: 'ICAR–Indian Institute of Water Management (IIWM), Bhubaneswar',
-    year: 'ICAR Research Programme',
-    publication: 'ICAR–Indian Institute of Water Management Technical Research',
-    url: 'https://iiwm.icar.org.in/',
+    title: 'Soil Moisture Measurement for Irrigation Water-Use Efficiency',
+    authors: 'Tyagi et al.',
+    year: 2012,
+    publication: 'CSIR–NISCAIR Research Repository',
+    url: 'http://nopr.niscpr.res.in/handle/123456789/14715',
     relevanceNote:
-      'Highlights the value of monitoring root-zone soil moisture profiles in mung bean to avoid deep percolation losses while supporting critical branching and pod-filling growth stages.',
-  },
-  {
-    id: 'jones-2004-jxb',
-    category: 'International Research',
-    title: 'Irrigation scheduling: advantages and pitfalls of plant-based methods',
-    authors: 'Hamlyn G. Jones',
-    year: 2004,
-    publication: 'Journal of Experimental Botany, Vol. 55, Issue 407, pp. 2427–2436',
-    doi: '10.1093/jxb/erh213',
-    url: 'https://doi.org/10.1093/jxb/erh213',
-    relevanceNote:
-      'Foundational scientific review comparing soil-moisture-based, water-balance, and plant-based irrigation scheduling approaches, including calibration needs and measurement trade-offs.',
+      'Examined soil moisture measurement methods and their role in improving irrigation water-use efficiency. Grounds this project’s use of soil moisture observations or a calibrated indirect pot-mass measurement method on a small scale.',
   },
   {
     id: 'datta-taghvaeian-2023',
     category: 'International Research',
     title:
-      'Soil water sensors for irrigation scheduling in the United States: A systematic review of literature',
+      'Soil Water Sensors for Irrigation Scheduling in the United States: A Systematic Review of Literature',
     authors: 'Sumon Datta and Saleh Taghvaeian',
     year: 2023,
     publication: 'Agricultural Water Management, Vol. 278, Article 108148',
     doi: '10.1016/j.agwat.2023.108148',
     url: 'https://doi.org/10.1016/j.agwat.2023.108148',
     relevanceNote:
-      'Systematic synthesis demonstrating that soil-water-informed scheduling can substantially lower applied irrigation volumes relative to calendar schedules, while emphasizing site-specific calibration.',
+      'Systematic review reporting that sensor-based irrigation scheduling generally used less water than traditional scheduling approaches while emphasizing that measurement accuracy depends strongly on proper calibration and careful interpretation.',
   },
   {
-    id: 'agwat-2023-sms-review',
+    id: 'gu-2020-asce',
     category: 'International Research',
-    title:
-      'Soil moisture sensors for sustainable water management in field crop production: A review of advances and application challenges',
-    authors: 'Agricultural Water Management Review Collective',
-    year: 2023,
-    publication: 'Agricultural Water Management, Vol. 287, Article 108428',
-    doi: '10.1016/j.agwat.2023.108428',
-    url: 'https://doi.org/10.1016/j.agwat.2023.108428',
+    title: 'Irrigation Scheduling Approaches and Applications: A Review',
+    authors: 'Zhe Gu, Z. Qi, R. Burghate, S. Yuan, X. Jiao, and J. Xu',
+    year: 2020,
+    publication: 'Journal of Irrigation and Drainage Engineering (ASCE)',
+    doi: '10.1061/(ASCE)IR.1943-4774.0001464',
+    url: 'https://doi.org/10.1061/(ASCE)IR.1943-4774.0001464',
     relevanceNote:
-      'Reviews both the water-conservation potential and practical adoption barriers (cost, calibration, interpretation) of soil moisture sensing in agricultural settings.',
+      'Reviews four major irrigation scheduling paradigms—evapotranspiration/water-balance, soil-moisture-based, plant-water-status, and model-based methods—framing this study’s focus on soil moisture as an observable decision variable.',
   },
   {
-    id: 'fao-56-1998',
+    id: 'fao-handbook-a1336e',
     category: 'Official Technical Guidance',
     title:
-      'Crop evapotranspiration — Guidelines for computing crop water requirements (FAO Irrigation and Drainage Paper No. 56)',
-    authors: 'Richard G. Allen, Luis S. Pereira, Dirk Raes, and Martin Smith',
-    year: 1998,
-    publication: 'Food and Agriculture Organization of the United Nations (FAO), Rome (ISBN 92-5-104219-5)',
-    url: 'https://www.fao.org/4/x0490e/x0490e.htm',
+      'Technical Handbook on Pressurized Irrigation Techniques — Irrigation Scheduling',
+    authors: 'Food and Agriculture Organization of the United Nations (FAO)',
+    year: 'FAO Technical Handbook',
+    publication: 'FAO Document Repository',
+    url: 'https://www.fao.org/4/a1336e/a1336e.pdf',
     relevanceNote:
-      'Global reference manual establishing how crop water demand changes dynamically with weather and crop growth stage, explaining why fixed schedules diverge from actual root-zone depletion.',
+      'Describes irrigation scheduling as a process integrating soil-water status, crop-water requirements, soil type, and climatic conditions—supporting the comparison between fixed schedules and moisture-informed timing.',
   },
   {
-    id: 'ncsc-official-guidance',
+    id: 'dst-ncsc-guidebook-2026-27',
     category: 'Official Technical Guidance',
     title:
-      "National Children's Science Congress (NCSC) — Programme Guidelines & Activity Guidebook Portal",
+      "Activity Guidebook for National Children's Science Congress 2026–27",
     authors:
-      'National Council for Science & Technology Communication (NCSTC), Department of Science and Technology (DST), Government of India',
-    year: 'Official Programme Portal',
+      'Department of Science and Technology (DST), Government of India',
+    year: '2026–2027',
     publication: "National Children's Science Congress (NCSC), India",
-    url: 'https://n-csc.in',
+    url: 'https://dst.gov.in/sites/default/files/Activity-Guidebook-for-NCSC-2026-27_0.pdf',
     relevanceNote:
-      'Defines the official focal theme framework, scientific inquiry standards, micro-level project methodology, and ethical reporting expectations for student researchers.',
+      'Official DST guidebook establishing the NCSC 2026–27 theme framework, scientific inquiry methodology, micro-level project scope, and ethical documentation standards.',
   },
 ];

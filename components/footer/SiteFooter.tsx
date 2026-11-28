@@ -23,7 +23,10 @@ export function SiteFooter() {
             <dl className="mt-5 space-y-1.5 border-t border-[#202A23]/10 pt-4 text-xs text-[#5B685E]">
               <div>
                 <dt className="inline font-semibold text-[#202A23]">Context: </dt>
-                <dd className="inline">{researchConfig.project.context}</dd>
+                <dd className="inline">
+                  {researchConfig.project.context} · Session{' '}
+                  {researchConfig.project.academicSession}
+                </dd>
               </div>
               <div>
                 <dt className="inline font-semibold text-[#202A23]">Focal Theme: </dt>
