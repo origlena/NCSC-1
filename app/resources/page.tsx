@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { CheckSquare, ShieldCheck } from 'lucide-react';
 import { HeroTextReveal, ScrollRule } from '@/components/motion/MotionPrimitives';
 import { ResourceLibrary } from '@/components/resource-cards/ResourceLibrary';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SectionReveal } from '@/components/ui/SectionReveal';
 import { researchContent } from '@/content/research';
@@ -21,15 +22,17 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+const resourcesBreadcrumbs = [
   { name: 'Farm Origlena', pathname: '/' },
   { name: 'Resources & References', pathname: '/resources' },
-]);
+];
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(resourcesBreadcrumbs);
 
 export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <JsonLd data={breadcrumbJsonLd} />
+      <Breadcrumbs items={resourcesBreadcrumbs} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

@@ -22,6 +22,25 @@ export function SiteFooter() {
             </p>
             <dl className="mt-5 space-y-1.5 border-t border-[#202A23]/10 pt-4 text-xs text-[#5B685E]">
               <div>
+                <dt className="inline font-semibold text-[#202A23]">Researcher: </dt>
+                <dd className="inline">
+                  {researchConfig.people.researcher.name} (
+                  {researchConfig.people.researcher.classLevel}) ·{' '}
+                  {researchConfig.people.researcher.institution}
+                </dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#202A23]">Email: </dt>
+                <dd className="inline">
+                  <a
+                    href={`mailto:${researchConfig.brand.contactEmail}`}
+                    className="font-mono text-[#285B3A] hover:underline"
+                  >
+                    {researchConfig.brand.contactEmail}
+                  </a>
+                </dd>
+              </div>
+              <div>
                 <dt className="inline font-semibold text-[#202A23]">Context: </dt>
                 <dd className="inline">
                   {researchConfig.project.context} · Session{' '}
@@ -104,10 +123,18 @@ export function SiteFooter() {
           <p>
             {researchConfig.brand.name} · Study Status: {researchConfig.status.label}
           </p>
-          <p>
-            Study Crop: {researchConfig.project.studyCropCommon} (
-            <em>{researchConfig.project.studyCropScientific}</em>)
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p>
+              Study Crop: {researchConfig.project.studyCropCommon} (
+              <em>{researchConfig.project.studyCropScientific}</em>)
+            </p>
+            <a
+              href="/sitemap.xml"
+              className="text-[#285B3A] hover:underline"
+            >
+              Sitemap
+            </a>
+          </div>
         </div>
       </div>
     </footer>

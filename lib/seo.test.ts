@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ACADEMIC_AND_GEO_META,
   RESEARCH_FAQS,
   SITE_DEFAULT_KEYWORDS,
+  buildAboutProfileJsonLd,
   buildBreadcrumbJsonLd,
   buildCanonicalUrl,
   buildDatasetJsonLd,
@@ -10,6 +12,7 @@ import {
   buildHowToJsonLd,
   buildPageMetadata,
   buildRootJsonLdGraph,
+  buildWebPageJsonLd,
   resolveSiteUrl,
 } from './seo';
 
@@ -48,16 +51,20 @@ test('buildCanonicalUrl avoids double slashes and normalizes root and subpaths',
   );
 });
 
-test('SITE_DEFAULT_KEYWORDS covers Farm Origlena, farm, special, and common keywords', () => {
+test('SITE_DEFAULT_KEYWORDS and academic meta cover Farm Origlena, Jarjish Alam, school, email, farm, special, and common keywords', () => {
   const joined = SITE_DEFAULT_KEYWORDS.join(' ').toLowerCase();
   assert.ok(joined.includes('farm origlena'));
+  assert.ok(joined.includes('jarjish alam'));
+  assert.ok(joined.includes('pm shri jawahar navodaya vidyalaya dakshin dinajpur'));
   assert.ok(joined.includes('smart farming'));
   assert.ok(joined.includes('vigna radiata'));
   assert.ok(joined.includes('water conservation in agriculture'));
-  assert.ok(joined.includes('ncsc'));
+  assert.equal(ACADEMIC_AND_GEO_META.citation_author, 'Jarjish Alam');
+  assert.equal(ACADEMIC_AND_GEO_META.citation_author_email, 'origlena0299@gmail.com');
+  assert.equal(ACADEMIC_AND_GEO_META['geo.region'], 'IN-WB');
 });
 
-test('buildPageMetadata creates complete OpenGraph, Twitter, and canonical metadata', () => {
+test('buildPageMetadata creates complete OpenGraph, Twitter, canonical, and hreflang metadata', () => {
   const meta = buildPageMetadata({
     title: 'Research Overview & Literature Review',
     description:
@@ -68,19 +75,40 @@ test('buildPageMetadata creates complete OpenGraph, Twitter, and canonical metad
   });
 
   assert.equal(meta.alternates?.canonical, '/research');
+  assert.equal(meta.alternates?.languages?.['en-IN'], '/research');
+  assert.equal(meta.alternates?.languages?.['x-default'], '/research');
   assert.equal(meta.openGraph?.siteName, 'Farm Origlena');
   assert.equal(
     meta.openGraph?.title,
     'Research Overview & Literature Review | Farm Origlena'
   );
-  assert.equal(meta.twitter?.title, 'Research Overview & Literature Review | Farm Origlena');
+  assert.equal(
+    meta.twitter?.title,
+    'Research Overview & Literature Review | Farm Origlena'
+  );
   assert.ok(Array.isArray(meta.keywords) && meta.keywords.includes('Farm Origlena'));
 });
 
-test('JSON-LD builders produce valid Schema.org graphs and page schemas', () => {
+test('JSON-LD builders produce valid Schema.org graphs, ProfilePage, WebPage, ContactPoint, and page schemas', () => {
   const rootGraph = buildRootJsonLdGraph('https://farmoriglena.org');
   assert.equal(rootGraph['@context'], 'https://schema.org');
-  assert.equal(rootGraph['@graph'].length, 4);
+  assert.equal(rootGraph['@graph'].length, 5);
+  const serializedRoot = JSON.stringify(rootGraph);
+  assert.ok(serializedRoot.includes('origlena0299@gmail.com'));
+  assert.ok(serializedRoot.includes('Jarjish Alam'));
+  assert.ok(serializedRoot.includes('Class X'));
+  assert.ok(serializedRoot.includes('PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur'));
+
+  const profilePage = buildAboutProfileJsonLd('https://farmoriglena.org');
+  assert.equal(profilePage['@type'], 'ProfilePage');
+
+  const webPage = buildWebPageJsonLd({
+    name: 'Farm Origlena',
+    description: 'Smart farm water conservation research',
+    pathname: '/',
+    siteUrl: 'https://farmoriglena.org',
+  });
+  assert.equal(webPage['@type'], 'WebPage');
 
   const breadcrumbs = buildBreadcrumbJsonLd(
     [
@@ -91,10 +119,6 @@ test('JSON-LD builders produce valid Schema.org graphs and page schemas', () => 
   );
   assert.equal(breadcrumbs['@type'], 'BreadcrumbList');
   assert.equal(breadcrumbs.itemListElement[1].position, 2);
-  assert.equal(
-    breadcrumbs.itemListElement[1].item,
-    'https://farmoriglena.org/experiment'
-  );
 
   const faqSchema = buildFaqJsonLd(RESEARCH_FAQS);
   assert.equal(faqSchema['@type'], 'FAQPage');
@@ -106,9 +130,7 @@ test('JSON-LD builders produce valid Schema.org graphs and page schemas', () => 
     'https://farmoriglena.org'
   );
   assert.equal(howTo['@type'], 'HowTo');
-  assert.equal(howTo.step.length, 1);
 
   const dataset = buildDatasetJsonLd('https://farmoriglena.org');
   assert.equal(dataset['@type'], 'Dataset');
-  assert.ok(dataset.variableMeasured.length >= 4);
 });

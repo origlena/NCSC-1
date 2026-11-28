@@ -61,9 +61,10 @@ export function buildCanonicalUrl(
 }
 
 /**
- * Multi-tier keyword taxonomy combining branded ("Farm Origlena"), core "farm"
- * terms, specialized NCSC / agricultural science terms, and common water-saving
- * search queries. Used semantically across metadata and Schema.org entities.
+ * Multi-tier keyword taxonomy combining branded ("Farm Origlena"), researcher
+ * identity ("Jarjish Alam", "PM SHRI Jawahar Navodaya Vidyalaya Dakshin Dinajpur"),
+ * core "farm" terms, specialized NCSC / agricultural science terms, and common
+ * water-conservation search queries.
  */
 export const SEO_KEYWORDS = {
   branded: [
@@ -73,7 +74,12 @@ export const SEO_KEYWORDS = {
     'Farm Origlena NCSC',
     'Farm Origlena irrigation study',
     'Farm Origlena West Bengal',
+    'Farm Origlena Dakshin Dinajpur',
+    'Jarjish Alam',
     'Jarjish Alam Farm Origlena',
+    'Jarjish Alam Class X',
+    'PM SHRI Jawahar Navodaya Vidyalaya Dakshin Dinajpur',
+    'JNV Dakshin Dinajpur NCSC project',
   ],
   farmCore: [
     'farm',
@@ -89,6 +95,7 @@ export const SEO_KEYWORDS = {
     'eco-friendly farming India',
     'kitchen garden farming',
     'agricultural farm research',
+    'modern farm water management',
   ],
   scientificSpecial: [
     'soil-moisture-informed irrigation scheduling',
@@ -106,7 +113,7 @@ export const SEO_KEYWORDS = {
     'controlled pot experiment',
     'gravimetric pot mass soil moisture',
     'Dakshin Dinajpur agriculture',
-    'PM SHRI Jawahar Navodaya Vidyalaya Dakshin Dinajpur',
+    'West Bengal pulse cultivation',
   ],
   commonSearch: [
     'water conservation in agriculture',
@@ -129,11 +136,35 @@ export const SITE_DEFAULT_KEYWORDS: string[] = [
   ...SEO_KEYWORDS.commonSearch,
 ];
 
+/**
+ * Academic citation (Highwire Press / Google Scholar), Dublin Core, and
+ * regional Geo meta tags for maximum academic & regional search discovery.
+ */
+export const ACADEMIC_AND_GEO_META: Record<string, string> = {
+  author: `${researchConfig.people.researcher.name} (${researchConfig.people.researcher.classLevel ?? 'Class X'})`,
+  contact: researchConfig.brand.contactEmail,
+  'geo.region': 'IN-WB',
+  'geo.placename': 'Dakshin Dinajpur, West Bengal, India',
+  'DC.title': `${researchConfig.brand.name}: ${researchConfig.project.title}`,
+  'DC.creator': researchConfig.people.researcher.name,
+  'DC.subject':
+    'Farm Origlena; Soil-Moisture-Informed Irrigation Scheduling; Agricultural Water Conservation; Mung Bean (Vigna radiata); Smart Farming; NCSC 2026-2027',
+  'DC.publisher': researchConfig.brand.name,
+  'DC.language': 'en-IN',
+  citation_title: `${researchConfig.project.title}: ${researchConfig.project.subtitle}`,
+  citation_author: researchConfig.people.researcher.name,
+  citation_author_institution: researchConfig.people.researcher.institution,
+  citation_author_email: researchConfig.brand.contactEmail,
+  citation_language: 'en',
+  citation_keywords:
+    'Farm Origlena; soil-moisture-informed irrigation scheduling; water conservation; mung bean; Vigna radiata; smart farming; NCSC 2026-2027',
+};
+
 export const RESEARCH_FAQS: Array<{ question: string; answer: string }> = [
   {
-    question: 'What is Farm Origlena?',
+    question: 'What is Farm Origlena and who leads the project?',
     answer:
-      "Farm Origlena is a student-led agricultural and water conservation research initiative from PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, investigating practical, low-cost smart farming practices for the National Children's Science Congress (NCSC) 2026–2027.",
+      "Farm Origlena is a student-led agricultural and water conservation research initiative led by Jarjish Alam (Class X) at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, investigating practical, low-cost smart farming practices for the National Children's Science Congress (NCSC) 2026–2027.",
   },
   {
     question: 'What is soil-moisture-informed irrigation scheduling?',
@@ -155,6 +186,11 @@ export const RESEARCH_FAQS: Array<{ question: string; answer: string }> = [
     answer:
       'No. The study is transparently in the planning and pre-sowing protocol phase for Academic Session 2026–2027. No experimental measurements, water-saving percentages, or trial photographs have been fabricated; results will be published only after controlled data collection and analysis are complete.',
   },
+  {
+    question: 'How can educators, judges, or collaborators contact Farm Origlena?',
+    answer:
+      'Research inquiries regarding the Farm Origlena NCSC 2026–2027 study by Jarjish Alam (PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur) can be sent directly to origlena0299@gmail.com.',
+  },
 ];
 
 interface PageMetadataInput {
@@ -173,6 +209,7 @@ export function buildPageMetadata({
   ogType = 'website',
 }: PageMetadataInput): Metadata {
   const siteUrl = resolveSiteUrl();
+  const canonicalPath = pathname === '/' ? '/' : pathname;
   const canonicalUrl = buildCanonicalUrl(pathname, siteUrl);
   const fullTitle = title.includes(researchConfig.brand.name)
     ? title
@@ -183,13 +220,18 @@ export function buildPageMetadata({
     description,
     keywords: Array.from(
       new Set([
-        ...SEO_KEYWORDS.branded.slice(0, 4),
-        ...SEO_KEYWORDS.farmCore.slice(0, 4),
+        ...SEO_KEYWORDS.branded.slice(0, 6),
+        ...SEO_KEYWORDS.farmCore.slice(0, 5),
         ...keywords,
       ])
     ),
     alternates: {
-      canonical: pathname === '/' ? '/' : pathname,
+      canonical: canonicalPath,
+      languages: {
+        'en-IN': canonicalPath,
+        en: canonicalPath,
+        'x-default': canonicalPath,
+      },
     },
     openGraph: {
       title: fullTitle,
@@ -203,7 +245,7 @@ export function buildPageMetadata({
           url: '/opengraph-image',
           width: 1200,
           height: 630,
-          alt: `${researchConfig.brand.name} — ${researchConfig.project.title}`,
+          alt: `${researchConfig.brand.name} — ${researchConfig.project.title} by ${researchConfig.people.researcher.name}`,
         },
       ],
     },
@@ -222,10 +264,22 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
   const websiteId = `${cleanOrigin}/#website`;
   const projectId = `${cleanOrigin}/#research-project`;
   const researcherId = `${cleanOrigin}/#researcher`;
+  const schoolId = `${cleanOrigin}/#school`;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'EducationalOrganization',
+        '@id': schoolId,
+        name: researchConfig.people.researcher.institution,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Dakshin Dinajpur',
+          addressRegion: 'West Bengal',
+          addressCountry: 'IN',
+        },
+      },
       {
         '@type': 'Organization',
         '@id': orgId,
@@ -236,12 +290,22 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
           'Farm Origlena NCSC',
         ],
         url: `${cleanOrigin}/`,
+        email: `mailto:${researchConfig.brand.contactEmail}`,
         logo: {
           '@type': 'ImageObject',
           url: `${cleanOrigin}/icon.svg`,
         },
         description: researchConfig.brand.initiativeSummary,
         founder: { '@id': researcherId },
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            email: researchConfig.brand.contactEmail,
+            contactType: 'research inquiries',
+            areaServed: 'IN',
+            availableLanguage: ['English', 'Bengali', 'Hindi'],
+          },
+        ],
         areaServed: {
           '@type': 'Place',
           name: 'Dakshin Dinajpur, West Bengal, India',
@@ -259,17 +323,23 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
         '@type': 'Person',
         '@id': researcherId,
         name: researchConfig.people.researcher.name,
-        jobTitle: researchConfig.people.researcher.roleLabel,
-        affiliation: {
-          '@type': 'EducationalOrganization',
-          name: researchConfig.people.researcher.institution,
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: 'Dakshin Dinajpur',
-            addressRegion: 'West Bengal',
-            addressCountry: 'IN',
-          },
+        jobTitle: `${researchConfig.people.researcher.roleLabel} (${researchConfig.people.researcher.classLevel ?? 'Class X'})`,
+        email: `mailto:${researchConfig.brand.contactEmail}`,
+        url: `${cleanOrigin}/about`,
+        description:
+          'Class X student researcher at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, leading the Farm Origlena NCSC 2026–2027 water conservation study.',
+        affiliation: { '@id': schoolId },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Dakshin Dinajpur',
+          addressRegion: 'West Bengal',
+          addressCountry: 'IN',
         },
+        knowsAbout: [
+          'Soil-Moisture-Informed Irrigation Scheduling',
+          'Mung Bean (Vigna radiata) Controlled Pot Experiments',
+          'Water Conservation in Small-Scale Farming',
+        ],
       },
       {
         '@type': 'WebSite',
@@ -278,8 +348,9 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
         name: researchConfig.brand.name,
         alternateName: 'Origlena Farm Research',
         description:
-          'Farm Origlena is a student-led agricultural farm research initiative studying soil-moisture-informed irrigation scheduling for water conservation in mung bean (Vigna radiata).',
+          'Farm Origlena is a student-led agricultural farm research initiative by Jarjish Alam (Class X, PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur) studying soil-moisture-informed irrigation scheduling for water conservation in mung bean (Vigna radiata).',
         inLanguage: 'en-IN',
+        author: { '@id': researcherId },
         publisher: { '@id': orgId },
       },
       {
@@ -305,6 +376,45 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
         ],
       },
     ],
+  };
+}
+
+export function buildWebPageJsonLd({
+  name,
+  description,
+  pathname,
+  siteUrl = resolveSiteUrl(),
+}: {
+  name: string;
+  description: string;
+  pathname: string;
+  siteUrl?: string;
+}) {
+  const cleanOrigin = siteUrl.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    url: buildCanonicalUrl(pathname, cleanOrigin),
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${cleanOrigin}/#website` },
+    author: { '@id': `${cleanOrigin}/#researcher` },
+    publisher: { '@id': `${cleanOrigin}/#organization` },
+  };
+}
+
+export function buildAboutProfileJsonLd(siteUrl: string = resolveSiteUrl()) {
+  const cleanOrigin = siteUrl.replace(/\/+$/, '');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: 'About Farm Origlena — Jarjish Alam (Class X, PM SHRI JNV Dakshin Dinajpur)',
+    url: buildCanonicalUrl('/about', cleanOrigin),
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${cleanOrigin}/#website` },
+    mainEntity: { '@id': `${cleanOrigin}/#researcher` },
+    about: { '@id': `${cleanOrigin}/#organization` },
   };
 }
 
@@ -335,21 +445,10 @@ export function buildScholarlyArticleJsonLd(siteUrl: string = resolveSiteUrl()) 
     url: buildCanonicalUrl('/research', cleanOrigin),
     inLanguage: 'en-IN',
     genre: 'Agricultural Science Research',
-    author: {
-      '@type': 'Person',
-      name: researchConfig.people.researcher.name,
-      affiliation: {
-        '@type': 'EducationalOrganization',
-        name: researchConfig.people.researcher.institution,
-      },
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: researchConfig.brand.name,
-      url: `${cleanOrigin}/`,
-    },
+    author: { '@id': `${cleanOrigin}/#researcher` },
+    publisher: { '@id': `${cleanOrigin}/#organization` },
     keywords: [
-      ...SEO_KEYWORDS.branded.slice(0, 4),
+      ...SEO_KEYWORDS.branded.slice(0, 6),
       ...SEO_KEYWORDS.farmCore.slice(0, 5),
       ...SEO_KEYWORDS.scientificSpecial.slice(0, 8),
     ],
@@ -389,7 +488,7 @@ export function buildHowToJsonLd(
     '@type': 'HowTo',
     name: 'Controlled Pot Experiment Protocol for Soil-Moisture-Informed Irrigation in Mung Bean',
     description:
-      'Proposed 9-step Farm Origlena NCSC methodology comparing fixed-schedule irrigation (Group A) against soil-moisture-informed irrigation (Group B) in mung bean (Vigna radiata).',
+      'Proposed 9-step Farm Origlena NCSC methodology by Jarjish Alam comparing fixed-schedule irrigation (Group A) against soil-moisture-informed irrigation (Group B) in mung bean (Vigna radiata).',
     url: buildCanonicalUrl('/experiment', siteUrl),
     supply: materials.map((item) => ({
       '@type': 'HowToSupply',
@@ -411,14 +510,11 @@ export function buildDatasetJsonLd(siteUrl: string = resolveSiteUrl()) {
     '@type': 'Dataset',
     name: 'Farm Origlena Mung Bean Irrigation & Plant Growth Measurement Schema (NCSC 2026–2027)',
     description:
-      'Structured pot-level measurement schema for irrigation water volume (mL), soil-moisture checks, and mung bean (Vigna radiata) plant height (cm) and leaf count. Currently in pre-sowing planning phase; empirical trial values will be populated after data collection.',
+      'Structured pot-level measurement schema for irrigation water volume (mL), soil-moisture checks, and mung bean (Vigna radiata) plant height (cm) and leaf count by Jarjish Alam (PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur). Currently in pre-sowing planning phase; empirical trial values will be populated after data collection.',
     url: buildCanonicalUrl('/data', cleanOrigin),
     inLanguage: 'en-IN',
-    creator: {
-      '@type': 'Organization',
-      name: researchConfig.brand.name,
-      url: `${cleanOrigin}/`,
-    },
+    creator: { '@id': `${cleanOrigin}/#researcher` },
+    publisher: { '@id': `${cleanOrigin}/#organization` },
     variableMeasured: [
       'Cumulative Irrigation Water Supplied (mL)',
       'Root-Zone Soil Moisture State',
@@ -428,6 +524,7 @@ export function buildDatasetJsonLd(siteUrl: string = resolveSiteUrl()) {
     ],
     keywords: [
       'Farm Origlena dataset',
+      'Jarjish Alam NCSC data',
       'mung bean irrigation data',
       'soil moisture water conservation',
       'Vigna radiata pot experiment',

@@ -8,6 +8,7 @@ import {
   StaggerItem,
 } from '@/components/motion/MotionPrimitives';
 import { LiteratureReviewSection } from '@/components/research-cards/LiteratureReviewSection';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { SectionReveal } from '@/components/ui/SectionReveal';
@@ -38,10 +39,11 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+const researchBreadcrumbs = [
   { name: 'Farm Origlena', pathname: '/' },
   { name: 'Research Overview', pathname: '/research' },
-]);
+];
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(researchBreadcrumbs);
 const articleJsonLd = buildScholarlyArticleJsonLd();
 const faqJsonLd = buildFaqJsonLd(RESEARCH_FAQS);
 
@@ -51,6 +53,7 @@ export default function ResearchPage() {
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={articleJsonLd} />
       <JsonLd data={faqJsonLd} />
+      <Breadcrumbs items={researchBreadcrumbs} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

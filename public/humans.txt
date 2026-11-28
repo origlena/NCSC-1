@@ -1,0 +1,13 @@
+/* TEAM */
+Researcher: Jarjish Alam
+Class: Class X
+Institution: PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur
+Location: Dakshin Dinajpur, West Bengal, India
+Email: origlena0299@gmail.com
+Initiative: Farm Origlena
+
+/* PROJECT */
+Title: Soil-Moisture-Informed Irrigation Scheduling for Water Conservation
+Crop: Mung Bean (Vigna radiata)
+Programme: National Children's Science Congress (NCSC), India (2026-2027)
+Standards: HTML5, CSS3, Schema.org JSON-LD, Dublin Core, OpenGraph, Sitemap XML, llms.txt

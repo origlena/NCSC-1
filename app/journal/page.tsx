@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JournalTimeline } from '@/components/journal/JournalTimeline';
 import { HeroTextReveal, ScrollRule } from '@/components/motion/MotionPrimitives';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ResearchTimeline } from '@/components/timeline/ResearchTimeline';
 import { journalEntries } from '@/content/journal';
@@ -20,15 +21,17 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+const journalBreadcrumbs = [
   { name: 'Farm Origlena', pathname: '/' },
   { name: 'Research Journal', pathname: '/journal' },
-]);
+];
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(journalBreadcrumbs);
 
 export default function JournalPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <JsonLd data={breadcrumbJsonLd} />
+      <Breadcrumbs items={journalBreadcrumbs} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

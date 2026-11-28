@@ -1,17 +1,29 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, GraduationCap, Sprout, User } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  GraduationCap,
+  Mail,
+  Sprout,
+  User,
+} from 'lucide-react';
 import {
   HeroTextReveal,
   ScrollRule,
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/MotionPrimitives';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import {
+  buildAboutProfileJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from '@/lib/seo';
 import westBengalLandscape from '@/src/assets/images/west_bengal_agriculture_landscape_1795846278520.jpg';
 
 const aboutBaseMeta = buildPageMetadata({
@@ -35,10 +47,12 @@ export const metadata: Metadata = {
   },
 };
 
-const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+const aboutBreadcrumbs = [
   { name: 'Farm Origlena', pathname: '/' },
   { name: 'About Farm Origlena', pathname: '/about' },
-]);
+];
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(aboutBreadcrumbs);
+const profilePageJsonLd = buildAboutProfileJsonLd();
 
 export default function AboutPage() {
   const { researcher, mentor } = researchConfig.people;
@@ -46,6 +60,8 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={profilePageJsonLd} />
+      <Breadcrumbs items={aboutBreadcrumbs} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">
@@ -203,22 +219,38 @@ export default function AboutPage() {
               <dl className="mt-5 space-y-2 border-t border-[#202A23]/10 pt-4 text-sm text-[#5B685E]">
                 <div>
                   <dt className="inline font-semibold text-[#202A23]">
+                    Class &amp; Session:{' '}
+                  </dt>
+                  <dd className="inline">{researcher.academicLevel}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-[#202A23]">
                     School / Affiliation:{' '}
                   </dt>
                   <dd className="inline">{researcher.institution}</dd>
                 </div>
                 <div>
                   <dt className="inline font-semibold text-[#202A23]">
-                    Category:{' '}
-                  </dt>
-                  <dd className="inline">{researcher.academicLevel}</dd>
-                </div>
-                <div>
-                  <dt className="inline font-semibold text-[#202A23]">
-                    Region:{' '}
+                    District &amp; Region:{' '}
                   </dt>
                   <dd className="inline">{researcher.location}</dd>
                 </div>
+                {researcher.email && (
+                  <div className="pt-1">
+                    <dt className="inline font-semibold text-[#202A23]">
+                      Research Contact:{' '}
+                    </dt>
+                    <dd className="inline">
+                      <a
+                        href={`mailto:${researcher.email}`}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-[#285B3A] hover:underline"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{researcher.email}</span>
+                      </a>
+                    </dd>
+                  </div>
+                )}
               </dl>
 
               <p className="mt-4 text-sm leading-relaxed text-[#5B685E]">

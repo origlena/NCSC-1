@@ -141,14 +141,14 @@ export default function OpenGraphImage() {
             fontFamily: 'sans-serif',
           }}
         >
-          <div style={{ display: 'flex', gap: '28px', fontSize: '17px', color: '#202A23' }}>
-            <span style={{ color: '#285B3A', fontWeight: 600 }}>
-              Crop: Vigna radiata
+          <div style={{ display: 'flex', gap: '18px', fontSize: '16px', color: '#202A23' }}>
+            <span style={{ color: '#285B3A', fontWeight: 700 }}>
+              Jarjish Alam (Class X)
             </span>
             <span>·</span>
-            <span>Smart Farm Water Conservation</span>
+            <span>PM SHRI JNV Dakshin Dinajpur</span>
             <span>·</span>
-            <span>Dakshin Dinajpur, West Bengal</span>
+            <span>Vigna radiata</span>
           </div>
 
           <div
@@ -162,7 +162,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            Controlled 8-Pot Study
+            Smart Farm Water Research
           </div>
         </div>
       </div>

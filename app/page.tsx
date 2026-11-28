@@ -19,11 +19,16 @@ import { ScrollSoilStory } from '@/components/motion/ScrollSoilStory';
 import { AtAGlanceCards } from '@/components/research-cards/AtAGlanceCards';
 import { GroupComparisonVisual } from '@/components/research-cards/GroupComparisonVisual';
 import { ResearchTimeline } from '@/components/timeline/ResearchTimeline';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { SectionReveal } from '@/components/ui/SectionReveal';
 import { journalEntries } from '@/content/journal';
 import { researchConfig } from '@/lib/research-config';
-import { SEO_KEYWORDS, buildPageMetadata } from '@/lib/seo';
+import {
+  SEO_KEYWORDS,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/seo';
 import soilMoisturePlate from '@/src/assets/images/soil_moisture_profile_plate_1795846275884.jpg';
 
 const homeBaseMeta = buildPageMetadata({
@@ -88,11 +93,19 @@ const RESEARCH_HIGHLIGHTS = [
   },
 ] as const;
 
+const homeWebPageJsonLd = buildWebPageJsonLd({
+  name: 'Farm Origlena — Soil-Moisture Farm Irrigation Research',
+  description:
+    'Farm Origlena is a student-led NCSC 2026–2027 smart farm study by Jarjish Alam (Class X, PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur) testing soil-moisture-informed irrigation in mung bean (Vigna radiata).',
+  pathname: '/',
+});
+
 export default function HomePage() {
   const latestEntries = journalEntries.slice(0, 3);
 
   return (
     <div>
+      <JsonLd data={homeWebPageJsonLd} />
       {/* Section A — Hero */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-20 lg:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -147,6 +160,12 @@ export default function HomePage() {
                   {researchConfig.project.focalTheme} ·{' '}
                   <span className="font-semibold text-[#202A23]">Sub-theme:</span>{' '}
                   {researchConfig.project.subTheme}
+                </p>
+                <p className="mt-1">
+                  <span className="font-semibold text-[#202A23]">Researcher:</span>{' '}
+                  {researchConfig.people.researcher.name} (
+                  {researchConfig.people.researcher.classLevel}) ·{' '}
+                  {researchConfig.people.researcher.institution}
                 </p>
               </div>
             </HeroTextReveal>

@@ -9,6 +9,7 @@ import {
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/MotionPrimitives';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { experimentDataset } from '@/content/methodology';
 import { researchContent } from '@/content/research';
@@ -34,10 +35,11 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+const dataBreadcrumbs = [
   { name: 'Farm Origlena', pathname: '/' },
   { name: 'Data Collection & Results', pathname: '/data' },
-]);
+];
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(dataBreadcrumbs);
 const datasetJsonLd = buildDatasetJsonLd();
 
 export default function DataPage() {
@@ -48,6 +50,7 @@ export default function DataPage() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={datasetJsonLd} />
+      <Breadcrumbs items={dataBreadcrumbs} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

@@ -12,6 +12,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { ReadingProgressBar } from '@/components/ui/ReadingProgressBar';
 import { researchConfig } from '@/lib/research-config';
 import {
+  ACADEMIC_AND_GEO_META,
   SITE_DEFAULT_KEYWORDS,
   buildRootJsonLdGraph,
   resolveSiteUrl,
@@ -73,7 +74,23 @@ export const metadata: Metadata = {
   referrer: 'origin-when-cross-origin',
   alternates: {
     canonical: '/',
+    languages: {
+      'en-IN': '/',
+      en: '/',
+      'x-default': '/',
+    },
   },
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/apple-icon', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: researchConfig.brand.name,
+    statusBarStyle: 'default',
+  },
+  other: ACADEMIC_AND_GEO_META,
   robots: {
     index: true,
     follow: true,

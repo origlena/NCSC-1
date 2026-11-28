@@ -11,6 +11,7 @@ import {
   StaggerItem,
 } from '@/components/motion/MotionPrimitives';
 import { GroupComparisonVisual } from '@/components/research-cards/GroupComparisonVisual';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { methodologyContent } from '@/content/methodology';
@@ -37,10 +38,11 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+const experimentBreadcrumbs = [
   { name: 'Farm Origlena', pathname: '/' },
   { name: 'Experimental Design & Methodology', pathname: '/experiment' },
-]);
+];
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(experimentBreadcrumbs);
 const howToJsonLd = buildHowToJsonLd(
   methodologyContent.steps,
   methodologyContent.materials
@@ -86,6 +88,7 @@ export default function ExperimentPage() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={howToJsonLd} />
+      <Breadcrumbs items={experimentBreadcrumbs} />
       {/* Page Header */}
       <HeroTextReveal>
         <header className="max-w-3xl pb-8">

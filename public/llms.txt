@@ -1,0 +1,26 @@
+# Farm Origlena
+
+> Student-led agricultural and water conservation research initiative investigating soil-moisture-informed irrigation scheduling in mung bean (*Vigna radiata*) for the National Children's Science Congress (NCSC), India (Academic Session 2026–2027).
+
+## Project Identity & Researcher
+- **Research Initiative**: Farm Origlena
+- **Project Title**: Soil-Moisture-Informed Irrigation Scheduling for Water Conservation
+- **Subtitle**: A Low-Cost Experimental Study on Improving Irrigation Efficiency in Mung Bean (*Vigna radiata*)
+- **Student Researcher**: Jarjish Alam (Class X)
+- **Institution**: PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, India
+- **Contact Email**: origlena0299@gmail.com
+- **Programme**: National Children's Science Congress (NCSC), India · Session 2026–2027
+- **Focal Theme**: Science and Innovation for Sustainability
+- **Sub-theme**: Water: Harvesting, Harnessing, Recycling & Conservation
+
+## Scientific Transparency Status
+This study is currently in the **planning and pre-sowing protocol phase**. No experimental measurements, water-saving percentages, or trial photographs have been fabricated or published yet. Empirical conclusions will be drawn strictly after controlled data collection and quantitative analysis are complete.
+
+## Canonical Pages
+- `/` — Overview of Farm Origlena, soil-water physics visual story, Group A vs. Group B irrigation comparison, and 7-stage research timeline.
+- `/research` — Research question, NCSC theme alignment, problem statement, local West Bengal relevance, verified Indian & international literature review, objectives, hypotheses, and research FAQ.
+- `/experiment` — Proposed 8-pot controlled experimental design (4 replicates per group), interactive pot rotation diagram, low-cost materials checklist, 9-step methodology, and 8 controlled variables.
+- `/data` — Structured irrigation, plant-growth, and soil-moisture data tables, tested water-reduction formulas, and real-data visualization readiness.
+- `/journal` — Transparent chronological research journal and milestone tracker.
+- `/resources` — Project abstract, documentation archive checklist, FAO irrigation handbook, and official DST NCSC 2026–27 guidebook links.
+- `/about` — About Farm Origlena, student researcher Jarjish Alam (Class X, PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur), mentor acknowledgement, scientific integrity standards, and contact email (origlena0299@gmail.com).

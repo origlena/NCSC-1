@@ -31,15 +31,18 @@ export interface ResourceItem {
 export interface ResearcherProfile {
   roleLabel: string;
   name: string;
+  classLevel?: string;
   institution: string;
   location: string;
   academicLevel: string;
+  email?: string;
   note: string;
 }
 
 export const researchConfig = {
   brand: {
     name: 'Farm Origlena',
+    contactEmail: 'origlena0299@gmail.com',
     tagline: 'Student-Led Agricultural & Water Conservation Research',
     initiativeSummary:
       'Farm Origlena is a student-led agricultural research project created to understand and address real-world farming challenges using simple scientific observation, hands-on experimentation, and affordable tools.',
@@ -175,16 +178,18 @@ export const researchConfig = {
     researcher: {
       roleLabel: 'Student Researcher',
       name: 'Jarjish Alam',
-      institution: 'PM SHRI Jawahar Navodaya Vidyalaya',
+      classLevel: 'Class X',
+      institution: 'PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur',
       location: 'Dakshin Dinajpur, West Bengal, India',
       academicLevel: 'Class X · Academic Session 2026–2027',
+      email: 'origlena0299@gmail.com',
       note: 'Leading the Farm Origlena NCSC investigation, controlled pot experiment design, systematic water-use logging, and plant-growth documentation.',
     } as ResearcherProfile,
     mentor: {
       roleLabel: 'Research Guide / Mentor',
       name: 'Project Guide Teacher (PM SHRI Jawahar Navodaya Vidyalaya)',
       institution: 'PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur',
-      location: 'West Bengal, India',
+      location: 'Dakshin Dinajpur, West Bengal, India',
       academicLevel: 'NCSC Guide Teacher / Mentor',
       note: 'Providing guidance on fixed-schedule calibration, experimental setup approval, and scientific reporting standards.',
     } as ResearcherProfile,
