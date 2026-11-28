@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, GraduationCap, Sprout, User } from 'lucide-react';
+import {
+  HeroTextReveal,
+  ScrollRule,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/MotionPrimitives';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
@@ -18,17 +24,20 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Page Header */}
-      <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
-        <p className="text-xs font-medium text-[#285B3A]">
-          About the Initiative
-        </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
-          About {researchConfig.brand.name}
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#202A23]/85 sm:text-lg">
-          {researchConfig.brand.initiativeSummary}
-        </p>
-      </header>
+      <HeroTextReveal>
+        <header className="max-w-3xl pb-8">
+          <p className="text-xs font-medium text-[#285B3A]">
+            About the Initiative
+          </p>
+          <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
+            About {researchConfig.brand.name}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-[#202A23]/85 sm:text-lg">
+            {researchConfig.brand.initiativeSummary}
+          </p>
+        </header>
+      </HeroTextReveal>
+      <ScrollRule />
 
       {/* Regional Context Plate */}
       <div className="mt-10">
@@ -147,97 +156,101 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-2">
           {/* Student Researcher Card */}
-          <article className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8">
-            <div className="flex items-center gap-3">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E5F1E7] text-[#285B3A]"
-                aria-hidden="true"
-              >
-                <User className="h-5 w-5" />
+          <StaggerItem hoverLift className="h-full">
+            <article className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md sm:p-8">
+              <div className="flex items-center gap-3">
+                <div
+                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E5F1E7] text-[#285B3A]"
+                  aria-hidden="true"
+                >
+                  <User className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-[#285B3A]">
+                    {researcher.roleLabel}
+                  </p>
+                  <h3 className="font-serif text-xl text-[#202A23]">
+                    {researcher.name}
+                  </h3>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-medium text-[#285B3A]">
-                  {researcher.roleLabel}
-                </p>
-                <h3 className="font-serif text-xl text-[#202A23]">
-                  {researcher.name}
-                </h3>
-              </div>
-            </div>
 
-            <dl className="mt-5 space-y-2 border-t border-[#202A23]/10 pt-4 text-sm text-[#5B685E]">
-              <div>
-                <dt className="inline font-semibold text-[#202A23]">
-                  School / Affiliation:{' '}
-                </dt>
-                <dd className="inline">{researcher.institution}</dd>
-              </div>
-              <div>
-                <dt className="inline font-semibold text-[#202A23]">
-                  Category:{' '}
-                </dt>
-                <dd className="inline">{researcher.academicLevel}</dd>
-              </div>
-              <div>
-                <dt className="inline font-semibold text-[#202A23]">
-                  Region:{' '}
-                </dt>
-                <dd className="inline">{researcher.location}</dd>
-              </div>
-            </dl>
+              <dl className="mt-5 space-y-2 border-t border-[#202A23]/10 pt-4 text-sm text-[#5B685E]">
+                <div>
+                  <dt className="inline font-semibold text-[#202A23]">
+                    School / Affiliation:{' '}
+                  </dt>
+                  <dd className="inline">{researcher.institution}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-[#202A23]">
+                    Category:{' '}
+                  </dt>
+                  <dd className="inline">{researcher.academicLevel}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-[#202A23]">
+                    Region:{' '}
+                  </dt>
+                  <dd className="inline">{researcher.location}</dd>
+                </div>
+              </dl>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#5B685E]">
-              {researcher.note}
-            </p>
-          </article>
+              <p className="mt-4 text-sm leading-relaxed text-[#5B685E]">
+                {researcher.note}
+              </p>
+            </article>
+          </StaggerItem>
 
           {/* Guide / Mentor Acknowledgement Card */}
-          <article className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8">
-            <div className="flex items-center gap-3">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DCECF0] text-[#285B3A]"
-                aria-hidden="true"
-              >
-                <GraduationCap className="h-5 w-5" />
+          <StaggerItem hoverLift className="h-full">
+            <article className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md sm:p-8">
+              <div className="flex items-center gap-3">
+                <div
+                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#DCECF0] text-[#285B3A]"
+                  aria-hidden="true"
+                >
+                  <GraduationCap className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-[#285B3A]">
+                    {mentor.roleLabel}
+                  </p>
+                  <h3 className="font-serif text-xl text-[#202A23]">
+                    {mentor.name}
+                  </h3>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-medium text-[#285B3A]">
-                  {mentor.roleLabel}
-                </p>
-                <h3 className="font-serif text-xl text-[#202A23]">
-                  {mentor.name}
-                </h3>
-              </div>
-            </div>
 
-            <dl className="mt-5 space-y-2 border-t border-[#202A23]/10 pt-4 text-sm text-[#5B685E]">
-              <div>
-                <dt className="inline font-semibold text-[#202A23]">
-                  Guidance Context:{' '}
-                </dt>
-                <dd className="inline">{mentor.institution}</dd>
-              </div>
-              <div>
-                <dt className="inline font-semibold text-[#202A23]">
-                  Role:{' '}
-                </dt>
-                <dd className="inline">{mentor.academicLevel}</dd>
-              </div>
-              <div>
-                <dt className="inline font-semibold text-[#202A23]">
-                  Region:{' '}
-                </dt>
-                <dd className="inline">{mentor.location}</dd>
-              </div>
-            </dl>
+              <dl className="mt-5 space-y-2 border-t border-[#202A23]/10 pt-4 text-sm text-[#5B685E]">
+                <div>
+                  <dt className="inline font-semibold text-[#202A23]">
+                    Guidance Context:{' '}
+                  </dt>
+                  <dd className="inline">{mentor.institution}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-[#202A23]">
+                    Role:{' '}
+                  </dt>
+                  <dd className="inline">{mentor.academicLevel}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-[#202A23]">
+                    Region:{' '}
+                  </dt>
+                  <dd className="inline">{mentor.location}</dd>
+                </div>
+              </dl>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#5B685E]">
-              {mentor.note}
-            </p>
-          </article>
-        </div>
+              <p className="mt-4 text-sm leading-relaxed text-[#5B685E]">
+                {mentor.note}
+              </p>
+            </article>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* Scientific Integrity & Acknowledgements */}

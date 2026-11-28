@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { JournalTimeline } from '@/components/journal/JournalTimeline';
+import { HeroTextReveal, ScrollRule } from '@/components/motion/MotionPrimitives';
 import { ResearchTimeline } from '@/components/timeline/ResearchTimeline';
 import { journalEntries } from '@/content/journal';
 import { researchConfig } from '@/lib/research-config';
@@ -14,19 +15,22 @@ export default function JournalPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Page Header */}
-      <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
-        <p className="text-xs font-medium text-[#285B3A]">
-          Experiment Documentation · {researchConfig.status.label}
-        </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
-          Research Journal
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
-          A transparent, chronological record of experimental milestones,
-          calibration notes, field observations, and verified photographs as
-          this study progresses.
-        </p>
-      </header>
+      <HeroTextReveal>
+        <header className="max-w-3xl pb-8">
+          <p className="text-xs font-medium text-[#285B3A]">
+            Experiment Documentation · {researchConfig.status.label}
+          </p>
+          <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
+            Research Journal
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
+            A transparent, chronological record of experimental milestones,
+            calibration notes, field observations, and verified photographs as
+            this study progresses.
+          </p>
+        </header>
+      </HeroTextReveal>
+      <ScrollRule />
 
       {/* Current Stage Snapshot */}
       <section aria-labelledby="stage-snapshot-heading" className="mt-10">

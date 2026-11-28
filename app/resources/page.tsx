@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { CheckSquare, ShieldCheck } from 'lucide-react';
+import { HeroTextReveal, ScrollRule } from '@/components/motion/MotionPrimitives';
 import { ResourceLibrary } from '@/components/resource-cards/ResourceLibrary';
+import { SectionReveal } from '@/components/ui/SectionReveal';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
 
@@ -14,20 +16,23 @@ export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Page Header */}
-      <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
-        <p className="text-xs font-medium text-[#285B3A]">
-          Documentation Library · {researchConfig.project.academicSession} ·{' '}
-          {researchConfig.status.label}
-        </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
-          Resources &amp; References
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
-          Central archive for the NCSC 2026–27 project report, project abstract,
-          research poster, methodology documentation, measurement dataset, and
-          official DST / FAO technical guidance.
-        </p>
-      </header>
+      <HeroTextReveal>
+        <header className="max-w-3xl pb-8">
+          <p className="text-xs font-medium text-[#285B3A]">
+            Documentation Library · {researchConfig.project.academicSession} ·{' '}
+            {researchConfig.status.label}
+          </p>
+          <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
+            Resources &amp; References
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
+            Central archive for the NCSC 2026–27 project report, project abstract,
+            research poster, methodology documentation, measurement dataset, and
+            official DST / FAO technical guidance.
+          </p>
+        </header>
+      </HeroTextReveal>
+      <ScrollRule />
 
       {/* Independent Website Clarification */}
       <div className="mt-8 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 text-sm leading-relaxed text-[#5B685E]">
@@ -61,11 +66,13 @@ export default function ResourcesPage() {
       </section>
 
       {/* Project Abstract & Provisional Conclusion */}
-      <section
-        id="project-abstract"
-        aria-labelledby="abstract-heading"
-        className="mt-16 scroll-mt-24 border-t border-[#202A23]/12 pt-12"
-      >
+      <SectionReveal>
+        <section
+          id="project-abstract"
+          aria-labelledby="abstract-heading"
+          className="mt-16 scroll-mt-24 pt-12"
+        >
+          <ScrollRule className="mb-12" />
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">
             <p className="text-xs font-medium text-[#285B3A]">
@@ -133,6 +140,7 @@ export default function ResourcesPage() {
           </div>
         </div>
       </section>
+      </SectionReveal>
     </div>
   );
 }

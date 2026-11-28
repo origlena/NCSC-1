@@ -3,6 +3,12 @@ import { Calculator, Database, Info } from 'lucide-react';
 import { ResearchChartsSection } from '@/components/charts/ResearchChartsSection';
 import { DataTablesSection } from '@/components/data-tables/DataTablesSection';
 import { MeasurementWorkflowDiagram } from '@/components/diagrams/MeasurementWorkflowDiagram';
+import {
+  HeroTextReveal,
+  ScrollRule,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/MotionPrimitives';
 import { experimentDataset } from '@/content/methodology';
 import { researchContent } from '@/content/research';
 import { validateExperimentDataset } from '@/lib/data-validation';
@@ -21,19 +27,22 @@ export default function DataPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Page Header */}
-      <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
-        <p className="text-xs font-medium text-[#285B3A]">
-          Quantitative Analysis Framework · {researchConfig.status.label}
-        </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
-          Data Collection &amp; Results
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
-          Structured measurement tables, validated calculation functions, and
-          real-data chart containers engineered to populate automatically once
-          verified trial observations are recorded.
-        </p>
-      </header>
+      <HeroTextReveal>
+        <header className="max-w-3xl pb-8">
+          <p className="text-xs font-medium text-[#285B3A]">
+            Quantitative Analysis Framework · {researchConfig.status.label}
+          </p>
+          <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
+            Data Collection &amp; Results
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
+            Structured measurement tables, validated calculation functions, and
+            real-data chart containers engineered to populate automatically once
+            verified trial observations are recorded.
+          </p>
+        </header>
+      </HeroTextReveal>
+      <ScrollRule />
 
       {/* Prominent Data-Pending State */}
       {isPending && (
@@ -121,64 +130,70 @@ export default function DataPage() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          <article className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#285B3A]">
-              <Calculator className="h-4 w-4" aria-hidden="true" />
-              <span>Formula 01</span>
-            </div>
-            <h3 className="mt-2 font-serif text-xl text-[#202A23]">
-              Total Water Supplied per Pot
-            </h3>
-            <p className="mt-3 rounded-lg bg-[#F8F6EF] p-3 font-mono text-xs text-[#202A23]">
-              Total_pot = Σ Water_recorded (mL)
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-[#5B685E]">
-              Sum of all valid non-negative irrigation volumes logged for an
-              individual pot across the experiment. Pots with no valid records
-              return <code className="font-mono">null</code> rather than zero so
-              unmeasured pots never distort averages.
-            </p>
-          </article>
+        <StaggerGroup className="grid gap-6 md:grid-cols-3">
+          <StaggerItem hoverLift className="h-full">
+            <article className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#285B3A]">
+                <Calculator className="h-4 w-4" aria-hidden="true" />
+                <span>Formula 01</span>
+              </div>
+              <h3 className="mt-2 font-serif text-xl text-[#202A23]">
+                Total Water Supplied per Pot
+              </h3>
+              <p className="mt-3 rounded-lg bg-[#F8F6EF] p-3 font-mono text-xs text-[#202A23]">
+                Total_pot = Σ Water_recorded (mL)
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-[#5B685E]">
+                Sum of all valid non-negative irrigation volumes logged for an
+                individual pot across the experiment. Pots with no valid records
+                return <code className="font-mono">null</code> rather than zero so
+                unmeasured pots never distort averages.
+              </p>
+            </article>
+          </StaggerItem>
 
-          <article className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#285B3A]">
-              <Calculator className="h-4 w-4" aria-hidden="true" />
-              <span>Formula 02</span>
-            </div>
-            <h3 className="mt-2 font-serif text-xl text-[#202A23]">
-              Mean Water Supplied per Group
-            </h3>
-            <p className="mt-3 rounded-lg bg-[#F8F6EF] p-3 font-mono text-xs text-[#202A23]">
-              Mean_group = (Σ Total_pot) / n_valid
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-[#5B685E]">
-              Sum of individual valid pot totals divided strictly by the number
-              of valid measured pots (<code className="font-mono">n_valid</code>
-              ). Safely returns <code className="font-mono">null</code> when no
-              valid pots exist.
-            </p>
-          </article>
+          <StaggerItem hoverLift className="h-full">
+            <article className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#285B3A]">
+                <Calculator className="h-4 w-4" aria-hidden="true" />
+                <span>Formula 02</span>
+              </div>
+              <h3 className="mt-2 font-serif text-xl text-[#202A23]">
+                Mean Water Supplied per Group
+              </h3>
+              <p className="mt-3 rounded-lg bg-[#F8F6EF] p-3 font-mono text-xs text-[#202A23]">
+                Mean_group = (Σ Total_pot) / n_valid
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-[#5B685E]">
+                Sum of individual valid pot totals divided strictly by the number
+                of valid measured pots (<code className="font-mono">n_valid</code>
+                ). Safely returns <code className="font-mono">null</code> when no
+                valid pots exist.
+              </p>
+            </article>
+          </StaggerItem>
 
-          <article className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#285B3A]">
-              <Calculator className="h-4 w-4" aria-hidden="true" />
-              <span>Formula 03</span>
-            </div>
-            <h3 className="mt-2 font-serif text-xl text-[#202A23]">
-              Percentage Water Reduction
-            </h3>
-            <p className="mt-3 rounded-lg bg-[#F8F6EF] p-3 font-mono text-xs text-[#202A23]">
-              ((Mean_A − Mean_B) / Mean_A) × 100
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-[#5B685E]">
-              Guards against division by zero and missing values. If the result
-              is negative (Group B used more water than Group A), it is
-              explicitly classified as higher usage—never interpreted as a water
-              saving.
-            </p>
-          </article>
-        </div>
+          <StaggerItem hoverLift className="h-full">
+            <article className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#285B3A]">
+                <Calculator className="h-4 w-4" aria-hidden="true" />
+                <span>Formula 03</span>
+              </div>
+              <h3 className="mt-2 font-serif text-xl text-[#202A23]">
+                Percentage Water Reduction
+              </h3>
+              <p className="mt-3 rounded-lg bg-[#F8F6EF] p-3 font-mono text-xs text-[#202A23]">
+                ((Mean_A − Mean_B) / Mean_A) × 100
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-[#5B685E]">
+                Guards against division by zero and missing values. If the result
+                is negative (Group B used more water than Group A), it is
+                explicitly classified as higher usage—never interpreted as a water
+                saving.
+              </p>
+            </article>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* Charts */}
@@ -294,26 +309,25 @@ export default function DataPage() {
           </p>
         </div>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <StaggerGroup className="mt-6 grid gap-5 md:grid-cols-3">
           {researchContent.discussionAndLimitations.discussionScenarios.map(
             (scenario, index) => (
-              <article
-                key={scenario.title}
-                className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6"
-              >
-                <p className="font-mono text-xs text-[#285B3A]">
-                  Outcome Case 0{index + 1}
-                </p>
-                <h3 className="mt-2 font-serif text-xl text-[#202A23]">
-                  {scenario.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
-                  {scenario.detail}
-                </p>
-              </article>
+              <StaggerItem key={scenario.title} hoverLift className="h-full">
+                <article className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md">
+                  <p className="font-mono text-xs text-[#285B3A]">
+                    Outcome Case 0{index + 1}
+                  </p>
+                  <h3 className="mt-2 font-serif text-xl text-[#202A23]">
+                    {scenario.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
+                    {scenario.detail}
+                  </p>
+                </article>
+              </StaggerItem>
             )
           )}
-        </div>
+        </StaggerGroup>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
           <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8 lg:col-span-7">

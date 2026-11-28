@@ -9,6 +9,12 @@ import {
 } from 'lucide-react';
 import { SoilWaterCycleDiagram } from '@/components/diagrams/SoilWaterCycleDiagram';
 import { HeroIllustration } from '@/components/hero/HeroIllustration';
+import {
+  HeroTextReveal,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/MotionPrimitives';
+import { ScrollSoilStory } from '@/components/motion/ScrollSoilStory';
 import { AtAGlanceCards } from '@/components/research-cards/AtAGlanceCards';
 import { GroupComparisonVisual } from '@/components/research-cards/GroupComparisonVisual';
 import { ResearchTimeline } from '@/components/timeline/ResearchTimeline';
@@ -70,49 +76,59 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-20 lg:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <p className="text-xs font-medium tracking-wide text-[#5B685E]">
-              {researchConfig.brand.name} · {researchConfig.project.context}
-            </p>
-
-            <h1 className="mt-4 font-serif text-4xl leading-[1.12] tracking-tight text-[#285B3A] sm:text-5xl lg:text-[3.35rem]">
-              Can We Irrigate Smarter, Using Less Water?
-            </h1>
-
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#202A23]/85 sm:text-lg">
-              A controlled study by Farm Origlena investigating whether
-              soil-moisture-informed irrigation can reduce water supplied while
-              maintaining comparable mung bean growth.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link
-                href="/research"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#285B3A] px-6 py-3 text-sm font-medium text-white whitespace-nowrap transition-colors hover:bg-[#1E462C]"
-              >
-                <span>Explore the Research</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-
-              <Link
-                href="/experiment"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#285B3A] bg-white px-6 py-3 text-sm font-medium text-[#285B3A] whitespace-nowrap transition-colors hover:bg-[#E5F1E7]"
-              >
-                <span>View Experimental Design</span>
-              </Link>
-            </div>
-
-            <div className="mt-8 border-t border-[#202A23]/12 pt-5 text-xs leading-relaxed text-[#5B685E]">
-              <p>
-                <span className="font-semibold text-[#202A23]">Project Title:</span>{' '}
-                {researchConfig.project.title}
+            <HeroTextReveal delay={0}>
+              <p className="text-xs font-medium tracking-wide text-[#5B685E]">
+                {researchConfig.brand.name} · {researchConfig.project.context}
               </p>
-              <p className="mt-1">
-                <span className="font-semibold text-[#202A23]">Focal Theme:</span>{' '}
-                {researchConfig.project.focalTheme} ·{' '}
-                <span className="font-semibold text-[#202A23]">Sub-theme:</span>{' '}
-                {researchConfig.project.subTheme}
+            </HeroTextReveal>
+
+            <HeroTextReveal delay={0.07}>
+              <h1 className="mt-4 font-serif text-4xl leading-[1.12] tracking-tight text-[#285B3A] sm:text-5xl lg:text-[3.35rem]">
+                Can We Irrigate Smarter, Using Less Water?
+              </h1>
+            </HeroTextReveal>
+
+            <HeroTextReveal delay={0.14}>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#202A23]/85 sm:text-lg">
+                A controlled study by Farm Origlena investigating whether
+                soil-moisture-informed irrigation can reduce water supplied while
+                maintaining comparable mung bean growth.
               </p>
-            </div>
+            </HeroTextReveal>
+
+            <HeroTextReveal delay={0.21}>
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/research"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#285B3A] px-6 py-3 text-sm font-medium text-white whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E462C] hover:shadow-sm"
+                >
+                  <span>Explore the Research</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  href="/experiment"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#285B3A] bg-white px-6 py-3 text-sm font-medium text-[#285B3A] whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E5F1E7]"
+                >
+                  <span>View Experimental Design</span>
+                </Link>
+              </div>
+            </HeroTextReveal>
+
+            <HeroTextReveal delay={0.28}>
+              <div className="mt-8 border-t border-[#202A23]/12 pt-5 text-xs leading-relaxed text-[#5B685E]">
+                <p>
+                  <span className="font-semibold text-[#202A23]">Project Title:</span>{' '}
+                  {researchConfig.project.title}
+                </p>
+                <p className="mt-1">
+                  <span className="font-semibold text-[#202A23]">Focal Theme:</span>{' '}
+                  {researchConfig.project.focalTheme} ·{' '}
+                  <span className="font-semibold text-[#202A23]">Sub-theme:</span>{' '}
+                  {researchConfig.project.subTheme}
+                </p>
+              </div>
+            </HeroTextReveal>
           </div>
 
           <div className="lg:col-span-6">
@@ -123,6 +139,9 @@ export default function HomePage() {
 
       {/* Section B — Research at a Glance */}
       <AtAGlanceCards />
+
+      {/* Section B2 — Scroll-Scrubbed Soil-Water Physics Story */}
+      <ScrollSoilStory />
 
       {/* Section C — The Research Problem */}
       <SectionReveal>
@@ -234,41 +253,42 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGroup className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {RESEARCH_HIGHLIGHTS.map((card) => {
               const Icon = card.icon;
               return (
-                <Link
-                  key={card.title}
-                  href={card.href}
-                  className="group flex flex-col justify-between rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-colors hover:border-[#285B3A]/45"
-                >
-                  <div>
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E5F1E7] text-[#285B3A]"
-                      aria-hidden="true"
-                    >
-                      <Icon className="h-5 w-5" />
+                <StaggerItem key={card.title} hoverLift className="h-full">
+                  <Link
+                    href={card.href}
+                    className="group flex h-full flex-col justify-between rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-all duration-200 hover:border-[#285B3A]/45 hover:shadow-md"
+                  >
+                    <div>
+                      <div
+                        className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E5F1E7] text-[#285B3A] transition-transform duration-200 group-hover:scale-105"
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="mt-4 font-serif text-2xl text-[#202A23] group-hover:text-[#285B3A]">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
+                        {card.description}
+                      </p>
                     </div>
-                    <h3 className="mt-4 font-serif text-2xl text-[#202A23] group-hover:text-[#285B3A]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#5B685E]">
-                      {card.description}
-                    </p>
-                  </div>
 
-                  <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#285B3A]">
-                    <span>{card.cta}</span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
+                    <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#285B3A]">
+                      <span>{card.cta}</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </Link>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
         </section>
       </SectionReveal>
 

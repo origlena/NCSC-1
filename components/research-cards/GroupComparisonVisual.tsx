@@ -1,11 +1,29 @@
+'use client';
+
 import { CalendarClock, Droplets } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { researchConfig } from '@/lib/research-config';
 
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 export function GroupComparisonVisual() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {/* Group A */}
-      <article className="flex flex-col justify-between rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8">
+      <motion.article
+        initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: EASE }}
+        whileHover={
+          prefersReducedMotion
+            ? undefined
+            : { y: -3, transition: { duration: 0.22, ease: EASE } }
+        }
+        className="flex flex-col justify-between rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-300 hover:shadow-md sm:p-8"
+      >
         <div>
           <div className="flex items-start justify-between gap-4 border-b border-[#202A23]/10 pb-4">
             <div>
@@ -34,14 +52,22 @@ export function GroupComparisonVisual() {
               Decision Logic: Time-Driven Schedule
             </p>
             <div className="mt-3 grid grid-cols-4 gap-2 text-center font-mono text-xs">
-              {['Day 1', 'Day 2', 'Day 3', 'Day 4'].map((day) => (
-                <div
+              {['Day 1', 'Day 2', 'Day 3', 'Day 4'].map((day, idx) => (
+                <motion.div
                   key={day}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: 0.12 + idx * 0.08,
+                    ease: EASE,
+                  }}
                   className="rounded border border-[#202A23]/12 bg-white px-2 py-2.5"
                 >
                   <div className="text-[#5B685E]">{day}</div>
                   <div className="mt-1 font-semibold text-[#202A23]">Water</div>
-                </div>
+                </motion.div>
               ))}
             </div>
             <p className="mt-3 text-xs text-[#5B685E]">
@@ -58,10 +84,21 @@ export function GroupComparisonVisual() {
             {researchConfig.experiment.proposedPotsPerGroup})
           </span>
         </div>
-      </article>
+      </motion.article>
 
       {/* Group B */}
-      <article className="flex flex-col justify-between rounded-xl border border-[#285B3A]/25 bg-[#FFFFFF] p-6 sm:p-8">
+      <motion.article
+        initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
+        whileHover={
+          prefersReducedMotion
+            ? undefined
+            : { y: -3, transition: { duration: 0.22, ease: EASE } }
+        }
+        className="flex flex-col justify-between rounded-xl border border-[#285B3A]/25 bg-[#FFFFFF] p-6 transition-shadow duration-300 hover:shadow-md sm:p-8"
+      >
         <div>
           <div className="flex items-start justify-between gap-4 border-b border-[#202A23]/10 pb-4">
             <div>
@@ -95,9 +132,17 @@ export function GroupComparisonVisual() {
                 { day: 'Day 2', state: 'Moist', action: 'Hold' },
                 { day: 'Day 3', state: 'Moist', action: 'Hold' },
                 { day: 'Day 4', state: 'Dry', action: 'Water' },
-              ].map((step) => (
-                <div
+              ].map((step, idx) => (
+                <motion.div
                   key={step.day}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: 0.2 + idx * 0.08,
+                    ease: EASE,
+                  }}
                   className={`rounded border px-2 py-2.5 ${
                     step.action === 'Water'
                       ? 'border-[#285B3A]/30 bg-white'
@@ -112,7 +157,7 @@ export function GroupComparisonVisual() {
                   >
                     {step.action}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
             <p className="mt-3 text-xs text-[#5B685E]">
@@ -129,7 +174,7 @@ export function GroupComparisonVisual() {
             {researchConfig.experiment.proposedPotsPerGroup})
           </span>
         </div>
-      </article>
+      </motion.article>
     </div>
   );
 }

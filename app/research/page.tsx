@@ -1,8 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import {
+  HeroTextReveal,
+  ScrollRule,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/MotionPrimitives';
 import { LiteratureReviewSection } from '@/components/research-cards/LiteratureReviewSection';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
+import { SectionReveal } from '@/components/ui/SectionReveal';
 import { researchContent } from '@/content/research';
 import { researchConfig } from '@/lib/research-config';
 import botanicalMungBeanPlate from '@/src/assets/images/botanical_mung_bean_plate_1795846275922.jpg';
@@ -18,33 +25,38 @@ export default function ResearchPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Page Header */}
-      <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
-        <p className="text-xs font-medium text-[#285B3A]">
-          Scientific Inquiry · {researchConfig.status.label}
-        </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
-          {researchConfig.project.title}
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
-          {researchConfig.project.subtitle}
-        </p>
-      </header>
+      <HeroTextReveal>
+        <header className="max-w-3xl pb-8">
+          <p className="text-xs font-medium text-[#285B3A]">
+            Scientific Inquiry · {researchConfig.status.label}
+          </p>
+          <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
+            {researchConfig.project.title}
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
+            {researchConfig.project.subtitle}
+          </p>
+        </header>
+      </HeroTextReveal>
+      <ScrollRule />
 
       {/* Research Question Statement */}
-      <section
-        aria-labelledby="research-question-heading"
-        className="mt-10 rounded-xl border border-[#285B3A]/20 bg-[#FFFFFF] p-6 sm:p-8"
-      >
-        <p className="text-xs font-medium text-[#285B3A]">
-          Central Research Question
-        </p>
-        <h2
-          id="research-question-heading"
-          className="mt-3 font-serif text-2xl italic leading-relaxed text-[#202A23] sm:text-3xl"
+      <SectionReveal>
+        <section
+          aria-labelledby="research-question-heading"
+          className="mt-10 rounded-xl border border-[#285B3A]/20 bg-[#FFFFFF] p-6 sm:p-8"
         >
-          &ldquo;{researchConfig.project.researchQuestion}&rdquo;
-        </h2>
-      </section>
+          <p className="text-xs font-medium text-[#285B3A]">
+            Central Research Question
+          </p>
+          <h2
+            id="research-question-heading"
+            className="mt-3 font-serif text-2xl italic leading-relaxed text-[#202A23] sm:text-3xl"
+          >
+            &ldquo;{researchConfig.project.researchQuestion}&rdquo;
+          </h2>
+        </section>
+      </SectionReveal>
 
       {/* Research Overview + NCSC Theme Alignment */}
       <div className="mt-12 grid gap-10 lg:grid-cols-12">
@@ -173,24 +185,23 @@ export default function ResearchPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-3">
           {researchContent.problemStatement.points.map((point, index) => (
-            <article
-              key={point.title}
-              className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6"
-            >
-              <p className="font-mono text-xs text-[#285B3A]">
-                0{index + 1}
-              </p>
-              <h3 className="mt-2 font-serif text-xl text-[#202A23]">
-                {point.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#5B685E]">
-                {point.detail}
-              </p>
-            </article>
+            <StaggerItem key={point.title} hoverLift className="h-full">
+              <article className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md">
+                <p className="font-mono text-xs text-[#285B3A]">
+                  0{index + 1}
+                </p>
+                <h3 className="mt-2 font-serif text-xl text-[#202A23]">
+                  {point.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#5B685E]">
+                  {point.detail}
+                </p>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
 
         <div className="mt-10">
           <EditorialFigure
@@ -321,28 +332,28 @@ export default function ResearchPage() {
           Research Objectives
         </h2>
 
-        <ol className="mt-6 space-y-3">
+        <StaggerGroup className="mt-6 space-y-3" staggerDelay={0.05}>
           {researchContent.objectives.map((objective, idx) => (
-            <li
-              key={idx}
-              className="flex gap-4 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5"
-            >
-              <span className="font-mono text-sm font-semibold text-[#285B3A] tabular-nums">
-                {String(idx + 1).padStart(2, '0')}.
-              </span>
-              <p className="text-sm leading-relaxed text-[#202A23] sm:text-base">
-                {objective}
-              </p>
-            </li>
+            <StaggerItem key={idx}>
+              <div className="flex gap-4 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 transition-colors hover:border-[#285B3A]/35">
+                <span className="font-mono text-sm font-semibold text-[#285B3A] tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}.
+                </span>
+                <p className="text-sm leading-relaxed text-[#202A23] sm:text-base">
+                  {objective}
+                </p>
+              </div>
+            </StaggerItem>
           ))}
-        </ol>
+        </StaggerGroup>
       </section>
 
       {/* Hypotheses */}
       <section
         aria-labelledby="hypothesis-heading"
-        className="mt-16 border-t border-[#202A23]/12 pt-12"
+        className="mt-16 pt-12"
       >
+        <ScrollRule className="mb-12" />
         <p className="text-xs font-medium text-[#285B3A]">
           06. Testable Propositions
         </p>
@@ -353,25 +364,29 @@ export default function ResearchPage() {
           Research &amp; Null Hypotheses
         </h2>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <article className="rounded-xl border border-[#285B3A]/25 bg-[#FFFFFF] p-6 sm:p-8">
-            <p className="font-mono text-xs font-medium text-[#285B3A]">
-              H1 · Research Hypothesis
-            </p>
-            <p className="mt-3 font-serif text-xl leading-relaxed text-[#202A23]">
-              &ldquo;{researchContent.hypotheses.researchHypothesis}&rdquo;
-            </p>
-          </article>
+        <StaggerGroup className="mt-6 grid gap-6 md:grid-cols-2">
+          <StaggerItem hoverLift className="h-full">
+            <article className="h-full rounded-xl border border-[#285B3A]/25 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md sm:p-8">
+              <p className="font-mono text-xs font-medium text-[#285B3A]">
+                H1 · Research Hypothesis
+              </p>
+              <p className="mt-3 font-serif text-xl leading-relaxed text-[#202A23]">
+                &ldquo;{researchContent.hypotheses.researchHypothesis}&rdquo;
+              </p>
+            </article>
+          </StaggerItem>
 
-          <article className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8">
-            <p className="font-mono text-xs font-medium text-[#5B685E]">
-              H0 · Null Hypothesis
-            </p>
-            <p className="mt-3 font-serif text-xl leading-relaxed text-[#202A23]">
-              &ldquo;{researchContent.hypotheses.nullHypothesis}&rdquo;
-            </p>
-          </article>
-        </div>
+          <StaggerItem hoverLift className="h-full">
+            <article className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 transition-shadow duration-200 hover:shadow-md sm:p-8">
+              <p className="font-mono text-xs font-medium text-[#5B685E]">
+                H0 · Null Hypothesis
+              </p>
+              <p className="mt-3 font-serif text-xl leading-relaxed text-[#202A23]">
+                &ldquo;{researchContent.hypotheses.nullHypothesis}&rdquo;
+              </p>
+            </article>
+          </StaggerItem>
+        </StaggerGroup>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6">
           <div>

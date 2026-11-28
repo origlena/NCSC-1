@@ -1,11 +1,23 @@
+'use client';
+
+import { motion, useReducedMotion } from 'motion/react';
 import { researchConfig } from '@/lib/research-config';
 
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 export function ExperimentDiagram() {
+  const prefersReducedMotion = useReducedMotion();
   const groupAPots = researchConfig.experiment.groupA.potIds;
   const groupBPots = researchConfig.experiment.groupB.potIds;
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 sm:p-8">
+    <motion.figure
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, ease: EASE }}
+      className="overflow-hidden rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 sm:p-8"
+    >
       <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-mono text-xs text-[#5B685E]">
@@ -51,13 +63,34 @@ export function ExperimentDiagram() {
           {groupAPots.slice(0, 4).map((potId, idx) => {
             const x = 60 + idx * 88;
             return (
-              <g key={potId}>
-                {/* Droplet above pot */}
-                <path
+              <motion.g
+                key={potId}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.08 * idx, ease: EASE }}
+              >
+                {/* Animated rhythmic falling droplet above Group A pots */}
+                <motion.path
                   d={`M${x + 34} 138 C${x + 31} 143, ${x + 29} 146, ${x + 29} 149 C${x + 29} 152, ${x + 31.2} 154, ${x + 34} 154 C${x + 36.8} 154, ${x + 39} 152, ${x + 39} 149 C${x + 39} 146, ${x + 37} 143, ${x + 34} 138 Z`}
                   fill="#DCECF0"
                   stroke="#285B3A"
                   strokeWidth="1.2"
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { y: [0, 8, 0], opacity: [0.5, 1, 0.5] }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? undefined
+                      : {
+                          duration: 2.6,
+                          delay: idx * 0.25,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                        }
+                  }
                 />
                 {/* Mung bean sprout */}
                 <line x1={x + 34} y1="194" x2={x + 34} y2="168" stroke="#285B3A" strokeWidth="2" />
@@ -83,7 +116,7 @@ export function ExperimentDiagram() {
                 >
                   {potId}
                 </text>
-              </g>
+              </motion.g>
             );
           })}
 
@@ -106,10 +139,35 @@ export function ExperimentDiagram() {
           {groupBPots.slice(0, 4).map((potId, idx) => {
             const x = 486 + idx * 88;
             return (
-              <g key={potId}>
+              <motion.g
+                key={potId}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.2 + 0.08 * idx, ease: EASE }}
+              >
                 {/* Probe marker above pot */}
                 <rect x={x + 44} y="168" width="8" height="10" rx="1.5" fill="#202A23" />
                 <line x1={x + 48} y1="178" x2={x + 48} y2="206" stroke="#202A23" strokeWidth="1.5" />
+                {/* Subtle sensing pulse ring at probe tip */}
+                {!prefersReducedMotion && (
+                  <motion.circle
+                    cx={x + 48}
+                    cy="206"
+                    r="5"
+                    stroke="#285B3A"
+                    strokeWidth="1"
+                    fill="none"
+                    animate={{ scale: [0.8, 1.8, 0.8], opacity: [0.55, 0, 0.55] }}
+                    transition={{
+                      duration: 3.2,
+                      delay: idx * 0.45,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    style={{ transformOrigin: `${x + 48}px 206px` }}
+                  />
+                )}
                 {/* Conditional droplet outline */}
                 <path
                   d={`M${x + 26} 138 C${x + 23} 143, ${x + 21} 146, ${x + 21} 149 C${x + 21} 152, ${x + 23.2} 154, ${x + 26} 154 C${x + 28.8} 154, ${x + 31} 152, ${x + 31} 149 C${x + 31} 146, ${x + 29} 143, ${x + 26} 138 Z`}
@@ -142,15 +200,31 @@ export function ExperimentDiagram() {
                 >
                   {potId}
                 </text>
-              </g>
+              </motion.g>
             );
           })}
 
-          {/* Connector arrows down to Measurement Process */}
-          <path d="M227 274 V302" stroke="#202A23" strokeOpacity="0.4" strokeWidth="1.5" />
-          <path d="M653 274 V302" stroke="#285B3A" strokeOpacity="0.6" strokeWidth="1.5" />
-          <line x1="227" y1="302" x2="653" y2="302" stroke="#202A23" strokeOpacity="0.3" strokeWidth="1.5" />
-          <path d="M440 302 V320" stroke="#285B3A" strokeWidth="1.8" />
+          {/* Scroll-Drawn Connector Paths down to Measurement Process */}
+          <motion.path
+            d="M227 274 V302 H440 V320"
+            stroke="#202A23"
+            strokeOpacity="0.45"
+            strokeWidth="1.6"
+            initial={prefersReducedMotion ? false : { pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, delay: 0.25, ease: EASE }}
+          />
+          <motion.path
+            d="M653 274 V302 H440 V320"
+            stroke="#285B3A"
+            strokeOpacity="0.7"
+            strokeWidth="1.6"
+            initial={prefersReducedMotion ? false : { pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, delay: 0.35, ease: EASE }}
+          />
           <polygon points="435,317 445,317 440,325" fill="#285B3A" />
 
           {/* Unified Measurement & Comparison Pipeline */}
@@ -200,6 +274,6 @@ export function ExperimentDiagram() {
         planting date, and ambient exposure. Only the irrigation scheduling
         decision rule differs between Group A and Group B.
       </figcaption>
-    </figure>
+    </motion.figure>
   );
 }

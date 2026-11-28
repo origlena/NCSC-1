@@ -1,8 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckSquare, Clock } from 'lucide-react';
+import { ArrowRight, CheckSquare } from 'lucide-react';
 import { PotRotationDiagram } from '@/components/diagrams/PotRotationDiagram';
 import { ExperimentDiagram } from '@/components/experiment-diagram/ExperimentDiagram';
+import { MethodologyScrollSteps } from '@/components/methodology/MethodologyScrollSteps';
+import {
+  HeroTextReveal,
+  ScrollRule,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/MotionPrimitives';
 import { GroupComparisonVisual } from '@/components/research-cards/GroupComparisonVisual';
 import { EditorialFigure } from '@/components/ui/EditorialFigure';
 import { methodologyContent } from '@/content/methodology';
@@ -54,17 +61,20 @@ export default function ExperimentPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Page Header */}
-      <header className="max-w-3xl border-b border-[#202A23]/12 pb-8">
-        <p className="text-xs font-medium text-[#285B3A]">
-          Experimental Protocol · {researchConfig.status.label}
-        </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
-          Experimental Design &amp; Methodology
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
-          {methodologyContent.designIntro}
-        </p>
-      </header>
+      <HeroTextReveal>
+        <header className="max-w-3xl pb-8">
+          <p className="text-xs font-medium text-[#285B3A]">
+            Experimental Protocol · {researchConfig.status.label}
+          </p>
+          <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
+            Experimental Design &amp; Methodology
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-[#5B685E] sm:text-lg">
+            {methodologyContent.designIntro}
+          </p>
+        </header>
+      </HeroTextReveal>
+      <ScrollRule />
 
       {/* Protocol Transparency Banner */}
       <div className="mt-8 rounded-xl border border-[#285B3A]/20 bg-[#DCECF0]/35 p-5 text-sm leading-relaxed text-[#202A23]">
@@ -109,24 +119,23 @@ export default function ExperimentPage() {
           Proposed Experimental Design
         </h2>
 
-        <dl className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGroup className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {proposedDesignSpecs.map((spec) => (
-            <div
-              key={spec.label}
-              className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5"
-            >
-              <dt className="text-xs font-medium text-[#5B685E]">
-                {spec.label}
-              </dt>
-              <dd className="mt-2 font-serif text-xl text-[#285B3A]">
-                {spec.value}
-              </dd>
-              <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
-                {spec.detail}
-              </p>
-            </div>
+            <StaggerItem key={spec.label} hoverLift className="h-full">
+              <div className="h-full rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 transition-shadow duration-200 hover:shadow-md">
+                <p className="text-xs font-medium text-[#5B685E]">
+                  {spec.label}
+                </p>
+                <p className="mt-2 font-serif text-xl text-[#285B3A]">
+                  {spec.value}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#5B685E]">
+                  {spec.detail}
+                </p>
+              </div>
+            </StaggerItem>
           ))}
-        </dl>
+        </StaggerGroup>
         <div className="mt-8">
           <EditorialFigure
             src={controlledPotPlate}
@@ -180,35 +189,35 @@ export default function ExperimentPage() {
           </p>
         </div>
 
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerGroup className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" staggerDelay={0.04}>
           {methodologyContent.materials.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-start gap-3 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5"
-            >
-              <CheckSquare
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#285B3A]"
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-sm font-semibold text-[#202A23]">
-                  {item.name}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#5B685E]">
-                  {item.purpose}
-                </p>
+            <StaggerItem key={item.id} hoverLift className="h-full">
+              <div className="flex h-full items-start gap-3 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 transition-shadow duration-200 hover:shadow-sm">
+                <CheckSquare
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#285B3A]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-[#202A23]">
+                    {item.name}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5B685E]">
+                    {item.purpose}
+                  </p>
+                </div>
               </div>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </StaggerGroup>
       </section>
 
       {/* 9-Step Methodology */}
       <section
         id="methodology"
         aria-labelledby="methodology-heading"
-        className="mt-16 scroll-mt-24 border-t border-[#202A23]/12 pt-12"
+        className="mt-16 scroll-mt-24 pt-12"
       >
+        <ScrollRule className="mb-12" />
         <div className="max-w-3xl">
           <p className="text-xs font-medium text-[#285B3A]">
             05. Step-by-Step Procedure
@@ -226,38 +235,7 @@ export default function ExperimentPage() {
           </p>
         </div>
 
-        <ol className="mt-6 space-y-3">
-          {methodologyContent.steps.map((step) => (
-            <li
-              key={step.stepNumber}
-              className="flex flex-col gap-3 rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 sm:flex-row sm:items-start sm:justify-between"
-            >
-              <div className="flex gap-4">
-                <span className="font-mono text-sm font-semibold text-[#285B3A] tabular-nums">
-                  {String(step.stepNumber).padStart(2, '0')}.
-                </span>
-                <div>
-                  <h3 className="font-serif text-xl text-[#202A23]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#5B685E]">
-                    {step.detail}
-                  </p>
-                </div>
-              </div>
-              <div className="flex shrink-0 items-center gap-1.5 pl-9 font-mono text-xs text-[#5B685E] sm:pl-4">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {step.status === 'completed'
-                    ? 'Completed'
-                    : step.status === 'in_progress'
-                      ? 'In Progress'
-                      : 'Proposed'}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <MethodologyScrollSteps steps={methodologyContent.steps} />
       </section>
 
       {/* Experimental Variables */}
