@@ -5,10 +5,10 @@ import { Check, Clock } from 'lucide-react';
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
 } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import type { MethodologyStep } from '@/content/methodology';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -19,7 +19,7 @@ interface MethodologyScrollStepsProps {
 
 export function MethodologyScrollSteps({ steps }: MethodologyScrollStepsProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
@@ -102,28 +102,55 @@ export function MethodologyScrollSteps({ steps }: MethodologyScrollStepsProps) {
               <motion.li
                 key={step.stepNumber}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
+                animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.22 }}
-                transition={{ duration: 0.5, ease: EASE }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.5, ease: EASE }
+                }
                 className="relative"
               >
                 {/* Step Number Node on the Vertical Progress Spine */}
-                <span
+                <motion.span
                   aria-hidden="true"
-                  className={`absolute -left-10 top-5 flex h-8 w-8 items-center justify-center rounded-full border font-mono text-xs font-semibold tabular-nums transition-all duration-300 sm:-left-12 sm:h-10 sm:w-10 ${
-                    isCurrent
-                      ? 'scale-105 border-[#285B3A] bg-[#285B3A] text-white shadow-sm ring-4 ring-[#E5F1E7]'
-                      : isReached
-                        ? 'border-[#285B3A] bg-[#E5F1E7] text-[#285B3A]'
-                        : 'border-[#202A23]/18 bg-[#FFFFFF] text-[#5B685E]'
-                  }`}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+                  }
+                  animate={
+                    prefersReducedMotion ? { opacity: 1, scale: 1 } : undefined
+                  }
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.22 }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : {
+                          type: 'spring',
+                          stiffness: 380,
+                          damping: 22,
+                          delay: 0.06,
+                        }
+                  }
+                  className="absolute -left-10 top-5 sm:-left-12"
                 >
-                  {step.status === 'completed' ? (
-                    <Check className="h-4 w-4" />
-                  ) : (
-                    String(step.stepNumber).padStart(2, '0')
-                  )}
-                </span>
+                  <span
+                    className={`flex h-8 w-8 items-center justify-center rounded-full border font-mono text-xs font-semibold tabular-nums transition-all duration-300 sm:h-10 sm:w-10 ${
+                      isCurrent
+                        ? 'scale-105 border-[#285B3A] bg-[#285B3A] text-white shadow-sm ring-4 ring-[#E5F1E7]'
+                        : isReached
+                          ? 'border-[#285B3A] bg-[#E5F1E7] text-[#285B3A]'
+                          : 'border-[#202A23]/18 bg-[#FFFFFF] text-[#5B685E]'
+                    }`}
+                  >
+                    {step.status === 'completed' ? (
+                      <Check className="h-4 w-4" />
+                    ) : (
+                      String(step.stepNumber).padStart(2, '0')
+                    )}
+                  </span>
+                </motion.span>
 
                 {/* Step Card */}
                 <div

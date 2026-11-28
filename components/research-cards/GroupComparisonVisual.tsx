@@ -1,22 +1,26 @@
 'use client';
 
 import { CalendarClock, Droplets } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import { researchConfig } from '@/lib/research-config';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function GroupComparisonVisual() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {/* Group A */}
       <motion.article
         initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+        animate={prefersReducedMotion ? { opacity: 1, x: 0 } : undefined}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5, ease: EASE }}
+        transition={
+          prefersReducedMotion ? { duration: 0 } : { duration: 0.5, ease: EASE }
+        }
         whileHover={
           prefersReducedMotion
             ? undefined
@@ -56,13 +60,18 @@ export function GroupComparisonVisual() {
                 <motion.div
                   key={day}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 0.12 + idx * 0.08,
-                    ease: EASE,
-                  }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.35,
+                          delay: 0.12 + idx * 0.08,
+                          ease: EASE,
+                        }
+                  }
                   className="rounded border border-[#202A23]/12 bg-white px-2 py-2.5"
                 >
                   <div className="text-[#5B685E]">{day}</div>
@@ -89,9 +98,14 @@ export function GroupComparisonVisual() {
       {/* Group B */}
       <motion.article
         initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+        animate={prefersReducedMotion ? { opacity: 1, x: 0 } : undefined}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : { duration: 0.5, delay: 0.08, ease: EASE }
+        }
         whileHover={
           prefersReducedMotion
             ? undefined
@@ -136,13 +150,18 @@ export function GroupComparisonVisual() {
                 <motion.div
                   key={step.day}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                  animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 0.2 + idx * 0.08,
-                    ease: EASE,
-                  }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.35,
+                          delay: 0.2 + idx * 0.08,
+                          ease: EASE,
+                        }
+                  }
                   className={`rounded border px-2 py-2.5 ${
                     step.action === 'Water'
                       ? 'border-[#285B3A]/30 bg-white'

@@ -1,12 +1,13 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import { researchConfig } from '@/lib/research-config';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function AtAGlanceCards() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
 
   const items = [
     {
@@ -40,9 +41,12 @@ export function AtAGlanceCards() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: EASE }}
+          transition={
+            prefersReducedMotion ? { duration: 0 } : { duration: 0.45, ease: EASE }
+          }
           className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
@@ -66,9 +70,14 @@ export function AtAGlanceCards() {
             <motion.div
               key={item.label}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.07, ease: EASE }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.45, delay: idx * 0.07, ease: EASE }
+              }
               whileHover={
                 prefersReducedMotion
                   ? undefined

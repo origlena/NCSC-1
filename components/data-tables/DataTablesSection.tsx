@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import {
   buildGroupComparisonSummary,
   type ExperimentDataset,
@@ -22,7 +23,7 @@ const TABS: Array<{ id: TableTabId; label: string }> = [
 
 export function DataTablesSection({ dataset }: DataTablesSectionProps) {
   const [activeTab, setActiveTab] = useState<TableTabId>('irrigation');
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const summary = buildGroupComparisonSummary(dataset);
 
   return (

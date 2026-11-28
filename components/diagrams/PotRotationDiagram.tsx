@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import { RotateCw, Sun, Wind } from 'lucide-react';
 
 interface PotUnit {
@@ -39,7 +40,7 @@ function getRotatedGrid(step: number): PotUnit[] {
 
 export function PotRotationDiagram() {
   const [weekStep, setWeekStep] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
 
   const pots = getRotatedGrid(weekStep);
 

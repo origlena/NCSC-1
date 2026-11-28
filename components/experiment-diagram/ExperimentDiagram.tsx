@@ -1,21 +1,25 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import { researchConfig } from '@/lib/research-config';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function ExperimentDiagram() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const groupAPots = researchConfig.experiment.groupA.potIds;
   const groupBPots = researchConfig.experiment.groupB.potIds;
 
   return (
     <motion.figure
       initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+      animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.5, ease: EASE }}
+      transition={
+        prefersReducedMotion ? { duration: 0 } : { duration: 0.5, ease: EASE }
+      }
       className="overflow-hidden rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 sm:p-8"
     >
       <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
@@ -66,9 +70,14 @@ export function ExperimentDiagram() {
               <motion.g
                 key={potId}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: 0.08 * idx, ease: EASE }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.4, delay: 0.08 * idx, ease: EASE }
+                }
               >
                 {/* Animated rhythmic falling droplet above Group A pots */}
                 <motion.path
@@ -142,9 +151,14 @@ export function ExperimentDiagram() {
               <motion.g
                 key={potId}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: 0.2 + 0.08 * idx, ease: EASE }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.4, delay: 0.2 + 0.08 * idx, ease: EASE }
+                }
               >
                 {/* Probe marker above pot */}
                 <rect x={x + 44} y="168" width="8" height="10" rx="1.5" fill="#202A23" />
@@ -211,9 +225,14 @@ export function ExperimentDiagram() {
             strokeOpacity="0.45"
             strokeWidth="1.6"
             initial={prefersReducedMotion ? false : { pathLength: 0 }}
+            animate={prefersReducedMotion ? { pathLength: 1 } : undefined}
             whileInView={{ pathLength: 1 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.85, delay: 0.25, ease: EASE }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.85, delay: 0.25, ease: EASE }
+            }
           />
           <motion.path
             d="M653 274 V302 H440 V320"
@@ -221,9 +240,14 @@ export function ExperimentDiagram() {
             strokeOpacity="0.7"
             strokeWidth="1.6"
             initial={prefersReducedMotion ? false : { pathLength: 0 }}
+            animate={prefersReducedMotion ? { pathLength: 1 } : undefined}
             whileInView={{ pathLength: 1 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.85, delay: 0.35, ease: EASE }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.85, delay: 0.35, ease: EASE }
+            }
           />
           <polygon points="435,317 445,317 440,325" fill="#285B3A" />
 

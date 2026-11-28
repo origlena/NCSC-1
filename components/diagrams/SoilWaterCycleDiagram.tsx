@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import { Droplets, Sun, Waves } from 'lucide-react';
 
 type SoilStateId = 'dry' | 'optimal' | 'overwatered';
@@ -75,7 +76,7 @@ const SOIL_STATES: SoilStateConfig[] = [
 
 export function SoilWaterCycleDiagram() {
   const [selectedId, setSelectedId] = useState<SoilStateId>('optimal');
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
 
   const current =
     SOIL_STATES.find((state) => state.id === selectedId) ?? SOIL_STATES[1];

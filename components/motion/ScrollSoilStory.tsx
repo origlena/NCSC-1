@@ -5,11 +5,11 @@ import { Droplets, Gauge, Sun } from 'lucide-react';
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 
 const STORY_CHAPTERS = [
   {
@@ -43,7 +43,7 @@ const STORY_CHAPTERS = [
 
 export function ScrollSoilStory() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
@@ -372,9 +372,14 @@ export function ScrollSoilStory() {
                 <motion.article
                   key={chapter.id}
                   initial={prefersReducedMotion ? false : { opacity: 0.65, y: 12 }}
+                  animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+                  }
                   className={`rounded-xl border p-6 transition-all duration-300 ${
                     isActive
                       ? 'border-[#285B3A]/40 bg-[#F8F6EF] shadow-sm'

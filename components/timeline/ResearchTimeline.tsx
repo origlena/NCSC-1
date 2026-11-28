@@ -1,7 +1,8 @@
 'use client';
 
 import { Check, Clock, CircleDashed } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import { researchConfig, type JourneyStageStatus } from '@/lib/research-config';
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -31,7 +32,7 @@ const STATUS_META: Record<
 };
 
 export function ResearchTimeline() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const stages = researchConfig.journeyStages;
   const completedCount = stages.filter((s) => s.status === 'completed').length;
   const inProgressCount = stages.filter((s) => s.status === 'in_progress').length;
@@ -47,9 +48,14 @@ export function ResearchTimeline() {
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#202A23]/8">
           <motion.div
             initial={prefersReducedMotion ? false : { scaleX: 0 }}
+            animate={prefersReducedMotion ? { scaleX: progressFraction } : undefined}
             whileInView={{ scaleX: progressFraction }}
             viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.9, ease: EASE }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.9, ease: EASE }
+            }
             className="h-full origin-left rounded-full bg-gradient-to-r from-[#285B3A] to-[#4E8561]"
           />
         </div>
@@ -67,9 +73,14 @@ export function ResearchTimeline() {
             <motion.li
               key={stage.id}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.45, delay: idx * 0.06, ease: EASE }
+              }
               whileHover={
                 prefersReducedMotion
                   ? undefined

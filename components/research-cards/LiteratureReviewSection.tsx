@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import {
   literatureReferences,
   type ReferenceCategory,
@@ -19,7 +20,7 @@ export function LiteratureReviewSection() {
   const [selectedCategory, setSelectedCategory] = useState<
     'All' | ReferenceCategory
   >('All');
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
 
   const visibleCategories: ReferenceCategory[] =
     selectedCategory === 'All'

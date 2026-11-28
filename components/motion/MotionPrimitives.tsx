@@ -5,29 +5,34 @@ import { usePathname } from 'next/navigation';
 import { ArrowUp } from 'lucide-react';
 import {
   AnimatePresence,
+  MotionConfig,
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
 } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 
 export const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+export function MotionProvider({ children }: { children: ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
+
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <>{children}</>;
-  }
+  const prefersReducedMotion = useSafeReducedMotion();
 
   return (
     <motion.div
       key={pathname}
-      initial={{ opacity: 0, y: 10 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.36, ease: EDITORIAL_EASE }
+      }
     >
       {children}
     </motion.div>
@@ -45,17 +50,17 @@ export function HeroTextReveal({
   delay = 0,
   className = '',
 }: HeroTextRevealProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const prefersReducedMotion = useSafeReducedMotion();
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay, ease: EDITORIAL_EASE }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.55, delay, ease: EDITORIAL_EASE }
+      }
       className={className}
     >
       {children}
@@ -74,22 +79,19 @@ export function StaggerGroup({
   className = '',
   staggerDelay = 0.06,
 }: StaggerGroupProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const prefersReducedMotion = useSafeReducedMotion();
 
   return (
     <motion.div
-      initial="hidden"
+      initial={prefersReducedMotion ? false : 'hidden'}
+      animate={prefersReducedMotion ? 'visible' : undefined}
       whileInView="visible"
       viewport={{ once: true, amount: 0.08 }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: staggerDelay,
+            staggerChildren: prefersReducedMotion ? 0 : staggerDelay,
           },
         },
       }}
@@ -111,11 +113,7 @@ export function StaggerItem({
   className = '',
   hoverLift = false,
 }: StaggerItemProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const prefersReducedMotion = useSafeReducedMotion();
 
   return (
     <motion.div
@@ -124,11 +122,13 @@ export function StaggerItem({
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.45, ease: EDITORIAL_EASE },
+          transition: prefersReducedMotion
+            ? { duration: 0 }
+            : { duration: 0.45, ease: EDITORIAL_EASE },
         },
       }}
       whileHover={
-        hoverLift
+        hoverLift && !prefersReducedMotion
           ? {
               y: -3,
               transition: { duration: 0.2, ease: EDITORIAL_EASE },
@@ -143,26 +143,27 @@ export function StaggerItem({
 }
 
 export function ScrollRule({ className = '' }: { className?: string }) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div aria-hidden="true" className={`h-px w-full bg-[#202A23]/12 ${className}`} />;
-  }
+  const prefersReducedMotion = useSafeReducedMotion();
 
   return (
     <motion.div
       aria-hidden="true"
-      initial={{ scaleX: 0 }}
+      initial={prefersReducedMotion ? false : { scaleX: 0 }}
+      animate={prefersReducedMotion ? { scaleX: 1 } : undefined}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.7, ease: EDITORIAL_EASE }
+      }
       className={`h-px w-full origin-left bg-[#202A23]/14 ${className}`}
     />
   );
 }
 
 export function BackToTopButton() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const { scrollY, scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -194,7 +195,11 @@ export function BackToTopButton() {
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
           whileHover={prefersReducedMotion ? undefined : { scale: 1.06, y: -2 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-          transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.24, ease: EDITORIAL_EASE }
+          }
           className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#FFFFFF] text-[#285B3A] shadow-md ring-1 ring-[#202A23]/12 transition-colors hover:bg-[#E5F1E7]"
         >
           <svg

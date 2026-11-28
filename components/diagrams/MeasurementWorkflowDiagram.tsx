@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useSafeReducedMotion } from '@/hooks/use-safe-reduced-motion';
 import { Calculator, Droplets, Gauge, Ruler } from 'lucide-react';
 
 const PIPELINE_STEPS = [
@@ -39,7 +40,7 @@ const PIPELINE_STEPS = [
 ] as const;
 
 export function MeasurementWorkflowDiagram() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
 
   return (
     <figure className="overflow-hidden rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-5 sm:p-8">
@@ -79,13 +80,18 @@ export function MeasurementWorkflowDiagram() {
               <motion.li
                 key={item.step}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.32,
-                  delay: idx * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: 0.32,
+                        delay: idx * 0.06,
+                        ease: [0.16, 1, 0.3, 1],
+                      }
+                }
                 className="relative z-10 flex flex-col justify-between rounded-xl border border-[#202A23]/10 bg-[#FAF9F4] p-5"
               >
                 <div>

@@ -3,7 +3,11 @@ import { DM_Sans, DM_Serif_Display, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/navigation/SiteHeader';
 import { SiteFooter } from '@/components/footer/SiteFooter';
-import { BackToTopButton, PageTransition } from '@/components/motion/MotionPrimitives';
+import {
+  BackToTopButton,
+  MotionProvider,
+  PageTransition,
+} from '@/components/motion/MotionPrimitives';
 import { ReadingProgressBar } from '@/components/ui/ReadingProgressBar';
 import { researchConfig } from '@/lib/research-config';
 
@@ -104,15 +108,17 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <SiteHeader />
-        <ReadingProgressBar />
+        <MotionProvider>
+          <SiteHeader />
+          <ReadingProgressBar />
 
-        <main id="main-content" className="flex-1">
-          <PageTransition>{children}</PageTransition>
-        </main>
+          <main id="main-content" className="flex-1">
+            <PageTransition>{children}</PageTransition>
+          </main>
 
-        <SiteFooter />
-        <BackToTopButton />
+          <SiteFooter />
+          <BackToTopButton />
+        </MotionProvider>
       </body>
     </html>
   );
