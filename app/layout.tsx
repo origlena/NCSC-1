@@ -63,6 +63,10 @@ export const metadata: Metadata = {
       url: `${siteUrl}/about`,
     },
     {
+      name: researchConfig.people.mentor.name,
+      url: `${siteUrl}/about`,
+    },
+    {
       name: researchConfig.brand.name,
       url: `${siteUrl}/`,
     },
@@ -78,6 +82,15 @@ export const metadata: Metadata = {
       'en-IN': '/',
       en: '/',
       'x-default': '/',
+    },
+    types: {
+      'text/plain': [
+        { url: '/llms.txt', title: 'Farm Origlena LLMs.txt AI Index' },
+        { url: '/llms-full.txt', title: 'Farm Origlena Full AI Research Corpus' },
+      ],
+      'application/json': [
+        { url: '/api/ai-context', title: 'Farm Origlena AI Knowledge Graph JSON' },
+      ],
     },
   },
   icons: {

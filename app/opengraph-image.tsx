@@ -141,14 +141,14 @@ export default function OpenGraphImage() {
             fontFamily: 'sans-serif',
           }}
         >
-          <div style={{ display: 'flex', gap: '18px', fontSize: '16px', color: '#202A23' }}>
+          <div style={{ display: 'flex', gap: '14px', fontSize: '15px', color: '#202A23' }}>
             <span style={{ color: '#285B3A', fontWeight: 700 }}>
               Jarjish Alam (Class X)
             </span>
             <span>·</span>
-            <span>PM SHRI JNV Dakshin Dinajpur</span>
+            <span>Mentor: Arnab Poddar</span>
             <span>·</span>
-            <span>Vigna radiata</span>
+            <span>PM SHRI JNV Dakshin Dinajpur</span>
           </div>
 
           <div

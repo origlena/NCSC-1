@@ -51,17 +51,21 @@ test('buildCanonicalUrl avoids double slashes and normalizes root and subpaths',
   );
 });
 
-test('SITE_DEFAULT_KEYWORDS and academic meta cover Farm Origlena, Jarjish Alam, school, email, farm, special, and common keywords', () => {
+test('SITE_DEFAULT_KEYWORDS and academic meta cover Farm Origlena, Jarjish Alam, Arnab Poddar, school, email, farm, special, and common keywords', () => {
   const joined = SITE_DEFAULT_KEYWORDS.join(' ').toLowerCase();
   assert.ok(joined.includes('farm origlena'));
   assert.ok(joined.includes('jarjish alam'));
+  assert.ok(joined.includes('arnab poddar'));
   assert.ok(joined.includes('pm shri jawahar navodaya vidyalaya dakshin dinajpur'));
   assert.ok(joined.includes('smart farming'));
   assert.ok(joined.includes('vigna radiata'));
   assert.ok(joined.includes('water conservation in agriculture'));
   assert.equal(ACADEMIC_AND_GEO_META.citation_author, 'Jarjish Alam');
+  assert.equal(ACADEMIC_AND_GEO_META.citation_advisor, 'Arnab Poddar');
   assert.equal(ACADEMIC_AND_GEO_META.citation_author_email, 'origlena0299@gmail.com');
   assert.equal(ACADEMIC_AND_GEO_META['geo.region'], 'IN-WB');
+  assert.equal(ACADEMIC_AND_GEO_META['llms-full-txt'], '/llms-full.txt');
+  assert.equal(ACADEMIC_AND_GEO_META['ai-knowledge-graph'], '/api/ai-context');
 });
 
 test('buildPageMetadata creates complete OpenGraph, Twitter, canonical, and hreflang metadata', () => {
@@ -92,10 +96,11 @@ test('buildPageMetadata creates complete OpenGraph, Twitter, canonical, and href
 test('JSON-LD builders produce valid Schema.org graphs, ProfilePage, WebPage, ContactPoint, and page schemas', () => {
   const rootGraph = buildRootJsonLdGraph('https://farmoriglena.org');
   assert.equal(rootGraph['@context'], 'https://schema.org');
-  assert.equal(rootGraph['@graph'].length, 5);
+  assert.equal(rootGraph['@graph'].length, 6);
   const serializedRoot = JSON.stringify(rootGraph);
   assert.ok(serializedRoot.includes('origlena0299@gmail.com'));
   assert.ok(serializedRoot.includes('Jarjish Alam'));
+  assert.ok(serializedRoot.includes('Arnab Poddar'));
   assert.ok(serializedRoot.includes('Class X'));
   assert.ok(serializedRoot.includes('PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur'));
 

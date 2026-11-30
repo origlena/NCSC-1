@@ -1,13 +1,18 @@
 /* TEAM */
-Researcher: Jarjish Alam
-Class: Class X
+Student Researcher: Jarjish Alam
+Class: Class X (Academic Session 2026-2027)
+Research Guide / Mentor Teacher: Arnab Poddar
 Institution: PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur
 Location: Dakshin Dinajpur, West Bengal, India
-Email: origlena0299@gmail.com
-Initiative: Farm Origlena
+Contact Email: origlena0299@gmail.com
+Research Initiative: Farm Origlena
 
 /* PROJECT */
 Title: Soil-Moisture-Informed Irrigation Scheduling for Water Conservation
+Subtitle: A Low-Cost Experimental Study on Improving Irrigation Efficiency in Mung Bean (Vigna radiata)
 Crop: Mung Bean (Vigna radiata)
 Programme: National Children's Science Congress (NCSC), India (2026-2027)
-Standards: HTML5, CSS3, Schema.org JSON-LD, Dublin Core, OpenGraph, Sitemap XML, llms.txt
+Focal Theme: Science and Innovation for Sustainability
+Sub-theme: Water: Harvesting, Harnessing, Recycling & Conservation
+AI Discovery Endpoints: /llms.txt, /llms-full.txt, /api/ai-context, /sitemap.xml
+Standards: HTML5, CSS3, Schema.org JSON-LD, SpeakableSpecification, Dublin Core, Highwire Citation Meta, OpenGraph, Sitemap XML, llms.txt

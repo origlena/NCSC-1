@@ -29,11 +29,12 @@ import westBengalLandscape from '@/src/assets/images/west_bengal_agriculture_lan
 const aboutBaseMeta = buildPageMetadata({
   title: 'About Farm Origlena — Student Farm Research',
   description:
-    'Meet Farm Origlena and student researcher Jarjish Alam from PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal—NCSC 2026–2027 water study.',
+    'Meet Farm Origlena student researcher Jarjish Alam (Class X) and mentor Arnab Poddar at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur—NCSC 2026–2027.',
   pathname: '/about',
   keywords: [
     'About Farm Origlena',
     'Jarjish Alam',
+    'Arnab Poddar',
     'PM SHRI Jawahar Navodaya Vidyalaya Dakshin Dinajpur',
     'West Bengal student agricultural research',
     'smart farm research initiative India',
@@ -71,7 +72,10 @@ export default function AboutPage() {
           <h1 className="mt-2 font-serif text-4xl leading-tight text-[#202A23] sm:text-5xl">
             About {researchConfig.brand.name}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#202A23]/85 sm:text-lg">
+          <p
+            data-ai-summary="true"
+            className="mt-4 text-base leading-relaxed text-[#202A23]/85 sm:text-lg"
+          >
             {researchConfig.brand.initiativeSummary}
           </p>
         </header>
@@ -282,7 +286,7 @@ export default function AboutPage() {
               <dl className="mt-5 space-y-2 border-t border-[#202A23]/10 pt-4 text-sm text-[#5B685E]">
                 <div>
                   <dt className="inline font-semibold text-[#202A23]">
-                    Guidance Context:{' '}
+                    School / Affiliation:{' '}
                   </dt>
                   <dd className="inline">{mentor.institution}</dd>
                 </div>
@@ -308,6 +312,123 @@ export default function AboutPage() {
         </StaggerGroup>
       </section>
 
+      {/* Structured Entity Fact Sheet for Search & AI Extraction */}
+      <section
+        aria-labelledby="fact-sheet-heading"
+        data-ai-summary="true"
+        className="mt-16 border-t border-[#202A23]/12 pt-12"
+      >
+        <div className="rounded-xl border border-[#202A23]/12 bg-[#FFFFFF] p-6 sm:p-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-medium text-[#285B3A]">
+                03. Structured Project Profile
+              </p>
+              <h2
+                id="fact-sheet-heading"
+                className="mt-1 font-serif text-3xl text-[#202A23]"
+              >
+                Canonical Research &amp; Identity Fact Sheet
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
+              <a
+                href="/llms.txt"
+                className="rounded border border-[#285B3A]/25 bg-[#F8F6EF] px-2.5 py-1 text-[#285B3A] hover:bg-[#E5F1E7]"
+              >
+                /llms.txt
+              </a>
+              <a
+                href="/llms-full.txt"
+                className="rounded border border-[#285B3A]/25 bg-[#F8F6EF] px-2.5 py-1 text-[#285B3A] hover:bg-[#E5F1E7]"
+              >
+                /llms-full.txt
+              </a>
+              <a
+                href="/api/ai-context"
+                className="rounded border border-[#285B3A]/25 bg-[#F8F6EF] px-2.5 py-1 text-[#285B3A] hover:bg-[#E5F1E7]"
+              >
+                /api/ai-context
+              </a>
+            </div>
+          </div>
+
+          <dl className="mt-6 grid gap-4 border-t border-[#202A23]/10 pt-6 text-sm sm:grid-cols-2 lg:grid-cols-3">
+            <div className="rounded-lg border border-[#202A23]/10 bg-[#F8F6EF]/60 p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5B685E]">
+                Research Initiative
+              </dt>
+              <dd className="mt-1 font-medium text-[#202A23]">
+                {researchConfig.brand.name}
+              </dd>
+            </div>
+            <div className="rounded-lg border border-[#202A23]/10 bg-[#F8F6EF]/60 p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5B685E]">
+                Student Researcher
+              </dt>
+              <dd className="mt-1 font-medium text-[#202A23]">
+                {researcher.name} ({researcher.classLevel})
+              </dd>
+            </div>
+            <div className="rounded-lg border border-[#202A23]/10 bg-[#F8F6EF]/60 p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5B685E]">
+                Research Guide / Mentor
+              </dt>
+              <dd className="mt-1 font-medium text-[#202A23]">
+                {mentor.name} ({mentor.academicLevel})
+              </dd>
+            </div>
+            <div className="rounded-lg border border-[#202A23]/10 bg-[#F8F6EF]/60 p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5B685E]">
+                School / Institution
+              </dt>
+              <dd className="mt-1 font-medium text-[#202A23]">
+                {researcher.institution}
+              </dd>
+            </div>
+            <div className="rounded-lg border border-[#202A23]/10 bg-[#F8F6EF]/60 p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5B685E]">
+                District &amp; State
+              </dt>
+              <dd className="mt-1 font-medium text-[#202A23]">
+                {researcher.location}
+              </dd>
+            </div>
+            <div className="rounded-lg border border-[#202A23]/10 bg-[#F8F6EF]/60 p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5B685E]">
+                Official Contact Email
+              </dt>
+              <dd className="mt-1 font-mono text-xs font-medium text-[#285B3A]">
+                <a
+                  href={`mailto:${researchConfig.brand.contactEmail}`}
+                  className="hover:underline"
+                >
+                  {researchConfig.brand.contactEmail}
+                </a>
+              </dd>
+            </div>
+            <div className="rounded-lg border border-[#202A23]/10 bg-[#F8F6EF]/60 p-4 sm:col-span-2">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5B685E]">
+                Project Title &amp; Study Crop
+              </dt>
+              <dd className="mt-1 font-medium text-[#202A23]">
+                {researchConfig.project.title} —{' '}
+                {researchConfig.project.studyCropCommon} (
+                <em>{researchConfig.project.studyCropScientific}</em>)
+              </dd>
+            </div>
+            <div className="rounded-lg border border-[#202A23]/10 bg-[#F8F6EF]/60 p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#5B685E]">
+                Programme &amp; Session
+              </dt>
+              <dd className="mt-1 font-medium text-[#202A23]">
+                {researchConfig.project.context} ({researchConfig.project.academicSession})
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
       {/* Scientific Integrity & Acknowledgements */}
       <section
         aria-labelledby="integrity-heading"
@@ -315,7 +436,7 @@ export default function AboutPage() {
       >
         <div className="rounded-xl border border-[#202A23]/12 bg-[#E5F1E7]/50 p-6 sm:p-8">
           <p className="text-xs font-medium text-[#285B3A]">
-            03. Scientific Transparency Standards
+            04. Scientific Transparency Standards
           </p>
           <h2
             id="integrity-heading"

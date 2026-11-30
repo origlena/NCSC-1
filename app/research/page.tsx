@@ -74,6 +74,7 @@ export default function ResearchPage() {
       <SectionReveal>
         <section
           aria-labelledby="research-question-heading"
+          data-ai-summary="true"
           className="mt-10 rounded-xl border border-[#285B3A]/20 bg-[#FFFFFF] p-6 sm:p-8"
         >
           <p className="text-xs font-medium text-[#285B3A]">

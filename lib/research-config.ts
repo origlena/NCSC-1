@@ -187,7 +187,7 @@ export const researchConfig = {
     } as ResearcherProfile,
     mentor: {
       roleLabel: 'Research Guide / Mentor',
-      name: 'Project Guide Teacher (PM SHRI Jawahar Navodaya Vidyalaya)',
+      name: 'Arnab Poddar',
       institution: 'PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur',
       location: 'Dakshin Dinajpur, West Bengal, India',
       academicLevel: 'NCSC Guide Teacher / Mentor',

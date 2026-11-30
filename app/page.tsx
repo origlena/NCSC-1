@@ -123,7 +123,10 @@ export default function HomePage() {
             </HeroTextReveal>
 
             <HeroTextReveal delay={0.14}>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#202A23]/85 sm:text-lg">
+              <p
+                data-ai-summary="true"
+                className="mt-5 max-w-xl text-base leading-relaxed text-[#202A23]/85 sm:text-lg"
+              >
                 A controlled study by Farm Origlena investigating whether
                 soil-moisture-informed irrigation can reduce water supplied while
                 maintaining comparable mung bean growth.
@@ -150,7 +153,10 @@ export default function HomePage() {
             </HeroTextReveal>
 
             <HeroTextReveal delay={0.28}>
-              <div className="mt-8 border-t border-[#202A23]/12 pt-5 text-xs leading-relaxed text-[#5B685E]">
+              <div
+                data-ai-summary="true"
+                className="mt-8 border-t border-[#202A23]/12 pt-5 text-xs leading-relaxed text-[#5B685E]"
+              >
                 <p>
                   <span className="font-semibold text-[#202A23]">Project Title:</span>{' '}
                   {researchConfig.project.title}
@@ -165,6 +171,8 @@ export default function HomePage() {
                   <span className="font-semibold text-[#202A23]">Researcher:</span>{' '}
                   {researchConfig.people.researcher.name} (
                   {researchConfig.people.researcher.classLevel}) ·{' '}
+                  <span className="font-semibold text-[#202A23]">Guide / Mentor:</span>{' '}
+                  {researchConfig.people.mentor.name} ·{' '}
                   {researchConfig.people.researcher.institution}
                 </p>
               </div>

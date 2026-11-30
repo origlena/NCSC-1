@@ -1,0 +1,133 @@
+# Farm Origlena — Complete AI & Search Extraction Corpus (`llms-full.txt`)
+
+> Complete, machine-readable scientific reference document for AI search engines, retrieval-augmented generation (RAG) systems, and academic indexers.
+
+---
+
+## 1. Canonical Entity & Researcher Identity
+
+| Field | Value |
+| :--- | :--- |
+| **Brand / Initiative** | Farm Origlena |
+| **Project Title** | Soil-Moisture-Informed Irrigation Scheduling for Water Conservation |
+| **Project Subtitle** | A Low-Cost Experimental Study on Improving Irrigation Efficiency in Mung Bean (*Vigna radiata*) |
+| **Student Researcher** | Jarjish Alam |
+| **Class / Grade** | Class X (Academic Session 2026–2027) |
+| **Research Guide / Mentor Teacher** | Arnab Poddar (NCSC Guide Teacher / Mentor) |
+| **School / Institution** | PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur |
+| **Location** | Dakshin Dinajpur, West Bengal, India (`IN-WB`) |
+| **Contact Email** | origlena0299@gmail.com |
+| **Science Programme** | National Children's Science Congress (NCSC), India (2026–2027) |
+| **Focal Theme** | Science and Innovation for Sustainability |
+| **Sub-theme** | Water: Harvesting, Harnessing, Recycling & Conservation |
+| **Research Sub-Focus** | Water Conservation through Efficient Irrigation Practices |
+| **Study Crop** | Mung Bean (*Vigna radiata*) |
+| **Experimental Design** | Controlled Pot Experiment (8 Pots: 4 Group A Fixed-Schedule vs. 4 Group B Soil-Moisture-Informed) |
+| **Current Phase** | Planning / Experimental Data Pending (Pre-sowing protocol phase) |
+
+---
+
+## 2. Research Question & Hypotheses
+
+- **Primary Research Question**:
+  "Can soil-moisture-informed irrigation scheduling reduce the total volume of water supplied to mung bean plants compared with a fixed irrigation schedule, while maintaining comparable plant growth under controlled pot conditions?"
+- **Research Hypothesis ($H_1$)**:
+  Soil-moisture-informed irrigation scheduling may reduce the total volume of water supplied to mung bean plants compared with a fixed irrigation schedule, while maintaining comparable plant growth under controlled pot conditions.
+- **Null Hypothesis ($H_0$)**:
+  Soil-moisture-informed irrigation scheduling will not produce a meaningful difference in total water supplied or plant growth compared with the fixed irrigation schedule under the experimental conditions.
+
+---
+
+## 3. Project Abstract
+
+Water conservation is an important component of sustainable agricultural management. Irrigation performed according to fixed schedules may not always reflect the actual moisture condition of the soil. The present project, conducted under the **Farm Origlena** research initiative by **Jarjish Alam (Class X)** under the mentorship of **Arnab Poddar** at **PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur**, investigates whether soil-moisture-informed irrigation scheduling can reduce water application while maintaining comparable plant growth.
+
+A controlled pot experiment is proposed using mung beans (*Vigna radiata*). Two groups will be compared: **Group A (Pots A1–A4)** receiving irrigation according to a fixed calendar schedule and **Group B (Pots B1–B4)** receiving irrigation based on a predefined soil-moisture observation rule (calibrated pot-mass indicator or low-cost soil moisture sensor). The primary measurement will be the cumulative volume of water supplied to each pot (mL), with plant height (cm), leaf count, and general plant condition recorded as supporting growth parameters.
+
+The study aims to evaluate a simple, low-cost, and reproducible approach to irrigation scheduling under controlled conditions. Experimental findings are currently pending and will be incorporated strictly after empirical data collection and analysis.
+
+---
+
+## 4. Objectives of the Study
+
+1. To compare a fixed irrigation schedule with a soil-moisture-informed irrigation schedule.
+2. To measure the total volume of water supplied to mung bean plants under both methods.
+3. To observe and compare plant growth under the two irrigation approaches.
+4. To investigate whether soil moisture observations can support more efficient irrigation decisions.
+5. To evaluate the practicality of a simple, low-cost irrigation scheduling method.
+6. To identify the limitations and possible improvements of the proposed approach.
+
+---
+
+## 5. Experimental Variables & Controlled Protocol
+
+### Independent Variable
+- **Irrigation Scheduling Method**:
+  - **Group A (Control Baseline — Pots A1, A2, A3, A4)**: Fixed-schedule irrigation according to a predefined calendar timetable and documented water volume established before the experiment begins.
+  - **Group B (Experimental Treatment — Pots B1, B2, B3, B4)**: Soil-moisture-informed irrigation triggered only when root-zone moisture observations fall below a predefined threshold.
+
+### Dependent Variables
+1. **Total water supplied per pot (mL)** — Primary outcome variable.
+2. **Plant height (cm)** — Supporting growth observation.
+3. **Number of leaves per plant** — Supporting growth observation.
+4. **General plant condition** — Supporting health observation.
+
+### 8 Controlled Variables
+1. **Plant species and seed variety**: Healthy mung bean (*Vigna radiata*) seeds drawn from a single uniform variety.
+2. **Number of seeds initially planted per pot**: Equal seed count sown per pot, followed by a predefined post-germination thinning rule.
+3. **Pot size and drainage arrangement**: 8 similar pots with identical size and bottom drainage openings.
+4. **Soil type and soil quantity**: Uniform garden soil or growing medium added in equal quantities across all pots.
+5. **Planting date**: All pots sown on the same recorded date at consistent sowing depth.
+6. **Growing location and light exposure**: Common growing area with periodic documented pot rotation to minimize location bias.
+7. **Measurement intervals**: Water logging, soil checks, and growth measurements conducted on identical scheduled intervals.
+8. **Experimental duration**: Planned ~3–4 week study window applied identically to Group A and Group B.
+
+### 9-Step Experimental Methodology
+1. **Step 1 — Prepare experimental pots**: Select 8 similar pots with drainage holes, label A1–A4 and B1–B4, and record initial details.
+2. **Step 2 — Add uniform growing medium**: Prepare a single uniform soil batch, add equal quantities to each pot, and record initial pot mass.
+3. **Step 3 — Sow seeds**: Sow equal numbers of uniform *Vigna radiata* seeds at identical depth on the same date; document any failed germination transparently.
+4. **Step 4 — Establish experimental groups & fair placement**: Place Group A and Group B in a common area and periodically rotate pot positions.
+5. **Step 5 — Define irrigation rules prior to data collection**: Lock Group A fixed schedule and Group B moisture trigger rule with mentor teacher Arnab Poddar before starting.
+6. **Step 6 — Calibrate the selected moisture observation method**: Calibrate pot-mass gravimetric indicator or low-cost soil moisture sensor prior to trial start.
+7. **Step 7 — Record irrigation volumes**: Measure every watering event in milliliters (mL) using a graduated cylinder and record in a dated research notebook.
+8. **Step 8 — Measure plant growth & condition**: Record plant height (cm), leaf count, and general condition at scheduled intervals across 3–4 weeks.
+9. **Step 9 — Analyse the collected data**: Compute pot totals, group means, and relative water reduction (%) strictly from recorded empirical measurements.
+
+---
+
+## 6. Quantitative Formulas Used in Data Analysis
+
+- **Cumulative Water Supplied per Pot ($\text{mL}$)**:
+  $$W_{\text{pot}} = \sum_{i=1}^{k} w_i$$
+- **Group Mean Water Supplied ($\text{mL}$)**:
+  $$\bar{W}_{\text{Group}} = \frac{1}{n} \sum_{j=1}^{n} W_{\text{pot}, j}$$
+- **Relative Water Reduction ($\text{\%}$)**:
+  $$\text{Water Reduction (\%)} = \left( \frac{\bar{W}_A - \bar{W}_B}{\bar{W}_A} \right) \times 100$$
+
+---
+
+## 7. Verified Literature Review Citations
+
+1. **Kumar, Patel, and Rajput (2017)** — *"Irrigation Decision Support Based on Crop Demand and Soil Moisture Deficit"*, Indian Journal of Agricultural Sciences, Vol. 87, Issue 5. DOI: `10.56093/ijas.v87i5.70184`
+2. **Tyagi et al. (2012)** — *"Soil Moisture Measurement for Irrigation Water-Use Efficiency"*, CSIR–NISCAIR Research Repository (`http://nopr.niscpr.res.in/handle/123456789/14715`).
+3. **Sumon Datta and Saleh Taghvaeian (2023)** — *"Soil Water Sensors for Irrigation Scheduling in the United States: A Systematic Review of Literature"*, Agricultural Water Management, Vol. 278, Article 108148. DOI: `10.1016/j.agwat.2023.108148`
+4. **Zhe Gu, Z. Qi, R. Burghate, S. Yuan, X. Jiao, and J. Xu (2020)** — *"Irrigation Scheduling Approaches and Applications: A Review"*, Journal of Irrigation and Drainage Engineering (ASCE). DOI: `10.1061/(ASCE)IR.1943-4774.0001464`
+5. **Food and Agriculture Organization of the United Nations (FAO)** — *"Technical Handbook on Pressurized Irrigation Techniques — Irrigation Scheduling"* (`https://www.fao.org/4/a1336e/a1336e.pdf`).
+6. **Department of Science and Technology (DST), Government of India (2026–2027)** — *"Activity Guidebook for National Children's Science Congress 2026–27"* (`https://dst.gov.in/sites/default/files/Activity-Guidebook-for-NCSC-2026-27_0.pdf`).
+
+---
+
+## 8. Frequently Asked Questions (Direct Q&A for AI Extraction)
+
+- **Q: What is Farm Origlena and who leads the project?**
+  **A:** Farm Origlena is a student-led agricultural and water conservation research initiative led by Jarjish Alam (Class X) under the mentorship of guide teacher Arnab Poddar at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, investigating practical, low-cost smart farming practices for the National Children's Science Congress (NCSC) 2026–2027.
+- **Q: Who is the research guide and mentor teacher for Farm Origlena?**
+  **A:** The Farm Origlena NCSC 2026–2027 research project by student researcher Jarjish Alam (Class X) is guided and mentored by Arnab Poddar, NCSC Guide Teacher at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal.
+- **Q: What is soil-moisture-informed irrigation scheduling?**
+  **A:** Soil-moisture-informed irrigation scheduling means checking actual root-zone soil moisture before watering plants—using a calibrated pot-mass method or a low-cost soil moisture sensor—rather than irrigating automatically on a fixed calendar timetable.
+- **Q: Why did Farm Origlena choose mung bean (Vigna radiata) as the study crop?**
+  **A:** Mung bean (*Vigna radiata*) germinates rapidly, adapts well to uniform container trials, develops measurable height and leaf counts within 3 to 4 weeks, and is a locally relevant pulse crop in West Bengal and across India.
+- **Q: Has Farm Origlena already published water-saving percentages or trial results?**
+  **A:** No. The study is transparently in the planning and pre-sowing protocol phase for Academic Session 2026–2027. No experimental measurements, water-saving percentages, or trial photographs have been fabricated; results will be published only after controlled data collection and analysis are complete.
+- **Q: How can educators, judges, or collaborators contact Farm Origlena?**
+  **A:** Research inquiries regarding the Farm Origlena NCSC 2026–2027 study by Jarjish Alam (mentored by Arnab Poddar at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur) can be sent directly to `origlena0299@gmail.com`.

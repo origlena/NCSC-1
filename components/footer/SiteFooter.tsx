@@ -30,6 +30,15 @@ export function SiteFooter() {
                 </dd>
               </div>
               <div>
+                <dt className="inline font-semibold text-[#202A23]">
+                  Guide / Mentor:{' '}
+                </dt>
+                <dd className="inline">
+                  {researchConfig.people.mentor.name} (
+                  {researchConfig.people.mentor.academicLevel})
+                </dd>
+              </div>
+              <div>
                 <dt className="inline font-semibold text-[#202A23]">Email: </dt>
                 <dd className="inline">
                   <a
@@ -128,6 +137,24 @@ export function SiteFooter() {
               Study Crop: {researchConfig.project.studyCropCommon} (
               <em>{researchConfig.project.studyCropScientific}</em>)
             </p>
+            <a
+              href="/llms.txt"
+              className="text-[#285B3A] hover:underline"
+            >
+              LLMs.txt
+            </a>
+            <a
+              href="/llms-full.txt"
+              className="text-[#285B3A] hover:underline"
+            >
+              AI Corpus
+            </a>
+            <a
+              href="/api/ai-context"
+              className="text-[#285B3A] hover:underline"
+            >
+              AI JSON
+            </a>
             <a
               href="/sitemap.xml"
               className="text-[#285B3A] hover:underline"

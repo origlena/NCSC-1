@@ -78,6 +78,9 @@ export const SEO_KEYWORDS = {
     'Jarjish Alam',
     'Jarjish Alam Farm Origlena',
     'Jarjish Alam Class X',
+    'Arnab Poddar',
+    'Arnab Poddar JNV Dakshin Dinajpur',
+    'Arnab Poddar NCSC mentor',
     'PM SHRI Jawahar Navodaya Vidyalaya Dakshin Dinajpur',
     'JNV Dakshin Dinajpur NCSC project',
   ],
@@ -137,8 +140,8 @@ export const SITE_DEFAULT_KEYWORDS: string[] = [
 ];
 
 /**
- * Academic citation (Highwire Press / Google Scholar), Dublin Core, and
- * regional Geo meta tags for maximum academic & regional search discovery.
+ * Academic citation (Highwire Press / Google Scholar), Dublin Core, regional
+ * Geo, and AI-extraction discovery meta tags for search & LLM engines.
  */
 export const ACADEMIC_AND_GEO_META: Record<string, string> = {
   author: `${researchConfig.people.researcher.name} (${researchConfig.people.researcher.classLevel ?? 'Class X'})`,
@@ -147,6 +150,7 @@ export const ACADEMIC_AND_GEO_META: Record<string, string> = {
   'geo.placename': 'Dakshin Dinajpur, West Bengal, India',
   'DC.title': `${researchConfig.brand.name}: ${researchConfig.project.title}`,
   'DC.creator': researchConfig.people.researcher.name,
+  'DC.contributor': `${researchConfig.people.mentor.name} (${researchConfig.people.mentor.roleLabel})`,
   'DC.subject':
     'Farm Origlena; Soil-Moisture-Informed Irrigation Scheduling; Agricultural Water Conservation; Mung Bean (Vigna radiata); Smart Farming; NCSC 2026-2027',
   'DC.publisher': researchConfig.brand.name,
@@ -155,16 +159,27 @@ export const ACADEMIC_AND_GEO_META: Record<string, string> = {
   citation_author: researchConfig.people.researcher.name,
   citation_author_institution: researchConfig.people.researcher.institution,
   citation_author_email: researchConfig.brand.contactEmail,
+  citation_advisor: researchConfig.people.mentor.name,
   citation_language: 'en',
   citation_keywords:
-    'Farm Origlena; soil-moisture-informed irrigation scheduling; water conservation; mung bean; Vigna radiata; smart farming; NCSC 2026-2027',
+    'Farm Origlena; Jarjish Alam; Arnab Poddar; soil-moisture-informed irrigation scheduling; water conservation; mung bean; Vigna radiata; smart farming; NCSC 2026-2027',
+  'ai-content-summary':
+    'Farm Origlena NCSC 2026-2027 agricultural research project by Jarjish Alam (Class X), mentored by Arnab Poddar at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal (origlena0299@gmail.com). Investigates soil-moisture-informed irrigation scheduling in mung bean (Vigna radiata).',
+  'llms-txt': '/llms.txt',
+  'llms-full-txt': '/llms-full.txt',
+  'ai-knowledge-graph': '/api/ai-context',
 };
 
 export const RESEARCH_FAQS: Array<{ question: string; answer: string }> = [
   {
     question: 'What is Farm Origlena and who leads the project?',
     answer:
-      "Farm Origlena is a student-led agricultural and water conservation research initiative led by Jarjish Alam (Class X) at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, investigating practical, low-cost smart farming practices for the National Children's Science Congress (NCSC) 2026–2027.",
+      "Farm Origlena is a student-led agricultural and water conservation research initiative led by Jarjish Alam (Class X) under the mentorship of guide teacher Arnab Poddar at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, investigating practical, low-cost smart farming practices for the National Children's Science Congress (NCSC) 2026–2027.",
+  },
+  {
+    question: 'Who is the research guide and mentor teacher for Farm Origlena?',
+    answer:
+      'The Farm Origlena NCSC 2026–2027 research project by student researcher Jarjish Alam (Class X) is guided and mentored by Arnab Poddar, NCSC Guide Teacher at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal.',
   },
   {
     question: 'What is soil-moisture-informed irrigation scheduling?',
@@ -189,7 +204,7 @@ export const RESEARCH_FAQS: Array<{ question: string; answer: string }> = [
   {
     question: 'How can educators, judges, or collaborators contact Farm Origlena?',
     answer:
-      'Research inquiries regarding the Farm Origlena NCSC 2026–2027 study by Jarjish Alam (PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur) can be sent directly to origlena0299@gmail.com.',
+      'Research inquiries regarding the Farm Origlena NCSC 2026–2027 study by Jarjish Alam (mentored by Arnab Poddar at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur) can be sent directly to origlena0299@gmail.com.',
   },
 ];
 
@@ -220,7 +235,7 @@ export function buildPageMetadata({
     description,
     keywords: Array.from(
       new Set([
-        ...SEO_KEYWORDS.branded.slice(0, 6),
+        ...SEO_KEYWORDS.branded.slice(0, 8),
         ...SEO_KEYWORDS.farmCore.slice(0, 5),
         ...keywords,
       ])
@@ -245,7 +260,7 @@ export function buildPageMetadata({
           url: '/opengraph-image',
           width: 1200,
           height: 630,
-          alt: `${researchConfig.brand.name} — ${researchConfig.project.title} by ${researchConfig.people.researcher.name}`,
+          alt: `${researchConfig.brand.name} — ${researchConfig.project.title} by ${researchConfig.people.researcher.name} (Mentor: ${researchConfig.people.mentor.name})`,
         },
       ],
     },
@@ -264,6 +279,7 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
   const websiteId = `${cleanOrigin}/#website`;
   const projectId = `${cleanOrigin}/#research-project`;
   const researcherId = `${cleanOrigin}/#researcher`;
+  const mentorId = `${cleanOrigin}/#mentor`;
   const schoolId = `${cleanOrigin}/#school`;
 
   return {
@@ -297,6 +313,7 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
         },
         description: researchConfig.brand.initiativeSummary,
         founder: { '@id': researcherId },
+        member: [{ '@id': researcherId }, { '@id': mentorId }],
         contactPoint: [
           {
             '@type': 'ContactPoint',
@@ -327,7 +344,7 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
         email: `mailto:${researchConfig.brand.contactEmail}`,
         url: `${cleanOrigin}/about`,
         description:
-          'Class X student researcher at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, leading the Farm Origlena NCSC 2026–2027 water conservation study.',
+          'Class X student researcher at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, leading the Farm Origlena NCSC 2026–2027 water conservation study under the mentorship of Arnab Poddar.',
         affiliation: { '@id': schoolId },
         address: {
           '@type': 'PostalAddress',
@@ -342,15 +359,37 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
         ],
       },
       {
+        '@type': 'Person',
+        '@id': mentorId,
+        name: researchConfig.people.mentor.name,
+        jobTitle: `${researchConfig.people.mentor.roleLabel} (${researchConfig.people.mentor.academicLevel})`,
+        url: `${cleanOrigin}/about`,
+        description:
+          'Research Guide and NCSC Mentor Teacher at PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur, West Bengal, supervising the Farm Origlena irrigation scheduling study.',
+        affiliation: { '@id': schoolId },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Dakshin Dinajpur',
+          addressRegion: 'West Bengal',
+          addressCountry: 'IN',
+        },
+        knowsAbout: [
+          'Scientific Methodology & Experimental Supervision',
+          'Agricultural Water Conservation Education',
+          "National Children's Science Congress (NCSC) Mentorship",
+        ],
+      },
+      {
         '@type': 'WebSite',
         '@id': websiteId,
         url: `${cleanOrigin}/`,
         name: researchConfig.brand.name,
         alternateName: 'Origlena Farm Research',
         description:
-          'Farm Origlena is a student-led agricultural farm research initiative by Jarjish Alam (Class X, PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur) studying soil-moisture-informed irrigation scheduling for water conservation in mung bean (Vigna radiata).',
+          'Farm Origlena is a student-led agricultural farm research initiative by Jarjish Alam (Class X, PM SHRI Jawahar Navodaya Vidyalaya, Dakshin Dinajpur), mentored by Arnab Poddar, studying soil-moisture-informed irrigation scheduling for water conservation in mung bean (Vigna radiata).',
         inLanguage: 'en-IN',
         author: { '@id': researcherId },
+        contributor: { '@id': mentorId },
         publisher: { '@id': orgId },
       },
       {
@@ -363,8 +402,11 @@ export function buildRootJsonLdGraph(siteUrl: string = resolveSiteUrl()) {
         ],
         description: `${researchConfig.project.subtitle}. ${researchConfig.project.researchQuestion}`,
         url: `${cleanOrigin}/research`,
-        member: { '@id': researcherId },
+        author: { '@id': researcherId },
+        contributor: { '@id': mentorId },
+        member: [{ '@id': researcherId }, { '@id': mentorId }],
         parentOrganization: { '@id': orgId },
+        sourceOrganization: { '@id': schoolId },
         keywords: SITE_DEFAULT_KEYWORDS.join(', '),
         about: [
           { '@type': 'Thing', name: 'Soil-Moisture-Informed Irrigation Scheduling' },
@@ -400,7 +442,13 @@ export function buildWebPageJsonLd({
     inLanguage: 'en-IN',
     isPartOf: { '@id': `${cleanOrigin}/#website` },
     author: { '@id': `${cleanOrigin}/#researcher` },
+    contributor: { '@id': `${cleanOrigin}/#mentor` },
     publisher: { '@id': `${cleanOrigin}/#organization` },
+    mainEntity: { '@id': `${cleanOrigin}/#research-project` },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '[data-ai-summary="true"]'],
+    },
   };
 }
 
@@ -409,12 +457,17 @@ export function buildAboutProfileJsonLd(siteUrl: string = resolveSiteUrl()) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    name: 'About Farm Origlena — Jarjish Alam (Class X, PM SHRI JNV Dakshin Dinajpur)',
+    name: 'About Farm Origlena — Jarjish Alam (Class X) & Mentor Arnab Poddar (PM SHRI JNV Dakshin Dinajpur)',
     url: buildCanonicalUrl('/about', cleanOrigin),
     inLanguage: 'en-IN',
     isPartOf: { '@id': `${cleanOrigin}/#website` },
     mainEntity: { '@id': `${cleanOrigin}/#researcher` },
+    mentions: [{ '@id': `${cleanOrigin}/#mentor` }, { '@id': `${cleanOrigin}/#school` }],
     about: { '@id': `${cleanOrigin}/#organization` },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '[data-ai-summary="true"]'],
+    },
   };
 }
 
@@ -446,9 +499,15 @@ export function buildScholarlyArticleJsonLd(siteUrl: string = resolveSiteUrl()) 
     inLanguage: 'en-IN',
     genre: 'Agricultural Science Research',
     author: { '@id': `${cleanOrigin}/#researcher` },
+    contributor: { '@id': `${cleanOrigin}/#mentor` },
     publisher: { '@id': `${cleanOrigin}/#organization` },
+    sourceOrganization: { '@id': `${cleanOrigin}/#school` },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '[data-ai-summary="true"]'],
+    },
     keywords: [
-      ...SEO_KEYWORDS.branded.slice(0, 6),
+      ...SEO_KEYWORDS.branded.slice(0, 8),
       ...SEO_KEYWORDS.farmCore.slice(0, 5),
       ...SEO_KEYWORDS.scientificSpecial.slice(0, 8),
     ],

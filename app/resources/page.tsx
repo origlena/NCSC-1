@@ -88,6 +88,7 @@ export default function ResourcesPage() {
         <section
           id="project-abstract"
           aria-labelledby="abstract-heading"
+          data-ai-summary="true"
           className="mt-16 scroll-mt-24 pt-12"
         >
           <ScrollRule className="mb-12" />

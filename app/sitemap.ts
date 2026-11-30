@@ -10,9 +10,11 @@ const ROUTES: Array<{
   { pathname: '/research', changeFrequency: 'weekly', priority: 0.95 },
   { pathname: '/experiment', changeFrequency: 'weekly', priority: 0.95 },
   { pathname: '/data', changeFrequency: 'weekly', priority: 0.9 },
-  { pathname: '/about', changeFrequency: 'monthly', priority: 0.85 },
-  { pathname: '/resources', changeFrequency: 'monthly', priority: 0.8 },
+  { pathname: '/about', changeFrequency: 'monthly', priority: 0.9 },
+  { pathname: '/resources', changeFrequency: 'monthly', priority: 0.85 },
   { pathname: '/journal', changeFrequency: 'weekly', priority: 0.8 },
+  { pathname: '/llms.txt', changeFrequency: 'weekly', priority: 0.8 },
+  { pathname: '/llms-full.txt', changeFrequency: 'weekly', priority: 0.8 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
